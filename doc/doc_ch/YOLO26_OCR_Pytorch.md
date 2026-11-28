@@ -1,0 +1,319 @@
+# YOLO26-Text + PP-OCRv6 纯 PyTorch 移植
+
+> 将 Ultralytics 的 **YOLO26-Text (OBB 检测) + PaddleOCR PP-OCRv6 (识别)** OCR 方案移植为纯 PyTorch 推理方案。  
+> 运行时不再依赖 `ultralytics` 与 `onnxruntime`，识别部分复用本仓库已有的 PP-OCRv6 PyTorch 移植。
+
+## 一、背景
+
+Ultralytics 在 2026 年发布了 YOLO OCR 方案：
+
+- **检测**：[YOLO26-Text](https://github.com/ultralytics/assets/releases/tag/v8.4.0) 系列（`yolo26n/s/m/l/x-text.pt`），
+  在 COCO-Text + HierText 词级数据上训练的 OBB（旋转框）检测器，单类 `text`；
+- **识别**：PaddleOCR 的 **PP-OCRv6_medium_rec**，在原方案中以 ONNX Runtime 运行导出的
+  `PP-OCRv6_medium_rec.onnx`；
+- **后处理**：词级识别、整页方向估计、0°/180° 消歧、按行分组并输出阅读顺序。
+
+原方案是“PyTorch 检测 + ONNX Runtime 识别”的混合方案。本移植把两部分都落到 PyTorch：
+
+| | 原方案 | 本仓库方案 |
+|---|---|---|
+| 检测 | Ultralytics YOLO26-Text `.pt` | `yoloocr/` 中独立重建的 PyTorch 模型 |
+| 识别 | PP-OCRv6 `.onnx` + ONNX Runtime | 本仓库 PP-OCRv6 PyTorch 实现（`pytorchocr`） |
+| 运行时依赖 | `ultralytics`、`onnxruntime` | `torch`、`opencv-python`、`pyyaml` |
+| 转换依赖 | — | `ultralytics` 仅用于读取 `.pt` 检查点 |
+
+> 说明：YOLO26-Text 的网络结构与 OCR 后处理逻辑来自 Ultralytics（**AGPL-3.0**）。
+> 本目录代码是对其推理路径的重新实现，使用/分发时请遵守 AGPL-3.0；详见文末“许可证”。
+
+## 二、目录结构
+
+```
+PaddleOCR2Pytorch/
+├── yoloocr/
+│   ├── yolo26_text.py        # YOLO26-Text 网络、letterbox、旋转 NMS、检测封装
+│   ├── ppocr_v6.py           # PP-OCRv6 识别封装（复用 pytorchocr 的 BaseModel）
+│   └── ocr.py                # 整页 OCR：方向估计、0/180 消歧、行分组、阅读顺序
+├── converter/
+│   ├── yolo26_text_converter.py          # Ultralytics .pt -> PyTorch .pth
+│   └── ppocr_v6_rec_converter.py         # 已有：PP-OCRv6 .pdparams -> .pth
+├── configs/
+│   └── yolo26_text/
+│       ├── yolo26n-text.yml  # 架构与 scale
+│       ├── yolo26s-text.yml
+│       ├── yolo26m-text.yml
+│       ├── yolo26l-text.yml
+│       └── yolo26x-text.yml
+├── tools/
+│   ├── infer/predict_yolo26_ocr.py       # 推理命令行
+│   └── validation/yolo26_ocr_diff.py     # 与原方案的差分验证
+└── doc/doc_ch/YOLO26_OCR_Pytorch.md      # 本文档
+```
+
+## 三、环境
+
+推荐 Python 3.11+。本移植的验证环境为：
+
+```text
+Python 3.11.18
+torch 2.15.0+cpu / torchvision 0.29.2+cpu
+ultralytics 8.4.220
+onnxruntime 1.32.0
+CPU（24 线程，无 GPU）
+```
+
+```bash
+python -m venv /path/to/venv
+source /path/to/venv/bin/activate
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install opencv-python-headless pyyaml numpy
+# 仅验证/转换需要：
+pip install ultralytics "onnxruntime>=1.26" shapely
+```
+
+本仓库 PP-OCRv6 的转换脚本在未安装 PaddlePaddle 时会直接读取 `.pdparams`
+（pickle 格式的 NumPy 字典），因此转换不需要安装 `paddlepaddle`。
+
+## 四、模型下载
+
+```bash
+# YOLO26-Text（按需选择 n/s/m/l/x）
+wget https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26x-text.pt
+
+# 识别模型：训练权重（用于转换）
+wget https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv6_medium_rec_pretrained.pdparams
+
+# 原方案对照用 ONNX（仅验证时需要）
+wget https://github.com/ultralytics/assets/releases/download/v8.4.0/PP-OCRv6_medium_rec.onnx
+```
+
+## 五、模型转换
+
+### 5.1 YOLO26-Text
+
+```bash
+python converter/yolo26_text_converter.py \
+    --src_model_path=yolo26x-text.pt \
+    --yaml_path=configs/yolo26_text/yolo26x-text.yml \
+    --save_path=ptocr_yolo26x-text.pth \
+    --verify
+```
+
+`--verify` 会在固定输入上对比转换后模型与 Ultralytics 原模型的原始输出：
+
+```
+loaded 1176 tensors
+parameters: 62.629 M
+output shape: (1, 6, 8400)
+verify vs ultralytics: max=0.000e+00 mean=0.000e+00
+```
+
+> 转换脚本需要 `ultralytics` 读取 `.pt` 检查点；推理不需要。
+> 若需要其他规格，只需替换 `--src_model_path` 与对应的 `--yaml_path`。
+
+YOLO26-Text 的 BatchNorm 使用 `eps=1e-3`（非 PyTorch 默认的 `1e-5`），
+已写入 `configs/yolo26_text/*.yml` 的 `Architecture.bn_eps`。
+
+### 5.2 PP-OCRv6 识别模型
+
+```bash
+python converter/ppocr_v6_rec_converter.py \
+    --yaml_path=configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml \
+    --src_model_path=PP-OCRv6_medium_rec_pretrained.pdparams
+# 输出 ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth
+```
+
+该模型此前已移植，详见 [PP-OCRv6 移植指南](../../skills/PP-OCRv6_porting_guide.md)。
+导出会丢弃训练专用的 `head.gtc_head.*` / `head.before_gtc.*` 分支，识别 output 为
+`(B, T, 18710)`，字符集 = blank + 18708 字符 + space。
+
+## 六、推理
+
+### 6.1 命令行
+
+```bash
+python tools/infer/predict_yolo26_ocr.py \
+    --image_dir=doc/imgs_en \
+    --det_model_path=ptocr_yolo26x-text.pth \
+    --det_config_path=configs/yolo26_text/yolo26x-text.yml \
+    --rec_model_path=ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth \
+    --save_json=output/yolo26_ocr \
+    --save_img=output/yolo26_ocr
+```
+
+常用参数（默认值与 Ultralytics OCR 对齐）：
+
+| 参数 | 默认值 | 说明 |
+|---|---|---|
+| `--imgsz` | 1280 | 检测输入；实际尺寸取 `min(1280, ceil(max(H,W)/32)*32)` |
+| `--conf` | 0.25 | 检测置信度阈值 |
+| `--iou` | 0.5 | 旋转 NMS 的 ProbIoU 阈值 |
+| `--max_det` | 1000 | 每图最大词数 |
+| `--rec_batch_size` | 8 | 识别按宽度排序后分批大小 |
+
+### 6.2 Python API
+
+```python
+import cv2
+from yoloocr import YOLO26OCR
+
+ocr = YOLO26OCR(
+    "ptocr_yolo26x-text.pth",
+    "configs/yolo26_text/yolo26x-text.yml",
+    "ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth",
+    "configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml",
+    device="cpu",
+)
+words = ocr(cv2.imread("page.jpg"))
+for w in words:
+    print(w["line"], w["text"], w["confidence"], w["detection_confidence"])
+```
+
+每个词包含：
+
+```python
+{
+    "text": str,                 # 识别文本
+    "confidence": float,         # 识别置信度（CTC 非 blank 字符均值）
+    "detection_confidence": float,
+    "detection_index": int,      # 对应检测结果索引（NMS 后顺序）
+    "line": int,                 # 阅读顺序中的行号
+    "polygon": [[x, y] * 4],     # 原图坐标系 OBB 四角
+}
+```
+
+## 七、实现要点
+
+### 7.1 检测（`yoloocr/yolo26_text.py`）
+
+- 重建 YOLO26 OBB 推理所需模块：`Conv`、`DWConv`、`Bottleneck`、`C3k/C3k2`、
+  `C2PSA/PSABlock/Attention`、`SPPF`、`OBB26`；
+- 参数名与 Ultralytics 完全一致（`model.0...model.23`），转换后的 `state_dict` 可直接 `strict=True` 加载；
+- Conv+BN 在推理前融合（与 Ultralytics `fuse()` 一致）；
+- **预处理**：Ultralytics 对单图使用 `rect` 模式 letterbox（只补齐到 stride 的倍数，不强制方形），
+  本实现同样使用 `auto=True`，否则锚点会因非 32 倍数的居中 padding 发生偏移；
+- **后处理**：YOLO26-Text 检查点含 one-to-one head，但 Ultralytics 默认 `nms=None`
+  仍走 one-to-many + 旋转 NMS。本实现默认一致：`conf=0.25`、`iou=0.5`、
+  ProbIoU + Fast-NMS、`max_det=1000`；
+- 也支持 `end2end=True`（one-to-one top-k，无 NMS），但默认关闭。
+
+### 7.2 识别（`yoloocr/ppocr_v6.py`）
+
+- 输入裁剪块高度 48，宽度 `min(3200, round(48*W/H))`；
+- 长宽比 `H >= 1.5*W` 的竖排裁剪旋转 90°；
+- 按宽度排序，batch=8，右补零到 `max(320, batch 内最大宽度)`；
+- 归一化 `(x/255 - 0.5)/0.5`，CTC 贪心解码（去 blank、去连续重复），
+  置信度为保留字符的均值；
+- 默认使用 TorchScript `optimize_for_inference`，CPU 上约 3.7× 加速，logits 最大差异约 `5e-6`。
+
+### 7.3 整页 OCR（`yoloocr/ocr.py`）
+
+与 `ultralytics.solutions.OCR` 一致：
+
+1. 由各词 OBB 长边计算整页方向（按伸长量加权，长宽比 < 2 的词不投票）；
+2. 分别尝试 `angle` 与 `angle+π` 两个方向；
+3. 每个方向取最宽的 8 个词识别，比较平均置信度，选择更可信的 0°/180°；
+4. 对旋转后页面按 OBB 仿射裁剪每个词；
+5. 按基线带分行，行内按 x 排序，遇到大于 1.5 倍行高的水平间隔拆分为新行；
+6. 输出原图坐标系下的词、行号与阅读顺序。
+
+## 八、精度验证
+
+验证脚本：[`tools/validation/yolo26_ocr_diff.py`](../../tools/validation/yolo26_ocr_diff.py)。
+它在同一批图片上分别运行：
+
+- **原方案**：`ultralytics.solutions.OCR`（YOLO26-Text `.pt` + PP-OCRv6 `.onnx` / ONNX Runtime）；
+- **本方案**：`yoloocr.YOLO26OCR`（纯 PyTorch）。
+
+指标定义：
+
+- 检测：按 OBB 多边形 IoU ≥ 0.5 做一对一贪心匹配，计算检测 P/R/F1；
+- 文本：匹配词中文本完全一致的比例，计算文本 P/R/F1；
+- 字符相似度：匹配词文本的 `difflib.SequenceMatcher` 比值均值；
+- 行一致性：匹配词的行号不一致数量；
+- 置信度 MAE：匹配词的识别/检测置信度平均绝对误差。
+
+### 8.1 模型级数值一致性
+
+| 对比项 | 输入 | 最大绝对误差 |
+|---|---|---|
+| YOLO26-Text 原始输出（PyTorch vs Ultralytics，未融合） | 固定图像 / 640×640 零输入 | **0.0** |
+| PP-OCRv6 logits（PyTorch vs ONNX Runtime） | 48×320 / 48×800 随机输入 | **4.35e-06 / 5.48e-06** |
+
+`yolo26n/s/m/l/x-text` 五个规格均通过 `converter/yolo26_text_converter.py --verify`，
+检测器原始输出与 Ultralytics 模型逐元素一致（最大绝对误差 `0.0`）。
+
+### 8.2 端到端差分
+
+测试集：本仓库 `doc/imgs`、`doc/imgs_en` 的 25 张 OCR 图片，
+Ultralytics 文档中的 IRS Form 8802 示例图，以及其中 6 张的旋转版本
+（90°/180°/270°/30°/−15°），共 56 张；默认使用 `yolo26n-text`，
+另用 `yolo26x-text` 在 13 张覆盖表单、旋转和中/英/日/法/德/韩文本的子集上复验。
+
+结果汇总（逐图指标见 [doc/yolo26_ocr_validation](../yolo26_ocr_validation/README.md)）：
+
+| 模型 | 图片 | 词数（本/原） | 检测F1 | 文本F1 | 字符相似度 | 行号不一致 | 文本完全一致图片 | 多边形IoU最小 | 识别置信度MAE |
+|---|---|---|---|---|---|---|---|---|---|
+| n-text | 56 | 1963/1963 | 1.000000 | 1.000000 | 1.000000 | 0 | 56 | 0.999968 | 7.00e-05 |
+| x-text | 13 | 648/648 | 1.000000 | 1.000000 | 1.000000 | 0 | 13 | 0.999964 | 1.23e-04 |
+
+### 8.3 结果说明
+
+- 检测几何与 Ultralytics 原方案在 `1e-4` 像素量级内一致（多边形 IoU 最小值：n 0.999968 / x 0.999964）；
+- 文本结果在**全部**测试图片上与参考方案 100% 完全一致（n 56/56，x 13/13），
+  1963 / 648 个词的检测与文本 F1 均为 1.0；
+- 识别 logits 与 ONNX Runtime 仍有约 `5e-6` 的浮点差异；本测试集未出现字符翻转，
+  但理论上极低置信度的单字符仍可能受影响，报告会逐图列出；
+- 行号、阅读顺序与原方案完全一致（行号不一致数 0）。
+
+## 九、性能
+
+CPU（本机 24 线程，无 GPU）：
+
+| 项目 | 原方案 | 本方案 |
+|---|---|---|
+| YOLO26n-Text 检测 | ~0.1–0.2 s | ~0.1–0.2 s |
+| YOLO26x-Text 检测 | — | ~1.2 s |
+| 端到端，n，56 图平均 | 5.91 s | 6.45 s |
+| 端到端，x，13 图平均 | 12.18 s | 27.70 s |
+
+说明：识别是主要耗时项；PyTorch 的 CPU 卷积内核弱于 ONNX Runtime，x 模型差距更明显。
+实际耗时随 CPU、词数与文本行宽度变化。TorchScript 优化已默认开启（约 3.7× 加速）；
+可用 `--no_optimize` 关闭。
+
+## 十、许可证与致谢
+
+- YOLO26-Text 模型、`ultralytics.solutions.OCR` 的算法/后处理逻辑来自
+  [Ultralytics](https://github.com/ultralytics/ultralytics)，采用 **AGPL-3.0** 许可。
+  本目录中的对应实现是对其推理逻辑的移植，使用时请遵守 AGPL-3.0。
+- PP-OCRv6 模型与识别算法来自
+  [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)（Apache-2.0）。
+- 本仓库的 PP-OCRv6 PyTorch 移植见
+  [PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)。
+
+## 十一、参考（References）
+
+1. Ultralytics, *YOLO OCR – Scene Text Detection and Recognition with YOLO26*:
+   https://docs.ultralytics.com/guides/ocr/
+2. Ultralytics Blog, *OCR in Python with Ultralytics YOLO26*:
+   https://www.ultralytics.com/blog/yolo-ocr-python
+3. Ultralytics repository (AGPL-3.0): https://github.com/ultralytics/ultralytics
+4. Ultralytics OCR solution source:
+   https://github.com/ultralytics/ultralytics/blob/main/ultralytics/solutions/ocr.py
+5. Ultralytics YOLO26 model docs: https://docs.ultralytics.com/models/yolo26
+6. Ultralytics YOLO26 product page: https://www.ultralytics.com/yolo/yolo26
+7. YOLO26-Text model assets (v8.4.0):
+   https://github.com/ultralytics/assets/releases/tag/v8.4.0
+8. Ultralytics rotated NMS / ProbIoU:
+   https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/nms.py  
+   https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/metrics.py
+9. ProbIoU paper: https://arxiv.org/pdf/2106.06072v1.pdf
+10. PaddleOCR repository: https://github.com/PaddlePaddle/PaddleOCR
+11. PP-OCRv6 文档:
+    https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/algorithm/PP-OCRv6/PP-OCRv6.md
+12. PP-OCRv6_medium_rec 模型页: https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec
+13. PP-OCRv6_medium_rec 训练权重:
+    https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv6_medium_rec_pretrained.pdparams
+14. PytorchOCR 仓库: https://github.com/frotms/PaddleOCR2Pytorch
+15. 本仓库 PP-OCRv6 移植指南: [skills/PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)
+16. Ultralytics AGPL-3.0 license:
+    https://github.com/ultralytics/ultralytics/blob/main/LICENSE

@@ -17,6 +17,12 @@
 
 **近期更新**
 
+- 2026.11.28 **[YOLO26-Text + PP-OCRv6](./doc/doc_ch/YOLO26_OCR_Pytorch.md)**：Ultralytics YOLO OCR 方案的纯 PyTorch 移植
+  1. 🔍 **检测**：YOLO26-Text (OBB) 从 Ultralytics `.pt` 转换为独立 PyTorch 模型，无需 `ultralytics` 运行时
+  2. 🔤 **识别**：复用本仓库 PP-OCRv6 PyTorch 移植，无需 ONNX Runtime / PaddlePaddle
+  3. 🔄 **整页 OCR**：任意角度、0°/180° 消歧、按行分组与阅读顺序
+  4. 📊 **精度对齐**：与原方案逐图差分，检测几何误差约 1e-4 px，文本结果一致
+
 - 2026.06.20 **[PP-StructureV3](./ptstructure/)** 文档结构化解析系统移植（全功能完成）：
   1. 📄 **布局检测**：23类文档区域（标题、正文、表格、图片、公式、印章等）
   2. 📊 **表格结构识别**：SLANeXt ViT+GRU 架构，有线/无线表格 HTML 输出

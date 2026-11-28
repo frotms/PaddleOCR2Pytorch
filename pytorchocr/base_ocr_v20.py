@@ -96,6 +96,14 @@ class BaseOCRV20:
             import paddle.fluid as fluid
             with fluid.dygraph.guard():
                 para_state_dict, opti_state_dict = fluid.load_dygraph(weights_path)
+        except ImportError:
+            # PaddlePaddle is not installed: .pdparams files are pickled
+            # dictionaries of NumPy arrays, which is enough for conversion.
+            import pickle
+            with open(weights_path, "rb") as f:
+                state = pickle.load(f)
+            para_state_dict = {k: v for k, v in state.items() if isinstance(v, np.ndarray)}
+            opti_state_dict = None
         except:
             import paddle
             import sys

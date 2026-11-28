@@ -66,6 +66,12 @@ class PPOCRv6RecConverter(BaseOCRV20):
 
     def load_paddle_weights(self, paddle_weights):
         para_state_dict, opti_state_dict = paddle_weights
+        # The pickle fallback used when PaddlePaddle is unavailable returns
+        # NumPy arrays; normalise them so the mapping logic below is shared.
+        para_state_dict = {
+            k: torch.from_numpy(v) if isinstance(v, np.ndarray) else v
+            for k, v in para_state_dict.items()
+        }
 
         skipped = 0
         for k, v in para_state_dict.items():

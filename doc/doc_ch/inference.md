@@ -21,6 +21,7 @@
     - [文本检测、方向分类和文字识别串联推理](#文本检测、方向分类和文字识别串联推理)
     - [端到端模型推理](#端到端模型推理)
     - [超分辨率模型推理](#超分辨率模型推理)
+    - [YOLO26-Text + PP-OCRv6 整页OCR推理](#yolo26-ocr推理)
     - [其他模型推理](#其他模型推理)
     - [参数列表](#参数列表)
 
@@ -636,6 +637,34 @@ python ./tools/infer/predict_sr.py --sr_yaml_path ./configs/sr/sr_telescope.yml 
 
 ![](../../doc/imgs_results/sr/sr_word_52.png)
 
+<a name="yolo26-ocr推理"></a>
+
+### YOLO26-Text + PP-OCRv6 整页OCR推理
+
+Ultralytics 的 YOLO OCR 方案（YOLO26-Text OBB 检测 + PP-OCRv6 识别）已移植为纯 PyTorch：
+
+```bash
+# 1. 转换 YOLO26-Text（需要 ultralytics 读取 .pt；推理不需要）
+python converter/yolo26_text_converter.py \
+    --src_model_path=yolo26x-text.pt \
+    --yaml_path=configs/yolo26_text/yolo26x-text.yml \
+    --save_path=ptocr_yolo26x-text.pth --verify
+
+# 2. 转换 PP-OCRv6 识别模型
+python converter/ppocr_v6_rec_converter.py \
+    --yaml_path=configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml \
+    --src_model_path=PP-OCRv6_medium_rec_pretrained.pdparams
+
+# 3. 整页 OCR
+python tools/infer/predict_yolo26_ocr.py \
+    --image_dir=doc/imgs_en \
+    --det_model_path=ptocr_yolo26x-text.pth \
+    --rec_model_path=ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth
+```
+
+完整说明（模型下载、参数、精度验证）见
+[YOLO26-Text + PP-OCRv6 移植文档](./YOLO26_OCR_Pytorch.md)。
+
 <a name="其他模型推理"></a>
 
 ### 其他模型推理
@@ -879,3 +908,7 @@ def init_args():
 - [PaddleOCR release/2.5](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.5/doc/doc_ch/inference_ppocr.md)
 - [PaddleOCR release/2.6](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.6/doc/doc_ch/inference_ppocr.md)
 - [PaddleOCR release/2.7](https://github.com/PaddlePaddle/PaddleOCR/blob/release/2.7/doc/doc_ch/inference_ppocr.md)
+- [Ultralytics YOLO OCR guide](https://docs.ultralytics.com/guides/ocr/)
+- [Ultralytics YOLO26 docs](https://docs.ultralytics.com/models/yolo26)
+- [Ultralytics repository (AGPL-3.0)](https://github.com/ultralytics/ultralytics)
+- [PP-OCRv6](https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/algorithm/PP-OCRv6/PP-OCRv6.md)
