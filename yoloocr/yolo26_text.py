@@ -333,7 +333,9 @@ class OBB26(nn.Module):
         self.reg_max = reg_max
         self.ne = ne
         self.no = nc + reg_max * 4
-        self.stride = torch.zeros(self.nl)
+        # Non-persistent buffer so ``.to(device)`` moves the strides too without
+        # adding a key to the converted state_dict.
+        self.register_buffer("stride", torch.zeros(self.nl), persistent=False)
         self.max_det = 300
         self.agnostic_nms = False
         # Ultralytics keeps the one-to-many (NMS) branch for inference by

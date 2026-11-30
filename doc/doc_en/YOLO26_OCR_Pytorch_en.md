@@ -97,24 +97,65 @@ python tools/validation/yolo26_ocr_diff.py \
 Results are written as `summary.json`, `summary.md`, and per-image reference /
 PyTorch JSON.
 
-Reported results (CPU, 24 threads, 2026-11-28):
+Reported results (CPU, 24 threads, 2026-11-30):
 
 | detector | images | words (ours/ref) | detection F1 | text F1 | line mismatches | images with exact text |
 |---|---|---|---|---|---|---|
 | yolo26n-text | 56 | 1963/1963 | 1.000000 | 1.000000 | 0 | 56 |
-| yolo26x-text | 13 | 648/648 | 1.000000 | 1.000000 | 0 | 13 |
+| yolo26x-text | 56 | 1889/1889 | 1.000000 | 1.000000 | 0 | 56 |
 
 The detector's raw output matches Ultralytics exactly (`0.0` max abs diff before
 Conv+BN fusion); PP-OCRv6 logits differ from ONNX Runtime by at most `5.5e-6`.
 See [doc/yolo26_ocr_validation/README.md](../yolo26_ocr_validation/README.md)
 for the full tables and the Chinese guide for method details.
 
+### Ultralytics HierText benchmark
+
+The Ultralytics OCR guide benchmarks 300 HierText validation photos (long side
+480-1600 px) with word F1: lowercase, letters/digits only, length >= 2, multiset
+matching within each image. The official YOLO26x-Text + PP-OCRv6 result is 77.4
+at `imgsz=1280`. `tools/validation/hiertext_ocr_benchmark.py` reproduces the
+protocol on a deterministic evenly-spaced sample. Ultralytics does not publish
+the exact 300-photo list, so the 300-photo sample used here differs (30,349
+ground-truth words vs 29,543 reported).
+
+A full 300-image run takes about 1.5 hours per engine on CPU, so the reported
+check uses a **30-image evenly-spaced sample** drawn with the same rule:
+
+- ASCII normalisation: 3,244 ground-truth words; reference and PyTorch both
+  predict 3,295 words with 2,719 true positives, **word F1 = 83.16**
+  (Unicode normalisation: 82.99);
+- 27/30 images have identical predicted-word multisets; each of the other three
+  differs by one word (`Voyesa`/`Voyea`, `CNE`/`CNEW`, `tirmctisa`/`tirctisa`),
+  with the same TP and prediction count, so word F1 is unchanged. Those words
+  have recognition confidences of about 0.38-0.55 (normal words are usually
+  above 0.9), consistent with a low-confidence single-character flip;
+- mean time: reference 17.44 s/image, PyTorch 18.74 s/image (CPU).
+
+The 30 images are not the official 300, so **83.16 is not directly comparable
+with the official 77.4**; the acceptance check is that both implementations
+produce identical word F1 on the same images. Per-image results are in
+[doc/yolo26_ocr_validation/hiertext_30/](../yolo26_ocr_validation/hiertext_30/).
+COCO-Text is training data in the official recipe and has no published
+Ultralytics accuracy table.
+
+## GPU notes
+
+The validation environment had no GPU, so the CUDA paths were reviewed
+statically but not benchmarked. The detector head strides are a non-persistent
+buffer (moved by `.to(device)`), anchor generation uses the feature-map device,
+empty NMS tensors use the input device, and all NumPy conversions are preceded
+by `.cpu()`. The recognizer traces/freezes on the target device and falls back to
+eager mode if TorchScript optimisation fails. FP32 is used; no FP16 switch is
+provided.
+
 ## Licence
 
 YOLO26-Text and the Ultralytics OCR post-processing logic are **AGPL-3.0**.
 The corresponding code in `yoloocr/` is a re-implementation of their inference
 path; comply with AGPL-3.0 when using or redistributing it. PaddleOCR and
-PP-OCRv6 are Apache-2.0.
+PP-OCRv6 are Apache-2.0. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)
+for the full inventory and compliance options.
 
 ## References
 
@@ -140,3 +181,7 @@ PP-OCRv6 are Apache-2.0.
 13. PP-OCRv6 porting guide: [skills/PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)
 14. Ultralytics AGPL-3.0 license:
     https://github.com/ultralytics/ultralytics/blob/main/LICENSE
+15. HierText dataset: https://github.com/google-research-datasets/hiertext
+16. Scene Text OBB dataset: https://docs.ultralytics.com/datasets/obb/scene-text/
+17. COCO-Text: https://bgshih.github.io/cocotext/
+18. Third-party notices: [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)

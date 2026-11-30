@@ -70,14 +70,19 @@ class PPOCRv6Recognizer:
         if bad_missing:
             raise RuntimeError(f"Missing PP-OCRv6 weights: {bad_missing[:5]}")
         self.net.eval()
-        if optimize:
-            # TorchScript inference fuses ops and is ~3-4x faster on CPU; the
-            # traced input height is fixed at 48, which is always the case here.
-            with torch.inference_mode():
-                traced = torch.jit.trace(self.net, torch.zeros(1, 3, 48, 400), strict=False)
-                self.net = torch.jit.optimize_for_inference(traced)
         self.device = torch.device(device)
         self.net.to(self.device)
+        if optimize:
+            # Trace/optimise on the target device: freezing inlines weights, so
+            # moving a frozen module across devices is not reliable.
+            try:
+                with torch.inference_mode():
+                    example = torch.zeros(1, 3, 48, 400, device=self.device)
+                    traced = torch.jit.trace(self.net, example, strict=False)
+                    self.net = torch.jit.optimize_for_inference(traced)
+            except Exception:
+                # Keep the eager module already on the target device.
+                pass
         self.batch_size = int(batch_size)
         self.max_width = int(max_width)
 

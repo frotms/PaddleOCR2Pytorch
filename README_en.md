@@ -17,11 +17,14 @@ This repository aims to
 
 **Recent updates**
 
-- 2026.11.28 **[YOLO26-Text + PP-OCRv6](./doc/doc_en/YOLO26_OCR_Pytorch_en.md)**: pure PyTorch port of the Ultralytics YOLO OCR solution
+- 2026.11.30 **[YOLO26-Text + PP-OCRv6](./doc/doc_en/YOLO26_OCR_Pytorch_en.md)**: pure PyTorch port of the Ultralytics YOLO OCR solution
   1. 🔍 **Detection**: YOLO26-Text (OBB) converted from the Ultralytics `.pt` into a standalone PyTorch model, no `ultralytics` runtime
   2. 🔤 **Recognition**: reuses the PP-OCRv6 PyTorch port already in this repository, no ONNX Runtime / PaddlePaddle
   3. 🔄 **Page OCR**: arbitrary rotation, 0°/180° disambiguation, line grouping and reading order
   4. 📊 **Parity**: per-image differential validation against the original; detection geometry error ~1e-4 px and matching text
+  5. 🧪 **Benchmark**: Ultralytics HierText word-F1 protocol reproduced (30-image sample, both pipelines agree)
+
+  See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for licensing (YOLO26-Text/Ultralytics is AGPL-3.0).
 
 - 2026.06.20 **[PP-StructureV3](./ptstructure/)** Document Structure Analysis System (full pipeline complete):
   1. 📄 **Layout Detection**: 23 categories (title, text, table, figure, formula, seal, etc.)

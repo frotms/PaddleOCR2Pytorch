@@ -246,24 +246,52 @@ for w in words:
 
 测试集：本仓库 `doc/imgs`、`doc/imgs_en` 的 25 张 OCR 图片，
 Ultralytics 文档中的 IRS Form 8802 示例图，以及其中 6 张的旋转版本
-（90°/180°/270°/30°/−15°），共 56 张；默认使用 `yolo26n-text`，
-另用 `yolo26x-text` 在 13 张覆盖表单、旋转和中/英/日/法/德/韩文本的子集上复验。
+（90°/180°/270°/30°/−15°），共 56 张；`yolo26n-text` 与 `yolo26x-text` 均跑完整 56 张。
 
 结果汇总（逐图指标见 [doc/yolo26_ocr_validation](../yolo26_ocr_validation/README.md)）：
 
 | 模型 | 图片 | 词数（本/原） | 检测F1 | 文本F1 | 字符相似度 | 行号不一致 | 文本完全一致图片 | 多边形IoU最小 | 识别置信度MAE |
 |---|---|---|---|---|---|---|---|---|---|
 | n-text | 56 | 1963/1963 | 1.000000 | 1.000000 | 1.000000 | 0 | 56 | 0.999968 | 7.00e-05 |
-| x-text | 13 | 648/648 | 1.000000 | 1.000000 | 1.000000 | 0 | 13 | 0.999964 | 1.23e-04 |
+| x-text | 56 | 1889/1889 | 1.000000 | 1.000000 | 1.000000 | 0 | 56 | 0.999964 | 4.25e-05 |
 
 ### 8.3 结果说明
 
 - 检测几何与 Ultralytics 原方案在 `1e-4` 像素量级内一致（多边形 IoU 最小值：n 0.999968 / x 0.999964）；
-- 文本结果在**全部**测试图片上与参考方案 100% 完全一致（n 56/56，x 13/13），
-  1963 / 648 个词的检测与文本 F1 均为 1.0；
+- 文本结果在**全部**测试图片上与参考方案 100% 完全一致（n 56/56，x 56/56），
+  1963 / 1889 个词的检测与文本 F1 均为 1.0；
 - 识别 logits 与 ONNX Runtime 仍有约 `5e-6` 的浮点差异；本测试集未出现字符翻转，
   但理论上极低置信度的单字符仍可能受影响，报告会逐图列出；
 - 行号、阅读顺序与原方案完全一致（行号不一致数 0）。
+
+### 8.4 Ultralytics 官方 HierText 基准复现
+
+Ultralytics OCR 指南的精度基准使用 **HierText validation 的 300 张照片**（长边 480–1600 px），
+官方指标为 word F1（`yolo26x-text` + PP-OCRv6，`imgsz=1280` 时为 **77.4**）：
+预测词与 GT 词均小写化、只保留字母/数字、长度 ≥ 2，在每张图内按多重集合匹配（不考虑位置）。
+
+复现脚本：[`tools/validation/hiertext_ocr_benchmark.py`](../../tools/validation/hiertext_ocr_benchmark.py)。
+
+- 数据：HierText `validation.jsonl.gz` + Open Images `ocr/validation.tgz`；
+- 采样：按 `image_id` 排序，筛选长边 480–1600，再等距取图；
+- Ultralytics 官方未公开 300 张的固定列表，无法逐张对齐；按上述规则抽 300 张时
+  GT 词数为 **30,349**（官方报告为 29,543）；
+- 全量 300 张在 CPU 上约需 1.5 小时/引擎。本次在相同采样规则下跑 **30 张等距样本**：
+  ASCII 归一化 GT 3,244 词，原方案与本方案均为 predicted 3,295 / TP 2,719，
+  **word F1 = 83.16**（Unicode 归一化为 82.99）；
+- 30 张中 27 张的预测词多重集合完全相同；其余 3 张各有 1 个词不同
+  （`Voyesa`/`Voyea`、`CNE`/`CNEW`、`tirmctisa`/`tirctisa`），但 TP 与预测词数相同，
+  因此 word F1 不受影响。这些词的识别置信度约 0.38–0.55（正常词通常 >0.9），
+  属于低置信度单字符翻转，与 8.3 中约 `5e-6` 的识别 logits 数值差异一致；
+- 平均耗时：原方案 17.44 s/图，PyTorch 18.74 s/图（CPU）；
+- 逐图结果见 [doc/yolo26_ocr_validation/hiertext_30/](../yolo26_ocr_validation/hiertext_30/)。
+
+> 30 张抽样与官方 300 张不是同一图片集，**83.16 不能与官方 77.4 直接比较**。
+> 本复现的验收重点是：在同一批图片上，原方案与本方案的 word F1 完全一致。
+
+> COCO-Text 在官方方案中只作为训练数据（Scene Text OBB 数据集），指南没有给出
+> COCO-Text 上的官方精度表；如需 COCO-Text 评测，可用同一脚本的指标在 COCO-Text val
+> 上运行，但没有可对齐的官方数字。
 
 ## 九、性能
 
@@ -274,21 +302,60 @@ CPU（本机 24 线程，无 GPU）：
 | YOLO26n-Text 检测 | ~0.1–0.2 s | ~0.1–0.2 s |
 | YOLO26x-Text 检测 | — | ~1.2 s |
 | 端到端，n，56 图平均 | 5.91 s | 6.45 s |
-| 端到端，x，13 图平均 | 12.18 s | 27.70 s |
+| 端到端，x，56 图平均 | 6.69 s | 7.41 s |
 
 说明：识别是主要耗时项；PyTorch 的 CPU 卷积内核弱于 ONNX Runtime，x 模型差距更明显。
 实际耗时随 CPU、词数与文本行宽度变化。TorchScript 优化已默认开启（约 3.7× 加速）；
 可用 `--no_optimize` 关闭。
 
-## 十、许可证与致谢
+### 9.1 GPU 路径说明
 
-- YOLO26-Text 模型、`ultralytics.solutions.OCR` 的算法/后处理逻辑来自
-  [Ultralytics](https://github.com/ultralytics/ultralytics)，采用 **AGPL-3.0** 许可。
-  本目录中的对应实现是对其推理逻辑的移植，使用时请遵守 AGPL-3.0。
-- PP-OCRv6 模型与识别算法来自
-  [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)（Apache-2.0）。
-- 本仓库的 PP-OCRv6 PyTorch 移植见
-  [PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)。
+验证环境没有 GPU，因此 GPU 路径只做了静态审查，未做实机 benchmark。审查后确认/修正：
+
+- YOLO26-Text 的 `head.stride` 改为 **non-persistent buffer**，`model.to("cuda")` 时随模型一起移动，
+  不进入转换后的 `state_dict`；
+- `make_anchors` 的 `torch.arange` 显式使用特征图 device；旋转 NMS 的空结果张量使用输入 device；
+- 检测输出在返回 NumPy 前统一 `.cpu()`；
+- PP-OCRv6 的前向无 CPU 硬编码张量；TorchScript 在**目标 device** 上 trace/freeze
+  （失败则回退 eager），输出 `.cpu().numpy()`；
+- 识别模型的 LightSVTR 使用 `mixer="Global"`（`HW=None`），不会触发仅支持 CPU 的 Local mask 分支。
+
+使用方式：
+
+```python
+ocr = YOLO26OCR(..., device="cuda")
+```
+
+当前实现为 FP32；未提供 FP16 开关。若需要 FP16/TensorRT，建议在 PyTorch 之外单独评估精度与许可证。
+
+## 十、许可证与合规
+
+### 10.1 第三方组件清单
+
+| 组件 | 来源 | 许可证 | 本仓库中的位置 |
+|---|---|---|---|
+| YOLO26-Text 模型结构、权重、OCR 后处理算法 | [Ultralytics](https://github.com/ultralytics/ultralytics) | **AGPL-3.0** | `yoloocr/yolo26_text.py`、`yoloocr/ocr.py`、`configs/yolo26_text/`、转换后的 `yolo26*-text` 权重 |
+| PP-OCRv6 模型、识别算法 | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Apache-2.0 | `pytorchocr/`、`configs/rec/PP-OCRv6/`、转换脚本 |
+| 本仓库其他代码 | frotms/PaddleOCR2Pytorch | Apache-2.0 | 仓库根目录 |
+
+> 本仓库整体采用 Apache-2.0，但 `yoloocr/` 中的 YOLO26-Text/OCR 移植与 Ultralytics
+> 推理逻辑高度对应，应按 **AGPL-3.0** 对待。以上为技术说明，不构成法律意见。
+> 完整清单见仓库根目录 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+
+### 10.2 可选合规策略
+
+1. **按 AGPL-3.0 分发组合作品**：保留本仓库源码可获取性，并在文档/发行物中明确
+   `yoloocr/` 及 YOLO26-Text 权重受 AGPL-3.0 约束；若通过网络提供服务，需评估 AGPL 的网络条款。
+2. **购买 Ultralytics 商业许可**：按 Ultralytics 的商业条款使用 YOLO26-Text 与相关代码，
+   再按仓库原有许可证分发。
+3. **将 AGPL 组件独立**：把 `yoloocr/` 与权重拆到单独仓库/进程，仅通过 CLI 或网络接口调用；
+   是否构成组合作品需由法务确认。
+4. **替换 AGPL 检测器**：保留 Apache-2.0 的 PP-OCRv6 识别，改用许可兼容的文本检测器
+   （例如 PaddleOCR DB 检测），代价是放弃 YOLO26-Text 的精度/速度特性。
+
+PP-OCRv6 模型与识别算法来自
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)（Apache-2.0），
+移植细节见 [PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)。
 
 ## 十一、参考（References）
 
@@ -317,3 +384,9 @@ CPU（本机 24 线程，无 GPU）：
 15. 本仓库 PP-OCRv6 移植指南: [skills/PP-OCRv6_porting_guide.md](../../skills/PP-OCRv6_porting_guide.md)
 16. Ultralytics AGPL-3.0 license:
     https://github.com/ultralytics/ultralytics/blob/main/LICENSE
+17. HierText dataset (Google Research):
+    https://github.com/google-research-datasets/hiertext
+18. Ultralytics Scene Text OBB dataset (COCO-Text + HierText):
+    https://docs.ultralytics.com/datasets/obb/scene-text/
+19. COCO-Text dataset:
+    https://bgshih.github.io/cocotext/
