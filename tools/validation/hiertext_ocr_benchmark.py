@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """HierText word-F1 benchmark for the YOLO26-Text + PP-OCRv6 OCR pipeline.
 
 Implements the protocol documented by Ultralytics for the YOLO OCR guide:

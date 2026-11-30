@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """Standalone PyTorch inference implementation of Ultralytics YOLO26-Text (OBB).
 
 Note:

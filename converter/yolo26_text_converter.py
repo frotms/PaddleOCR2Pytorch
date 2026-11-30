@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """Convert an Ultralytics ``yolo26*-text.pt`` checkpoint to a PytorchOCR state dict.
 
 Only the inference-time model is extracted: the result is a plain

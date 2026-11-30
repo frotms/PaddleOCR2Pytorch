@@ -338,20 +338,37 @@ ocr = YOLO26OCR(..., device="cuda")
 | PP-OCRv6 模型、识别算法 | [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Apache-2.0 | `pytorchocr/`、`configs/rec/PP-OCRv6/`、转换脚本 |
 | 本仓库其他代码 | frotms/PaddleOCR2Pytorch | Apache-2.0 | 仓库根目录 |
 
-> 本仓库整体采用 Apache-2.0，但 `yoloocr/` 中的 YOLO26-Text/OCR 移植与 Ultralytics
-> 推理逻辑高度对应，应按 **AGPL-3.0** 对待。以上为技术说明，不构成法律意见。
+> 本分支采用**混合许可 + 目录级隔离**：`yoloocr/` 是独立的 AGPL-3.0 组件
+> （自带 [`yoloocr/LICENSE`](../../yoloocr/LICENSE)），`configs/yolo26_text/`、转换脚本、
+> 导入 `yoloocr` 的入口/验证脚本以及分发时的 YOLO26-Text 权重同属该组件；
+> 其余代码（含 `pytorchocr/`、PP-OCRv6）仍按根目录 Apache-2.0 分发。
+> 根 `LICENSE` 不会把 AGPL 组件重新授权为 Apache-2.0。以上为技术说明，不构成法律意见。
 > 完整清单见仓库根目录 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
 
-### 10.2 可选合规策略
+### 10.2 隔离边界与合规说明
 
-1. **按 AGPL-3.0 分发组合作品**：保留本仓库源码可获取性，并在文档/发行物中明确
-   `yoloocr/` 及 YOLO26-Text 权重受 AGPL-3.0 约束；若通过网络提供服务，需评估 AGPL 的网络条款。
-2. **购买 Ultralytics 商业许可**：按 Ultralytics 的商业条款使用 YOLO26-Text 与相关代码，
+**当前策略：隔离 AGPL 组件。**
+
+- **AGPL-3.0 组件**：`yoloocr/`（含 `LICENSE`）、`configs/yolo26_text/`、
+  `converter/yolo26_text_converter.py`、`tools/infer/predict_yolo26_ocr.py`、
+  `tools/validation/yolo26_ocr_diff.py`、`tools/validation/hiertext_ocr_benchmark.py`，
+  以及分发时的 YOLO26-Text 权重（仓库未提交）。
+- **Apache-2.0**：`pytorchocr/`、`configs/rec/PP-OCRv6/`、PP-OCRv6 转换脚本、
+  `ptstructure/` 等其余代码。
+
+**Git 分支不是许可证边界**：AGPL 义务跟随上述文件/权重，无论它们位于哪个分支。
+本分支若公开、合并或打包，组件仍受 AGPL-3.0 约束；若要让 `main` 保持纯 Apache-2.0，
+不要把这些文件合并进 `main`，或把组件拆到独立仓库/进程。若改为“整个组合作品按
+AGPL-3.0 分发”，则需同步替换根 `LICENSE` 并满足 AGPL 的源码与网络条款。
+
+其他备选方案：
+
+1. **购买 Ultralytics 商业许可**：按商业条款使用 YOLO26-Text 与相关代码，
    再按仓库原有许可证分发。
-3. **将 AGPL 组件独立**：把 `yoloocr/` 与权重拆到单独仓库/进程，仅通过 CLI 或网络接口调用；
-   是否构成组合作品需由法务确认。
-4. **替换 AGPL 检测器**：保留 Apache-2.0 的 PP-OCRv6 识别，改用许可兼容的文本检测器
+2. **替换 AGPL 检测器**：保留 Apache-2.0 的 PP-OCRv6 识别，改用许可兼容的文本检测器
    （例如 PaddleOCR DB 检测），代价是放弃 YOLO26-Text 的精度/速度特性。
+3. **独立仓库/进程**：进一步把 AGPL 组件拆到单独仓库或服务，仅通过 CLI/网络接口调用；
+   是否构成组合作品需由法务确认。
 
 PP-OCRv6 模型与识别算法来自
 [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)（Apache-2.0），

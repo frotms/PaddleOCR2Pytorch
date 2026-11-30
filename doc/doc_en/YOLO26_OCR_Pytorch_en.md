@@ -151,11 +151,23 @@ provided.
 
 ## Licence
 
-YOLO26-Text and the Ultralytics OCR post-processing logic are **AGPL-3.0**.
-The corresponding code in `yoloocr/` is a re-implementation of their inference
-path; comply with AGPL-3.0 when using or redistributing it. PaddleOCR and
-PP-OCRv6 are Apache-2.0. See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)
-for the full inventory and compliance options.
+This branch uses **mixed licensing with directory-level isolation**.
+`yoloocr/` is a separate **AGPL-3.0** component with its own
+[`yoloocr/LICENSE`](../../yoloocr/LICENSE); `configs/yolo26_text/`, the
+converter, the entry points/validation scripts that import `yoloocr`, and the
+YOLO26-Text weights when distributed belong to that component. The rest of the
+repository, including `pytorchocr/` and PP-OCRv6, remains Apache-2.0 under the
+root `LICENSE`. The root Apache-2.0 license does not relicense the AGPL
+component. PaddleOCR and PP-OCRv6 are Apache-2.0.
+
+A git branch is not a licensing boundary: the AGPL obligations follow those
+files and weights wherever they are distributed. Publishing, merging, or
+packaging this branch does not make the component Apache-2.0. To keep `main`
+free of the component, do not merge these files into it or publish the
+component separately. Distributing the combined work under AGPL-3.0 would
+require changing the root license and meeting AGPL source/network terms. See
+[THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) for the inventory and
+other compliance options.
 
 ## References
 

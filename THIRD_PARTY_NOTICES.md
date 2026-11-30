@@ -12,9 +12,32 @@ PP-OCRv6 OCR port. It is a technical notice, not legal advice.
 | Repository code not listed above | frotms/PaddleOCR2Pytorch | Apache-2.0 | repository root |
 
 `yoloocr/` re-implements the Ultralytics YOLO26-Text inference graph and the
-`ultralytics.solutions.OCR` reading-order logic. Although this repository is
-distributed under Apache-2.0, those files and the YOLO26-Text weights are
-derived from AGPL-3.0 material and must be treated as AGPL-3.0.
+`ultralytics.solutions.OCR` reading-order logic. Those files and the
+YOLO26-Text weights are derived from AGPL-3.0 material and must be treated as
+AGPL-3.0.
+
+## License boundary in this branch
+
+This branch is **mixed-license**. The AGPL-3.0 component is isolated as:
+
+- `yoloocr/` — it has its own [`yoloocr/LICENSE`](yoloocr/LICENSE) (AGPL-3.0)
+  and [`yoloocr/README.md`](yoloocr/README.md);
+- `configs/yolo26_text/` architecture files;
+- the converter and entry points that link the component:
+  `converter/yolo26_text_converter.py`, `tools/infer/predict_yolo26_ocr.py`,
+  `tools/validation/yolo26_ocr_diff.py`,
+  `tools/validation/hiertext_ocr_benchmark.py`;
+- the converted `yolo26*-text` weights when distributed (they are not committed).
+
+Everything outside that boundary, including `pytorchocr/`, the PP-OCRv6
+conversion scripts/configs and `ptstructure/`, remains Apache-2.0 under the
+root [`LICENSE`](LICENSE). The root Apache-2.0 license does not relicense the
+AGPL-3.0 component.
+
+A git branch is not a licensing boundary. If this branch is published, merged,
+or packaged, the AGPL-3.0 obligations attach to the component files wherever
+they go. Keeping `main` free of the component requires not merging these files
+into it (or publishing the component separately).
 
 ## Benchmark datasets
 
@@ -30,14 +53,18 @@ files are committed to this repository.
 
 ## Compliance options
 
-The final license strategy is a project decision. Options include:
+The **current branch strategy is isolation** (option 3): `yoloocr/` and the
+files/weights listed above form a self-contained AGPL-3.0 component, while the
+rest of the repository stays Apache-2.0. Other options remain available:
 
-1. **Distribute the combined work under AGPL-3.0** and satisfy its source and
-   network-use obligations.
+1. **Distribute the combined work under AGPL-3.0** instead: this would require
+   replacing the root Apache-2.0 license and satisfying AGPL source and
+   network-use obligations for the whole distribution.
 2. **Obtain a commercial Ultralytics license** and distribute under the
    repository's existing terms.
-3. **Isolate the AGPL component** in a separate repository/process and obtain a
-   legal opinion on whether the integration is a combined work.
+3. **Isolate the AGPL component** (current strategy) in a separate
+   repository/process; obtain a legal opinion on whether the integration
+   remains a combined work.
 4. **Replace the AGPL detector** with a permissively licensed text detector and
    keep only the Apache-2.0 PP-OCRv6 recognizer.
 

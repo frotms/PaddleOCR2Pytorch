@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """Differential validation: PyTorch YOLO26-Text + PP-OCRv6 vs Ultralytics OCR.
 
 Runs the original Ultralytics solution (YOLO26-Text ``.pt`` + PP-OCRv6

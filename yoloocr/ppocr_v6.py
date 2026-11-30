@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """PP-OCRv6 text-line recognizer backed by the PytorchOCR port.
 
 This reproduces the recognition half of Ultralytics' OCR solution, which runs

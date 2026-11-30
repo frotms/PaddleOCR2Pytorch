@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """Word-level OCR pipeline: YOLO26-Text detection + PP-OCRv6 recognition.
 
 This is a PyTorch port of ``ultralytics.solutions.OCR`` (reading-order logic,

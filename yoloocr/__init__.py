@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """Pure PyTorch implementation of the Ultralytics YOLO26-Text + PP-OCRv6 OCR pipeline.
 
 The detector is converted from an Ultralytics ``yolo26*-text.pt`` checkpoint into a

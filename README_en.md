@@ -24,7 +24,7 @@ This repository aims to
   4. 📊 **Parity**: per-image differential validation against the original; detection geometry error ~1e-4 px and matching text
   5. 🧪 **Benchmark**: Ultralytics HierText word-F1 protocol reproduced (30-image sample, both pipelines agree)
 
-  See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for licensing (YOLO26-Text/Ultralytics is AGPL-3.0).
+  Licence: `yoloocr/` is a separate AGPL-3.0 component (see [yoloocr/LICENSE](./yoloocr/LICENSE)); the rest of the repository is Apache-2.0. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the inventory.
 
 - 2026.06.20 **[PP-StructureV3](./ptstructure/)** Document Structure Analysis System (full pipeline complete):
   1. 📄 **Layout Detection**: 23 categories (title, text, table, figure, formula, seal, etc.)

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the AGPL-3.0 YOLO26-Text OCR component; see yoloocr/LICENSE.
 """OCR with a pure PyTorch YOLO26-Text + PP-OCRv6 pipeline.
 
 Example:
