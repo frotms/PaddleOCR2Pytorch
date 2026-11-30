@@ -302,15 +302,14 @@ def build_summary(args, sample, records):
         "|---|---|---|---|---|---|",
     ]
     for key in ("ascii", "unicode"):
-        summary[key]["reference"]["f1"] = summary[key]["reference"]["f1"]
         lines.append(
-            "| {} | reference | {} | {} | {} | {:.2f} |".format(
+            "| {} | reference | {} | {} | {} | {:.4f} |".format(
                 key, summary[key]["gt_words"], summary[key]["reference"]["pred"],
                 summary[key]["reference"]["tp"], summary[key]["reference"]["f1"],
             )
         )
         lines.append(
-            "| {} | PyTorch | {} | {} | {} | {:.2f} |".format(
+            "| {} | PyTorch | {} | {} | {} | {:.4f} |".format(
                 key, summary[key]["gt_words"], summary[key]["pytorch"]["pred"],
                 summary[key]["pytorch"]["tp"], summary[key]["pytorch"]["f1"],
             )

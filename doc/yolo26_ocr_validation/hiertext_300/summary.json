@@ -1,0 +1,3066 @@
+{
+ "protocol": {
+  "dataset": "HierText validation",
+  "sample": "evenly spaced by image_id, long side 480-1600 px",
+  "num_images": 300,
+  "normalization": "lowercase, keep letters/digits, length >= 2, multiset match within image",
+  "imgsz": 1280
+ },
+ "environment": {
+  "python": "3.11.18",
+  "torch": "2.15.0+cpu",
+  "ultralytics": "8.4.220",
+  "onnxruntime": "1.32.0",
+  "cpu_threads": 32,
+  "gpu": false,
+  "note": "reference and PyTorch engines ran concurrently; per-image times include CPU contention"
+ },
+ "official_reference": {
+  "dataset": "HierText validation",
+  "images": 300,
+  "imgsz": 1280,
+  "word_f1": 77.4,
+  "gt_words": 29543
+ },
+ "our_300_sample_gt_words": 30349,
+ "ascii": {
+  "normalizer": "ascii",
+  "images": 300,
+  "gt_words": 30349,
+  "reference": {
+   "tp": 22904,
+   "pred": 31235,
+   "f1": 74.38295661210705
+  },
+  "pytorch": {
+   "tp": 22904,
+   "pred": 31238,
+   "f1": 74.37933330085895
+  },
+  "identical_word_multisets": 260,
+  "reference_seconds_mean": 27.72004519144694,
+  "pytorch_seconds_mean": 42.420008997122444
+ },
+ "unicode": {
+  "normalizer": "unicode",
+  "images": 300,
+  "gt_words": 30392,
+  "reference": {
+   "tp": 22894,
+   "pred": 31265,
+   "f1": 74.2624519519276
+  },
+  "pytorch": {
+   "tp": 22894,
+   "pred": 31268,
+   "f1": 74.25883879338308
+  },
+  "identical_word_multisets": 260,
+  "reference_seconds_mean": 27.72004519144694,
+  "pytorch_seconds_mean": 42.420008997122444
+ },
+ "images_with_any_word_difference": 40,
+ "images_with_tp_or_pred_difference": 6,
+ "per_image": [
+  {
+   "image_id": "002a72617c3b1335",
+   "gt_count": 76,
+   "reference_tp": 52,
+   "reference_pred": 69,
+   "pytorch_tp": 52,
+   "pytorch_pred": 69,
+   "reference_seconds": 21.91622543334961,
+   "pytorch_seconds": 44.45364832878113
+  },
+  {
+   "image_id": "012bfb1d9f9afc48",
+   "gt_count": 105,
+   "reference_tp": 104,
+   "reference_pred": 105,
+   "pytorch_tp": 104,
+   "pytorch_pred": 105,
+   "reference_seconds": 22.612606287002563,
+   "pytorch_seconds": 51.41296172142029
+  },
+  {
+   "image_id": "02062d203a421358",
+   "gt_count": 145,
+   "reference_tp": 141,
+   "reference_pred": 148,
+   "pytorch_tp": 141,
+   "pytorch_pred": 148,
+   "reference_seconds": 37.865617752075195,
+   "pytorch_seconds": 78.97426390647888
+  },
+  {
+   "image_id": "02c8733cf12ebba8",
+   "gt_count": 175,
+   "reference_tp": 121,
+   "reference_pred": 215,
+   "pytorch_tp": 121,
+   "pytorch_pred": 215,
+   "reference_seconds": 51.452847957611084,
+   "pytorch_seconds": 96.64347839355469
+  },
+  {
+   "image_id": "038f858c839906a6",
+   "gt_count": 24,
+   "reference_tp": 17,
+   "reference_pred": 29,
+   "pytorch_tp": 17,
+   "pytorch_pred": 29,
+   "reference_seconds": 13.163707256317139,
+   "pytorch_seconds": 22.12837290763855
+  },
+  {
+   "image_id": "046e05f524d46d86",
+   "gt_count": 85,
+   "reference_tp": 58,
+   "reference_pred": 125,
+   "pytorch_tp": 58,
+   "pytorch_pred": 125,
+   "reference_seconds": 30.49937605857849,
+   "pytorch_seconds": 55.685901403427124
+  },
+  {
+   "image_id": "0532d7adab8961c4",
+   "gt_count": 319,
+   "reference_tp": 301,
+   "reference_pred": 316,
+   "pytorch_tp": 301,
+   "pytorch_pred": 316,
+   "reference_seconds": 75.7927176952362,
+   "pytorch_seconds": 136.64041590690613
+  },
+  {
+   "image_id": "05ee9d2ad48c11c2",
+   "gt_count": 146,
+   "reference_tp": 76,
+   "reference_pred": 136,
+   "pytorch_tp": 76,
+   "pytorch_pred": 136,
+   "reference_seconds": 33.33393573760986,
+   "pytorch_seconds": 62.45301580429077
+  },
+  {
+   "image_id": "067f8b10014b5255",
+   "gt_count": 106,
+   "reference_tp": 101,
+   "reference_pred": 106,
+   "pytorch_tp": 101,
+   "pytorch_pred": 106,
+   "reference_seconds": 28.696678161621094,
+   "pytorch_seconds": 49.71298551559448
+  },
+  {
+   "image_id": "07f328166c0ebbf7",
+   "gt_count": 91,
+   "reference_tp": 54,
+   "reference_pred": 137,
+   "pytorch_tp": 54,
+   "pytorch_pred": 137,
+   "reference_seconds": 34.10890078544617,
+   "pytorch_seconds": 64.49098038673401
+  },
+  {
+   "image_id": "08305773da04ad9b",
+   "gt_count": 269,
+   "reference_tp": 250,
+   "reference_pred": 271,
+   "pytorch_tp": 250,
+   "pytorch_pred": 271,
+   "reference_seconds": 63.066081523895264,
+   "pytorch_seconds": 115.09057116508484
+  },
+  {
+   "image_id": "0983bde18b019dcf",
+   "gt_count": 129,
+   "reference_tp": 125,
+   "reference_pred": 129,
+   "pytorch_tp": 125,
+   "pytorch_pred": 129,
+   "reference_seconds": 32.97482442855835,
+   "pytorch_seconds": 63.36133551597595
+  },
+  {
+   "image_id": "0ae116c3ada0d021",
+   "gt_count": 30,
+   "reference_tp": 19,
+   "reference_pred": 33,
+   "pytorch_tp": 19,
+   "pytorch_pred": 33,
+   "reference_seconds": 10.825923442840576,
+   "pytorch_seconds": 18.67655634880066
+  },
+  {
+   "image_id": "0c7023f269a3270b",
+   "gt_count": 73,
+   "reference_tp": 66,
+   "reference_pred": 78,
+   "pytorch_tp": 66,
+   "pytorch_pred": 78,
+   "reference_seconds": 21.304559469223022,
+   "pytorch_seconds": 38.627541065216064
+  },
+  {
+   "image_id": "0d4b98f6e671ba04",
+   "gt_count": 109,
+   "reference_tp": 108,
+   "reference_pred": 109,
+   "pytorch_tp": 108,
+   "pytorch_pred": 109,
+   "reference_seconds": 25.545646905899048,
+   "pytorch_seconds": 48.146479845047
+  },
+  {
+   "image_id": "0e01b00e2f7d55c9",
+   "gt_count": 12,
+   "reference_tp": 6,
+   "reference_pred": 52,
+   "pytorch_tp": 6,
+   "pytorch_pred": 52,
+   "reference_seconds": 14.265596151351929,
+   "pytorch_seconds": 24.397290468215942
+  },
+  {
+   "image_id": "0f45d5fd725377ad",
+   "gt_count": 82,
+   "reference_tp": 77,
+   "reference_pred": 81,
+   "pytorch_tp": 77,
+   "pytorch_pred": 81,
+   "reference_seconds": 21.14681887626648,
+   "pytorch_seconds": 39.70193862915039
+  },
+  {
+   "image_id": "0fd766b5b6e8f7db",
+   "gt_count": 95,
+   "reference_tp": 42,
+   "reference_pred": 66,
+   "pytorch_tp": 42,
+   "pytorch_pred": 66,
+   "reference_seconds": 18.137498140335083,
+   "pytorch_seconds": 35.92201352119446
+  },
+  {
+   "image_id": "1177e2fd519784db",
+   "gt_count": 72,
+   "reference_tp": 26,
+   "reference_pred": 36,
+   "pytorch_tp": 26,
+   "pytorch_pred": 36,
+   "reference_seconds": 12.862400770187378,
+   "pytorch_seconds": 19.793891429901123
+  },
+  {
+   "image_id": "1244a2a60fe1e3b7",
+   "gt_count": 113,
+   "reference_tp": 90,
+   "reference_pred": 108,
+   "pytorch_tp": 90,
+   "pytorch_pred": 108,
+   "reference_seconds": 28.14485502243042,
+   "pytorch_seconds": 50.179200887680054
+  },
+  {
+   "image_id": "13160f4632e4206e",
+   "gt_count": 49,
+   "reference_tp": 25,
+   "reference_pred": 51,
+   "pytorch_tp": 25,
+   "pytorch_pred": 51,
+   "reference_seconds": 12.450511455535889,
+   "pytorch_seconds": 26.318379163742065
+  },
+  {
+   "image_id": "141c2ff280973553",
+   "gt_count": 191,
+   "reference_tp": 105,
+   "reference_pred": 212,
+   "pytorch_tp": 105,
+   "pytorch_pred": 212,
+   "reference_seconds": 59.54512691497803,
+   "pytorch_seconds": 106.80450582504272
+  },
+  {
+   "image_id": "14e6a0a3d2866128",
+   "gt_count": 92,
+   "reference_tp": 65,
+   "reference_pred": 92,
+   "pytorch_tp": 65,
+   "pytorch_pred": 92,
+   "reference_seconds": 30.27694010734558,
+   "pytorch_seconds": 45.65260910987854
+  },
+  {
+   "image_id": "154058472bd0c3bf",
+   "gt_count": 48,
+   "reference_tp": 20,
+   "reference_pred": 25,
+   "pytorch_tp": 20,
+   "pytorch_pred": 25,
+   "reference_seconds": 8.735602855682373,
+   "pytorch_seconds": 14.64443588256836
+  },
+  {
+   "image_id": "165841a765529adb",
+   "gt_count": 82,
+   "reference_tp": 42,
+   "reference_pred": 79,
+   "pytorch_tp": 42,
+   "pytorch_pred": 79,
+   "reference_seconds": 20.985958099365234,
+   "pytorch_seconds": 39.383098125457764
+  },
+  {
+   "image_id": "1768f5c1ffe59276",
+   "gt_count": 64,
+   "reference_tp": 60,
+   "reference_pred": 65,
+   "pytorch_tp": 60,
+   "pytorch_pred": 65,
+   "reference_seconds": 19.11793613433838,
+   "pytorch_seconds": 34.75454115867615
+  },
+  {
+   "image_id": "184a4fa1dbd30187",
+   "gt_count": 203,
+   "reference_tp": 201,
+   "reference_pred": 203,
+   "pytorch_tp": 201,
+   "pytorch_pred": 203,
+   "reference_seconds": 42.186837911605835,
+   "pytorch_seconds": 88.23661541938782
+  },
+  {
+   "image_id": "190dfcc6b9c70686",
+   "gt_count": 34,
+   "reference_tp": 31,
+   "reference_pred": 33,
+   "pytorch_tp": 31,
+   "pytorch_pred": 33,
+   "reference_seconds": 12.618502378463745,
+   "pytorch_seconds": 20.480674982070923
+  },
+  {
+   "image_id": "19f35832ded88c36",
+   "gt_count": 30,
+   "reference_tp": 28,
+   "reference_pred": 31,
+   "pytorch_tp": 28,
+   "pytorch_pred": 31,
+   "reference_seconds": 11.66955018043518,
+   "pytorch_seconds": 20.782543182373047
+  },
+  {
+   "image_id": "1ad92876e643bf3b",
+   "gt_count": 90,
+   "reference_tp": 74,
+   "reference_pred": 94,
+   "pytorch_tp": 74,
+   "pytorch_pred": 94,
+   "reference_seconds": 29.03404712677002,
+   "pytorch_seconds": 47.70411396026611
+  },
+  {
+   "image_id": "1cc17232ecf7f50c",
+   "gt_count": 36,
+   "reference_tp": 19,
+   "reference_pred": 32,
+   "pytorch_tp": 19,
+   "pytorch_pred": 32,
+   "reference_seconds": 8.72350788116455,
+   "pytorch_seconds": 17.34804391860962
+  },
+  {
+   "image_id": "1e419dd031950099",
+   "gt_count": 73,
+   "reference_tp": 41,
+   "reference_pred": 59,
+   "pytorch_tp": 41,
+   "pytorch_pred": 59,
+   "reference_seconds": 17.74013900756836,
+   "pytorch_seconds": 28.222879886627197
+  },
+  {
+   "image_id": "1f255548177b105c",
+   "gt_count": 56,
+   "reference_tp": 53,
+   "reference_pred": 56,
+   "pytorch_tp": 53,
+   "pytorch_pred": 56,
+   "reference_seconds": 22.060379028320312,
+   "pytorch_seconds": 39.686227560043335
+  },
+  {
+   "image_id": "200e91600f19e1af",
+   "gt_count": 128,
+   "reference_tp": 81,
+   "reference_pred": 198,
+   "pytorch_tp": 81,
+   "pytorch_pred": 198,
+   "reference_seconds": 53.46510910987854,
+   "pytorch_seconds": 95.06398606300354
+  },
+  {
+   "image_id": "2220ff78dd6ca0d9",
+   "gt_count": 27,
+   "reference_tp": 21,
+   "reference_pred": 27,
+   "pytorch_tp": 21,
+   "pytorch_pred": 27,
+   "reference_seconds": 7.947814226150513,
+   "pytorch_seconds": 15.749155044555664
+  },
+  {
+   "image_id": "2326a8ed5e328d67",
+   "gt_count": 272,
+   "reference_tp": 212,
+   "reference_pred": 266,
+   "pytorch_tp": 212,
+   "pytorch_pred": 266,
+   "reference_seconds": 67.21156883239746,
+   "pytorch_seconds": 133.63083028793335
+  },
+  {
+   "image_id": "2442eba4be2be4a6",
+   "gt_count": 27,
+   "reference_tp": 8,
+   "reference_pred": 18,
+   "pytorch_tp": 8,
+   "pytorch_pred": 18,
+   "reference_seconds": 6.96240496635437,
+   "pytorch_seconds": 11.02685832977295
+  },
+  {
+   "image_id": "24ddfa1233bae8eb",
+   "gt_count": 47,
+   "reference_tp": 35,
+   "reference_pred": 50,
+   "pytorch_tp": 35,
+   "pytorch_pred": 50,
+   "reference_seconds": 15.803558111190796,
+   "pytorch_seconds": 26.829867362976074
+  },
+  {
+   "image_id": "25d5a0112e9dd001",
+   "gt_count": 44,
+   "reference_tp": 20,
+   "reference_pred": 25,
+   "pytorch_tp": 20,
+   "pytorch_pred": 25,
+   "reference_seconds": 9.601524591445923,
+   "pytorch_seconds": 15.478071451187134
+  },
+  {
+   "image_id": "26f277396dad6e00",
+   "gt_count": 292,
+   "reference_tp": 291,
+   "reference_pred": 293,
+   "pytorch_tp": 291,
+   "pytorch_pred": 293,
+   "reference_seconds": 71.40276455879211,
+   "pytorch_seconds": 131.8632583618164
+  },
+  {
+   "image_id": "27dbbff1acd56a80",
+   "gt_count": 134,
+   "reference_tp": 126,
+   "reference_pred": 141,
+   "pytorch_tp": 126,
+   "pytorch_pred": 141,
+   "reference_seconds": 36.58085608482361,
+   "pytorch_seconds": 80.52743911743164
+  },
+  {
+   "image_id": "28f076fd05fa25ee",
+   "gt_count": 33,
+   "reference_tp": 24,
+   "reference_pred": 31,
+   "pytorch_tp": 24,
+   "pytorch_pred": 31,
+   "reference_seconds": 10.721983194351196,
+   "pytorch_seconds": 20.025429487228394
+  },
+  {
+   "image_id": "299c450d173f2851",
+   "gt_count": 159,
+   "reference_tp": 140,
+   "reference_pred": 158,
+   "pytorch_tp": 140,
+   "pytorch_pred": 158,
+   "reference_seconds": 37.07478618621826,
+   "pytorch_seconds": 75.20249485969543
+  },
+  {
+   "image_id": "2a8b8861dfb1fce0",
+   "gt_count": 98,
+   "reference_tp": 93,
+   "reference_pred": 99,
+   "pytorch_tp": 93,
+   "pytorch_pred": 99,
+   "reference_seconds": 26.717244148254395,
+   "pytorch_seconds": 51.2326283454895
+  },
+  {
+   "image_id": "2b73260fcddd14d9",
+   "gt_count": 18,
+   "reference_tp": 2,
+   "reference_pred": 6,
+   "pytorch_tp": 2,
+   "pytorch_pred": 6,
+   "reference_seconds": 11.218483448028564,
+   "pytorch_seconds": 21.746814727783203
+  },
+  {
+   "image_id": "2c31f643264a740d",
+   "gt_count": 139,
+   "reference_tp": 119,
+   "reference_pred": 139,
+   "pytorch_tp": 119,
+   "pytorch_pred": 139,
+   "reference_seconds": 35.33617329597473,
+   "pytorch_seconds": 70.5706033706665
+  },
+  {
+   "image_id": "2d3c84244b2604e7",
+   "gt_count": 259,
+   "reference_tp": 247,
+   "reference_pred": 265,
+   "pytorch_tp": 247,
+   "pytorch_pred": 265,
+   "reference_seconds": 62.761725664138794,
+   "pytorch_seconds": 113.21710586547852
+  },
+  {
+   "image_id": "2dc3d17d2830cad9",
+   "gt_count": 122,
+   "reference_tp": 113,
+   "reference_pred": 131,
+   "pytorch_tp": 113,
+   "pytorch_pred": 131,
+   "reference_seconds": 30.970556020736694,
+   "pytorch_seconds": 55.46566390991211
+  },
+  {
+   "image_id": "2e6e0c735f5ab39f",
+   "gt_count": 35,
+   "reference_tp": 26,
+   "reference_pred": 28,
+   "pytorch_tp": 26,
+   "pytorch_pred": 28,
+   "reference_seconds": 12.021852254867554,
+   "pytorch_seconds": 22.94748616218567
+  },
+  {
+   "image_id": "2fb9e467b76c0d23",
+   "gt_count": 117,
+   "reference_tp": 79,
+   "reference_pred": 114,
+   "pytorch_tp": 79,
+   "pytorch_pred": 114,
+   "reference_seconds": 29.44352388381958,
+   "pytorch_seconds": 52.13562798500061
+  },
+  {
+   "image_id": "30a7208a7004d7f4",
+   "gt_count": 76,
+   "reference_tp": 74,
+   "reference_pred": 76,
+   "pytorch_tp": 74,
+   "pytorch_pred": 76,
+   "reference_seconds": 20.98351263999939,
+   "pytorch_seconds": 39.71832203865051
+  },
+  {
+   "image_id": "31205fe72d27f86d",
+   "gt_count": 69,
+   "reference_tp": 54,
+   "reference_pred": 63,
+   "pytorch_tp": 54,
+   "pytorch_pred": 63,
+   "reference_seconds": 15.73345398902893,
+   "pytorch_seconds": 35.854081869125366
+  },
+  {
+   "image_id": "31cda85e8b8b31cd",
+   "gt_count": 89,
+   "reference_tp": 72,
+   "reference_pred": 87,
+   "pytorch_tp": 72,
+   "pytorch_pred": 87,
+   "reference_seconds": 23.27879524230957,
+   "pytorch_seconds": 44.215765714645386
+  },
+  {
+   "image_id": "331343d51edcc293",
+   "gt_count": 56,
+   "reference_tp": 31,
+   "reference_pred": 46,
+   "pytorch_tp": 31,
+   "pytorch_pred": 46,
+   "reference_seconds": 12.648432731628418,
+   "pytorch_seconds": 22.65832257270813
+  },
+  {
+   "image_id": "339f0faf07e2fcce",
+   "gt_count": 44,
+   "reference_tp": 27,
+   "reference_pred": 77,
+   "pytorch_tp": 27,
+   "pytorch_pred": 77,
+   "reference_seconds": 20.6525239944458,
+   "pytorch_seconds": 38.94454288482666
+  },
+  {
+   "image_id": "34ee2167a1180f55",
+   "gt_count": 66,
+   "reference_tp": 39,
+   "reference_pred": 68,
+   "pytorch_tp": 39,
+   "pytorch_pred": 68,
+   "reference_seconds": 20.26669692993164,
+   "pytorch_seconds": 39.5303418636322
+  },
+  {
+   "image_id": "360d7ca86574da12",
+   "gt_count": 144,
+   "reference_tp": 136,
+   "reference_pred": 145,
+   "pytorch_tp": 136,
+   "pytorch_pred": 145,
+   "reference_seconds": 45.43116092681885,
+   "pytorch_seconds": 80.92608046531677
+  },
+  {
+   "image_id": "369ed1b407e15e98",
+   "gt_count": 47,
+   "reference_tp": 33,
+   "reference_pred": 56,
+   "pytorch_tp": 33,
+   "pytorch_pred": 56,
+   "reference_seconds": 14.3854820728302,
+   "pytorch_seconds": 27.182773113250732
+  },
+  {
+   "image_id": "3795554e0b6dba00",
+   "gt_count": 60,
+   "reference_tp": 8,
+   "reference_pred": 34,
+   "pytorch_tp": 8,
+   "pytorch_pred": 34,
+   "reference_seconds": 12.546005487442017,
+   "pytorch_seconds": 22.109400033950806
+  },
+  {
+   "image_id": "385dbb2bdeb03817",
+   "gt_count": 23,
+   "reference_tp": 1,
+   "reference_pred": 9,
+   "pytorch_tp": 1,
+   "pytorch_pred": 9,
+   "reference_seconds": 6.3556036949157715,
+   "pytorch_seconds": 9.781110048294067
+  },
+  {
+   "image_id": "38de75cff0c08524",
+   "gt_count": 123,
+   "reference_tp": 122,
+   "reference_pred": 122,
+   "pytorch_tp": 122,
+   "pytorch_pred": 122,
+   "reference_seconds": 30.953442096710205,
+   "pytorch_seconds": 58.67349123954773
+  },
+  {
+   "image_id": "39be71bb738a5618",
+   "gt_count": 40,
+   "reference_tp": 13,
+   "reference_pred": 41,
+   "pytorch_tp": 14,
+   "pytorch_pred": 42,
+   "reference_seconds": 11.136614561080933,
+   "pytorch_seconds": 22.11011505126953
+  },
+  {
+   "image_id": "3a539030a31cdde1",
+   "gt_count": 284,
+   "reference_tp": 222,
+   "reference_pred": 261,
+   "pytorch_tp": 222,
+   "pytorch_pred": 261,
+   "reference_seconds": 62.275582790374756,
+   "pytorch_seconds": 120.35094571113586
+  },
+  {
+   "image_id": "3b57c7b5ea8522c2",
+   "gt_count": 98,
+   "reference_tp": 60,
+   "reference_pred": 84,
+   "pytorch_tp": 60,
+   "pytorch_pred": 84,
+   "reference_seconds": 23.33003306388855,
+   "pytorch_seconds": 42.44630575180054
+  },
+  {
+   "image_id": "3c57bae8f2575f7a",
+   "gt_count": 37,
+   "reference_tp": 29,
+   "reference_pred": 33,
+   "pytorch_tp": 29,
+   "pytorch_pred": 33,
+   "reference_seconds": 11.642203092575073,
+   "pytorch_seconds": 20.566133499145508
+  },
+  {
+   "image_id": "3d07029a9acac0aa",
+   "gt_count": 45,
+   "reference_tp": 39,
+   "reference_pred": 44,
+   "pytorch_tp": 39,
+   "pytorch_pred": 44,
+   "reference_seconds": 15.146015882492065,
+   "pytorch_seconds": 26.101284742355347
+  },
+  {
+   "image_id": "3d874195d3c70081",
+   "gt_count": 60,
+   "reference_tp": 25,
+   "reference_pred": 64,
+   "pytorch_tp": 25,
+   "pytorch_pred": 64,
+   "reference_seconds": 17.368710041046143,
+   "pytorch_seconds": 32.61057138442993
+  },
+  {
+   "image_id": "3e4f6d4cc08b21bf",
+   "gt_count": 76,
+   "reference_tp": 43,
+   "reference_pred": 74,
+   "pytorch_tp": 43,
+   "pytorch_pred": 74,
+   "reference_seconds": 22.568331241607666,
+   "pytorch_seconds": 40.90489649772644
+  },
+  {
+   "image_id": "3ebed15e17006b35",
+   "gt_count": 30,
+   "reference_tp": 27,
+   "reference_pred": 29,
+   "pytorch_tp": 27,
+   "pytorch_pred": 29,
+   "reference_seconds": 9.473986864089966,
+   "pytorch_seconds": 20.87286877632141
+  },
+  {
+   "image_id": "3ff6a40f4278e231",
+   "gt_count": 50,
+   "reference_tp": 31,
+   "reference_pred": 45,
+   "pytorch_tp": 31,
+   "pytorch_pred": 45,
+   "reference_seconds": 12.800247192382812,
+   "pytorch_seconds": 27.936431646347046
+  },
+  {
+   "image_id": "40e9423f6b91802c",
+   "gt_count": 277,
+   "reference_tp": 275,
+   "reference_pred": 276,
+   "pytorch_tp": 275,
+   "pytorch_pred": 276,
+   "reference_seconds": 65.4646463394165,
+   "pytorch_seconds": 124.13320827484131
+  },
+  {
+   "image_id": "413b4a29b75c4201",
+   "gt_count": 220,
+   "reference_tp": 217,
+   "reference_pred": 222,
+   "pytorch_tp": 217,
+   "pytorch_pred": 222,
+   "reference_seconds": 54.70891451835632,
+   "pytorch_seconds": 97.67240715026855
+  },
+  {
+   "image_id": "4214e1b8e7e6923e",
+   "gt_count": 107,
+   "reference_tp": 82,
+   "reference_pred": 92,
+   "pytorch_tp": 82,
+   "pytorch_pred": 92,
+   "reference_seconds": 24.692314624786377,
+   "pytorch_seconds": 41.875712156295776
+  },
+  {
+   "image_id": "426258f67d547bdc",
+   "gt_count": 122,
+   "reference_tp": 42,
+   "reference_pred": 71,
+   "pytorch_tp": 42,
+   "pytorch_pred": 71,
+   "reference_seconds": 19.126235485076904,
+   "pytorch_seconds": 34.7407546043396
+  },
+  {
+   "image_id": "439f5a9a9178e4e4",
+   "gt_count": 99,
+   "reference_tp": 73,
+   "reference_pred": 94,
+   "pytorch_tp": 73,
+   "pytorch_pred": 95,
+   "reference_seconds": 27.104443311691284,
+   "pytorch_seconds": 51.29410457611084
+  },
+  {
+   "image_id": "44f2ba542afbaca4",
+   "gt_count": 76,
+   "reference_tp": 24,
+   "reference_pred": 67,
+   "pytorch_tp": 24,
+   "pytorch_pred": 67,
+   "reference_seconds": 24.779460668563843,
+   "pytorch_seconds": 44.26977467536926
+  },
+  {
+   "image_id": "45be10d5c2c1047b",
+   "gt_count": 27,
+   "reference_tp": 17,
+   "reference_pred": 21,
+   "pytorch_tp": 17,
+   "pytorch_pred": 21,
+   "reference_seconds": 7.4995667934417725,
+   "pytorch_seconds": 11.832990646362305
+  },
+  {
+   "image_id": "46759c073f68adb2",
+   "gt_count": 53,
+   "reference_tp": 27,
+   "reference_pred": 33,
+   "pytorch_tp": 27,
+   "pytorch_pred": 33,
+   "reference_seconds": 10.757015466690063,
+   "pytorch_seconds": 22.85011076927185
+  },
+  {
+   "image_id": "4737ea0cee250d18",
+   "gt_count": 45,
+   "reference_tp": 26,
+   "reference_pred": 80,
+   "pytorch_tp": 26,
+   "pytorch_pred": 80,
+   "reference_seconds": 21.968251705169678,
+   "pytorch_seconds": 41.079397678375244
+  },
+  {
+   "image_id": "48684d9a090bc746",
+   "gt_count": 71,
+   "reference_tp": 36,
+   "reference_pred": 38,
+   "pytorch_tp": 36,
+   "pytorch_pred": 38,
+   "reference_seconds": 12.790567398071289,
+   "pytorch_seconds": 20.337329626083374
+  },
+  {
+   "image_id": "490afae9ff9e98a6",
+   "gt_count": 74,
+   "reference_tp": 58,
+   "reference_pred": 86,
+   "pytorch_tp": 58,
+   "pytorch_pred": 86,
+   "reference_seconds": 26.568055629730225,
+   "pytorch_seconds": 45.11122107505798
+  },
+  {
+   "image_id": "4a0b265496ef2c85",
+   "gt_count": 136,
+   "reference_tp": 125,
+   "reference_pred": 142,
+   "pytorch_tp": 125,
+   "pytorch_pred": 142,
+   "reference_seconds": 49.233771562576294,
+   "pytorch_seconds": 88.85098481178284
+  },
+  {
+   "image_id": "4ac125484be67681",
+   "gt_count": 64,
+   "reference_tp": 48,
+   "reference_pred": 65,
+   "pytorch_tp": 48,
+   "pytorch_pred": 65,
+   "reference_seconds": 17.45121455192566,
+   "pytorch_seconds": 31.23155903816223
+  },
+  {
+   "image_id": "4b820628cf90c17f",
+   "gt_count": 78,
+   "reference_tp": 68,
+   "reference_pred": 74,
+   "pytorch_tp": 68,
+   "pytorch_pred": 74,
+   "reference_seconds": 20.987998247146606,
+   "pytorch_seconds": 39.03230667114258
+  },
+  {
+   "image_id": "4c54e98a228679a7",
+   "gt_count": 112,
+   "reference_tp": 74,
+   "reference_pred": 314,
+   "pytorch_tp": 74,
+   "pytorch_pred": 314,
+   "reference_seconds": 71.68570899963379,
+   "pytorch_seconds": 138.66627049446106
+  },
+  {
+   "image_id": "4cea4fea0d9813ba",
+   "gt_count": 113,
+   "reference_tp": 107,
+   "reference_pred": 118,
+   "pytorch_tp": 107,
+   "pytorch_pred": 118,
+   "reference_seconds": 32.60981893539429,
+   "pytorch_seconds": 64.27283430099487
+  },
+  {
+   "image_id": "4d807fa76ef48fe1",
+   "gt_count": 81,
+   "reference_tp": 67,
+   "reference_pred": 89,
+   "pytorch_tp": 67,
+   "pytorch_pred": 89,
+   "reference_seconds": 26.097406148910522,
+   "pytorch_seconds": 44.548365116119385
+  },
+  {
+   "image_id": "4e44f6d9fe158bce",
+   "gt_count": 28,
+   "reference_tp": 22,
+   "reference_pred": 23,
+   "pytorch_tp": 22,
+   "pytorch_pred": 23,
+   "reference_seconds": 9.072036266326904,
+   "pytorch_seconds": 15.502473592758179
+  },
+  {
+   "image_id": "4f04a86194b5d994",
+   "gt_count": 45,
+   "reference_tp": 25,
+   "reference_pred": 32,
+   "pytorch_tp": 25,
+   "pytorch_pred": 32,
+   "reference_seconds": 16.317985773086548,
+   "pytorch_seconds": 30.410574436187744
+  },
+  {
+   "image_id": "4fa281b23c19ca32",
+   "gt_count": 90,
+   "reference_tp": 89,
+   "reference_pred": 89,
+   "pytorch_tp": 89,
+   "pytorch_pred": 89,
+   "reference_seconds": 30.945520401000977,
+   "pytorch_seconds": 56.03538393974304
+  },
+  {
+   "image_id": "5075e0a65470428a",
+   "gt_count": 151,
+   "reference_tp": 85,
+   "reference_pred": 129,
+   "pytorch_tp": 85,
+   "pytorch_pred": 129,
+   "reference_seconds": 31.949069499969482,
+   "pytorch_seconds": 55.12287759780884
+  },
+  {
+   "image_id": "5156f1c4068a763a",
+   "gt_count": 48,
+   "reference_tp": 48,
+   "reference_pred": 48,
+   "pytorch_tp": 48,
+   "pytorch_pred": 48,
+   "reference_seconds": 12.97810673713684,
+   "pytorch_seconds": 27.894780158996582
+  },
+  {
+   "image_id": "5262ca23757b930b",
+   "gt_count": 102,
+   "reference_tp": 80,
+   "reference_pred": 101,
+   "pytorch_tp": 80,
+   "pytorch_pred": 101,
+   "reference_seconds": 27.361574172973633,
+   "pytorch_seconds": 52.69235157966614
+  },
+  {
+   "image_id": "537379049fbd93cb",
+   "gt_count": 123,
+   "reference_tp": 82,
+   "reference_pred": 134,
+   "pytorch_tp": 82,
+   "pytorch_pred": 134,
+   "reference_seconds": 42.44581937789917,
+   "pytorch_seconds": 80.67968845367432
+  },
+  {
+   "image_id": "54b0c751287e7f8a",
+   "gt_count": 225,
+   "reference_tp": 209,
+   "reference_pred": 220,
+   "pytorch_tp": 209,
+   "pytorch_pred": 220,
+   "reference_seconds": 50.638479232788086,
+   "pytorch_seconds": 97.99106740951538
+  },
+  {
+   "image_id": "5586c695edcb2e5a",
+   "gt_count": 137,
+   "reference_tp": 127,
+   "reference_pred": 156,
+   "pytorch_tp": 127,
+   "pytorch_pred": 156,
+   "reference_seconds": 37.75340914726257,
+   "pytorch_seconds": 66.56592035293579
+  },
+  {
+   "image_id": "578e7c3936b3bbeb",
+   "gt_count": 133,
+   "reference_tp": 99,
+   "reference_pred": 121,
+   "pytorch_tp": 99,
+   "pytorch_pred": 121,
+   "reference_seconds": 29.948920011520386,
+   "pytorch_seconds": 54.81240463256836
+  },
+  {
+   "image_id": "5841f489fb1b5f77",
+   "gt_count": 81,
+   "reference_tp": 49,
+   "reference_pred": 67,
+   "pytorch_tp": 49,
+   "pytorch_pred": 67,
+   "reference_seconds": 18.679434537887573,
+   "pytorch_seconds": 32.19593000411987
+  },
+  {
+   "image_id": "58a0e272f66d774d",
+   "gt_count": 70,
+   "reference_tp": 58,
+   "reference_pred": 71,
+   "pytorch_tp": 58,
+   "pytorch_pred": 71,
+   "reference_seconds": 21.305509567260742,
+   "pytorch_seconds": 42.402244567871094
+  },
+  {
+   "image_id": "59ef33e571f06b29",
+   "gt_count": 49,
+   "reference_tp": 49,
+   "reference_pred": 49,
+   "pytorch_tp": 49,
+   "pytorch_pred": 49,
+   "reference_seconds": 17.408942699432373,
+   "pytorch_seconds": 30.694565773010254
+  },
+  {
+   "image_id": "5b3059143abdc589",
+   "gt_count": 71,
+   "reference_tp": 56,
+   "reference_pred": 70,
+   "pytorch_tp": 56,
+   "pytorch_pred": 70,
+   "reference_seconds": 18.79977512359619,
+   "pytorch_seconds": 34.29659986495972
+  },
+  {
+   "image_id": "5bdfd41e73fc8f2d",
+   "gt_count": 27,
+   "reference_tp": 24,
+   "reference_pred": 31,
+   "pytorch_tp": 24,
+   "pytorch_pred": 31,
+   "reference_seconds": 11.838322162628174,
+   "pytorch_seconds": 22.314866542816162
+  },
+  {
+   "image_id": "5cdc8dbdb49e6abf",
+   "gt_count": 290,
+   "reference_tp": 173,
+   "reference_pred": 317,
+   "pytorch_tp": 173,
+   "pytorch_pred": 317,
+   "reference_seconds": 70.82594442367554,
+   "pytorch_seconds": 134.86175680160522
+  },
+  {
+   "image_id": "5d9da5dc7dbc8203",
+   "gt_count": 286,
+   "reference_tp": 152,
+   "reference_pred": 265,
+   "pytorch_tp": 152,
+   "pytorch_pred": 265,
+   "reference_seconds": 66.49640130996704,
+   "pytorch_seconds": 125.12666392326355
+  },
+  {
+   "image_id": "5e07618a2ff3702e",
+   "gt_count": 58,
+   "reference_tp": 56,
+   "reference_pred": 60,
+   "pytorch_tp": 56,
+   "pytorch_pred": 60,
+   "reference_seconds": 19.756728410720825,
+   "pytorch_seconds": 38.736398458480835
+  },
+  {
+   "image_id": "5f22a35e8c131e02",
+   "gt_count": 48,
+   "reference_tp": 31,
+   "reference_pred": 47,
+   "pytorch_tp": 31,
+   "pytorch_pred": 47,
+   "reference_seconds": 13.323612213134766,
+   "pytorch_seconds": 24.67069697380066
+  },
+  {
+   "image_id": "611072ec17a82276",
+   "gt_count": 80,
+   "reference_tp": 77,
+   "reference_pred": 81,
+   "pytorch_tp": 77,
+   "pytorch_pred": 81,
+   "reference_seconds": 20.10595393180847,
+   "pytorch_seconds": 39.75693082809448
+  },
+  {
+   "image_id": "61e81ffc28c1b3c2",
+   "gt_count": 152,
+   "reference_tp": 140,
+   "reference_pred": 154,
+   "pytorch_tp": 140,
+   "pytorch_pred": 154,
+   "reference_seconds": 31.870418787002563,
+   "pytorch_seconds": 68.23256468772888
+  },
+  {
+   "image_id": "62e257cc31c5acef",
+   "gt_count": 62,
+   "reference_tp": 45,
+   "reference_pred": 63,
+   "pytorch_tp": 45,
+   "pytorch_pred": 63,
+   "reference_seconds": 17.506582021713257,
+   "pytorch_seconds": 34.03728127479553
+  },
+  {
+   "image_id": "638bd4798d67198a",
+   "gt_count": 210,
+   "reference_tp": 204,
+   "reference_pred": 209,
+   "pytorch_tp": 204,
+   "pytorch_pred": 209,
+   "reference_seconds": 62.181517362594604,
+   "pytorch_seconds": 113.22731637954712
+  },
+  {
+   "image_id": "6404e4604e29867d",
+   "gt_count": 33,
+   "reference_tp": 11,
+   "reference_pred": 27,
+   "pytorch_tp": 11,
+   "pytorch_pred": 27,
+   "reference_seconds": 8.989389896392822,
+   "pytorch_seconds": 18.393375396728516
+  },
+  {
+   "image_id": "655810010bb20118",
+   "gt_count": 202,
+   "reference_tp": 191,
+   "reference_pred": 199,
+   "pytorch_tp": 191,
+   "pytorch_pred": 199,
+   "reference_seconds": 43.47952151298523,
+   "pytorch_seconds": 90.99294137954712
+  },
+  {
+   "image_id": "6681494d1a4d383e",
+   "gt_count": 57,
+   "reference_tp": 26,
+   "reference_pred": 41,
+   "pytorch_tp": 26,
+   "pytorch_pred": 41,
+   "reference_seconds": 11.078036069869995,
+   "pytorch_seconds": 24.425848245620728
+  },
+  {
+   "image_id": "673aa85a040eed0b",
+   "gt_count": 36,
+   "reference_tp": 16,
+   "reference_pred": 33,
+   "pytorch_tp": 16,
+   "pytorch_pred": 33,
+   "reference_seconds": 10.091082334518433,
+   "pytorch_seconds": 21.904511213302612
+  },
+  {
+   "image_id": "67ec237312b9b462",
+   "gt_count": 51,
+   "reference_tp": 28,
+   "reference_pred": 55,
+   "pytorch_tp": 28,
+   "pytorch_pred": 55,
+   "reference_seconds": 15.983941555023193,
+   "pytorch_seconds": 27.82726526260376
+  },
+  {
+   "image_id": "68597dd8ae4ddb29",
+   "gt_count": 123,
+   "reference_tp": 116,
+   "reference_pred": 121,
+   "pytorch_tp": 116,
+   "pytorch_pred": 121,
+   "reference_seconds": 29.099597692489624,
+   "pytorch_seconds": 54.90327429771423
+  },
+  {
+   "image_id": "68adadcfab80ff61",
+   "gt_count": 64,
+   "reference_tp": 61,
+   "reference_pred": 64,
+   "pytorch_tp": 61,
+   "pytorch_pred": 64,
+   "reference_seconds": 17.5942280292511,
+   "pytorch_seconds": 34.000890493392944
+  },
+  {
+   "image_id": "68f1f0e3d15201b2",
+   "gt_count": 75,
+   "reference_tp": 58,
+   "reference_pred": 82,
+   "pytorch_tp": 58,
+   "pytorch_pred": 82,
+   "reference_seconds": 20.929176092147827,
+   "pytorch_seconds": 40.04264950752258
+  },
+  {
+   "image_id": "6a8784aca01629ff",
+   "gt_count": 62,
+   "reference_tp": 33,
+   "reference_pred": 45,
+   "pytorch_tp": 33,
+   "pytorch_pred": 45,
+   "reference_seconds": 13.093787908554077,
+   "pytorch_seconds": 26.839285135269165
+  },
+  {
+   "image_id": "6bb598814409577d",
+   "gt_count": 76,
+   "reference_tp": 69,
+   "reference_pred": 73,
+   "pytorch_tp": 69,
+   "pytorch_pred": 73,
+   "reference_seconds": 20.35839605331421,
+   "pytorch_seconds": 40.259824991226196
+  },
+  {
+   "image_id": "6ca7fbd2b041d562",
+   "gt_count": 244,
+   "reference_tp": 174,
+   "reference_pred": 231,
+   "pytorch_tp": 174,
+   "pytorch_pred": 231,
+   "reference_seconds": 58.01471185684204,
+   "pytorch_seconds": 105.51019477844238
+  },
+  {
+   "image_id": "6ce679754fa8bc1c",
+   "gt_count": 286,
+   "reference_tp": 274,
+   "reference_pred": 289,
+   "pytorch_tp": 274,
+   "pytorch_pred": 289,
+   "reference_seconds": 64.4500720500946,
+   "pytorch_seconds": 129.84275817871094
+  },
+  {
+   "image_id": "6db2a2ec8a1daa44",
+   "gt_count": 51,
+   "reference_tp": 43,
+   "reference_pred": 62,
+   "pytorch_tp": 43,
+   "pytorch_pred": 62,
+   "reference_seconds": 18.864033460617065,
+   "pytorch_seconds": 33.37179446220398
+  },
+  {
+   "image_id": "6e67af67fe64e0d0",
+   "gt_count": 39,
+   "reference_tp": 30,
+   "reference_pred": 33,
+   "pytorch_tp": 30,
+   "pytorch_pred": 33,
+   "reference_seconds": 10.317054271697998,
+   "pytorch_seconds": 19.048117876052856
+  },
+  {
+   "image_id": "6ecd7917a79d46b0",
+   "gt_count": 84,
+   "reference_tp": 76,
+   "reference_pred": 88,
+   "pytorch_tp": 76,
+   "pytorch_pred": 88,
+   "reference_seconds": 21.6090886592865,
+   "pytorch_seconds": 40.816128730773926
+  },
+  {
+   "image_id": "6f7d4687a7434bbf",
+   "gt_count": 32,
+   "reference_tp": 22,
+   "reference_pred": 29,
+   "pytorch_tp": 22,
+   "pytorch_pred": 29,
+   "reference_seconds": 10.08767557144165,
+   "pytorch_seconds": 20.72232460975647
+  },
+  {
+   "image_id": "70b850003066a941",
+   "gt_count": 50,
+   "reference_tp": 19,
+   "reference_pred": 49,
+   "pytorch_tp": 19,
+   "pytorch_pred": 49,
+   "reference_seconds": 14.93071174621582,
+   "pytorch_seconds": 25.324218273162842
+  },
+  {
+   "image_id": "71c09f1798a59212",
+   "gt_count": 177,
+   "reference_tp": 103,
+   "reference_pred": 161,
+   "pytorch_tp": 103,
+   "pytorch_pred": 161,
+   "reference_seconds": 38.34266400337219,
+   "pytorch_seconds": 75.3775749206543
+  },
+  {
+   "image_id": "7321243e6091af18",
+   "gt_count": 76,
+   "reference_tp": 44,
+   "reference_pred": 72,
+   "pytorch_tp": 44,
+   "pytorch_pred": 72,
+   "reference_seconds": 17.837973594665527,
+   "pytorch_seconds": 34.81888198852539
+  },
+  {
+   "image_id": "73c4c581414b06fb",
+   "gt_count": 151,
+   "reference_tp": 91,
+   "reference_pred": 133,
+   "pytorch_tp": 91,
+   "pytorch_pred": 133,
+   "reference_seconds": 30.89072322845459,
+   "pytorch_seconds": 60.972583055496216
+  },
+  {
+   "image_id": "743c85d498315a0e",
+   "gt_count": 41,
+   "reference_tp": 27,
+   "reference_pred": 40,
+   "pytorch_tp": 27,
+   "pytorch_pred": 40,
+   "reference_seconds": 13.791526079177856,
+   "pytorch_seconds": 29.189157009124756
+  },
+  {
+   "image_id": "74a8f061d9e498fb",
+   "gt_count": 56,
+   "reference_tp": 14,
+   "reference_pred": 19,
+   "pytorch_tp": 14,
+   "pytorch_pred": 19,
+   "reference_seconds": 7.148908853530884,
+   "pytorch_seconds": 15.566225051879883
+  },
+  {
+   "image_id": "75450a277743f68f",
+   "gt_count": 71,
+   "reference_tp": 40,
+   "reference_pred": 79,
+   "pytorch_tp": 40,
+   "pytorch_pred": 79,
+   "reference_seconds": 20.389643669128418,
+   "pytorch_seconds": 41.068076848983765
+  },
+  {
+   "image_id": "75cf3205fb81ef05",
+   "gt_count": 71,
+   "reference_tp": 36,
+   "reference_pred": 66,
+   "pytorch_tp": 36,
+   "pytorch_pred": 66,
+   "reference_seconds": 19.60593843460083,
+   "pytorch_seconds": 37.073325872421265
+  },
+  {
+   "image_id": "76863547a40aad4d",
+   "gt_count": 88,
+   "reference_tp": 34,
+   "reference_pred": 146,
+   "pytorch_tp": 34,
+   "pytorch_pred": 146,
+   "reference_seconds": 31.029298305511475,
+   "pytorch_seconds": 69.01400852203369
+  },
+  {
+   "image_id": "773068576ad46677",
+   "gt_count": 62,
+   "reference_tp": 48,
+   "reference_pred": 68,
+   "pytorch_tp": 48,
+   "pytorch_pred": 68,
+   "reference_seconds": 20.676011323928833,
+   "pytorch_seconds": 39.93060278892517
+  },
+  {
+   "image_id": "77ddaec516b4c5cd",
+   "gt_count": 52,
+   "reference_tp": 42,
+   "reference_pred": 49,
+   "pytorch_tp": 42,
+   "pytorch_pred": 49,
+   "reference_seconds": 15.065399408340454,
+   "pytorch_seconds": 29.969643354415894
+  },
+  {
+   "image_id": "78ecb642bf6fa4fe",
+   "gt_count": 40,
+   "reference_tp": 38,
+   "reference_pred": 44,
+   "pytorch_tp": 38,
+   "pytorch_pred": 44,
+   "reference_seconds": 13.081671953201294,
+   "pytorch_seconds": 25.87647032737732
+  },
+  {
+   "image_id": "798d8fcc43a19044",
+   "gt_count": 78,
+   "reference_tp": 78,
+   "reference_pred": 78,
+   "pytorch_tp": 78,
+   "pytorch_pred": 78,
+   "reference_seconds": 21.358996152877808,
+   "pytorch_seconds": 43.058494329452515
+  },
+  {
+   "image_id": "79ea3b5099d5c058",
+   "gt_count": 235,
+   "reference_tp": 186,
+   "reference_pred": 231,
+   "pytorch_tp": 186,
+   "pytorch_pred": 231,
+   "reference_seconds": 55.866796255111694,
+   "pytorch_seconds": 107.46181392669678
+  },
+  {
+   "image_id": "7a7d0f471fe900e2",
+   "gt_count": 354,
+   "reference_tp": 310,
+   "reference_pred": 364,
+   "pytorch_tp": 310,
+   "pytorch_pred": 364,
+   "reference_seconds": 79.22084736824036,
+   "pytorch_seconds": 152.4517788887024
+  },
+  {
+   "image_id": "7b37564703926a4e",
+   "gt_count": 224,
+   "reference_tp": 164,
+   "reference_pred": 231,
+   "pytorch_tp": 164,
+   "pytorch_pred": 231,
+   "reference_seconds": 55.66490697860718,
+   "pytorch_seconds": 99.27006936073303
+  },
+  {
+   "image_id": "7bf68a14e5ae8164",
+   "gt_count": 54,
+   "reference_tp": 38,
+   "reference_pred": 55,
+   "pytorch_tp": 38,
+   "pytorch_pred": 55,
+   "reference_seconds": 15.624921798706055,
+   "pytorch_seconds": 28.197736501693726
+  },
+  {
+   "image_id": "7d5f25d3c7f2eefa",
+   "gt_count": 199,
+   "reference_tp": 68,
+   "reference_pred": 318,
+   "pytorch_tp": 68,
+   "pytorch_pred": 318,
+   "reference_seconds": 77.33327531814575,
+   "pytorch_seconds": 143.30595135688782
+  },
+  {
+   "image_id": "7de2f5cff1aee947",
+   "gt_count": 234,
+   "reference_tp": 24,
+   "reference_pred": 283,
+   "pytorch_tp": 23,
+   "pytorch_pred": 282,
+   "reference_seconds": 72.02833318710327,
+   "pytorch_seconds": 140.03504014015198
+  },
+  {
+   "image_id": "7ea8e3a75c4e0a6a",
+   "gt_count": 99,
+   "reference_tp": 69,
+   "reference_pred": 92,
+   "pytorch_tp": 69,
+   "pytorch_pred": 92,
+   "reference_seconds": 22.395987033843994,
+   "pytorch_seconds": 43.49063682556152
+  },
+  {
+   "image_id": "7fa85603d2538876",
+   "gt_count": 196,
+   "reference_tp": 194,
+   "reference_pred": 197,
+   "pytorch_tp": 194,
+   "pytorch_pred": 197,
+   "reference_seconds": 61.66914987564087,
+   "pytorch_seconds": 111.15856504440308
+  },
+  {
+   "image_id": "80614efdcf5be447",
+   "gt_count": 192,
+   "reference_tp": 129,
+   "reference_pred": 234,
+   "pytorch_tp": 129,
+   "pytorch_pred": 234,
+   "reference_seconds": 62.8376739025116,
+   "pytorch_seconds": 113.87305736541748
+  },
+  {
+   "image_id": "80f21a5a480ccdd6",
+   "gt_count": 101,
+   "reference_tp": 95,
+   "reference_pred": 103,
+   "pytorch_tp": 95,
+   "pytorch_pred": 103,
+   "reference_seconds": 34.20307183265686,
+   "pytorch_seconds": 68.69172883033752
+  },
+  {
+   "image_id": "81cffaf0db128b54",
+   "gt_count": 75,
+   "reference_tp": 12,
+   "reference_pred": 13,
+   "pytorch_tp": 12,
+   "pytorch_pred": 13,
+   "reference_seconds": 5.469576120376587,
+   "pytorch_seconds": 9.69543170928955
+  },
+  {
+   "image_id": "82325235ce5d3931",
+   "gt_count": 91,
+   "reference_tp": 47,
+   "reference_pred": 98,
+   "pytorch_tp": 47,
+   "pytorch_pred": 98,
+   "reference_seconds": 25.9791202545166,
+   "pytorch_seconds": 48.32779097557068
+  },
+  {
+   "image_id": "83265d4ad42b65eb",
+   "gt_count": 95,
+   "reference_tp": 49,
+   "reference_pred": 99,
+   "pytorch_tp": 49,
+   "pytorch_pred": 99,
+   "reference_seconds": 29.496497631072998,
+   "pytorch_seconds": 55.16857647895813
+  },
+  {
+   "image_id": "83903a02870f67a3",
+   "gt_count": 268,
+   "reference_tp": 246,
+   "reference_pred": 267,
+   "pytorch_tp": 246,
+   "pytorch_pred": 267,
+   "reference_seconds": 62.92267680168152,
+   "pytorch_seconds": 116.14972376823425
+  },
+  {
+   "image_id": "845ce347eb3a6afe",
+   "gt_count": 55,
+   "reference_tp": 55,
+   "reference_pred": 55,
+   "pytorch_tp": 55,
+   "pytorch_pred": 55,
+   "reference_seconds": 18.164066791534424,
+   "pytorch_seconds": 28.512855529785156
+  },
+  {
+   "image_id": "85b03a9775a1fbde",
+   "gt_count": 217,
+   "reference_tp": 130,
+   "reference_pred": 281,
+   "pytorch_tp": 130,
+   "pytorch_pred": 281,
+   "reference_seconds": 70.37511920928955,
+   "pytorch_seconds": 124.75429821014404
+  },
+  {
+   "image_id": "867decf27251e2a2",
+   "gt_count": 66,
+   "reference_tp": 44,
+   "reference_pred": 67,
+   "pytorch_tp": 44,
+   "pytorch_pred": 67,
+   "reference_seconds": 22.12544536590576,
+   "pytorch_seconds": 32.93925976753235
+  },
+  {
+   "image_id": "870b721faf7b475d",
+   "gt_count": 29,
+   "reference_tp": 25,
+   "reference_pred": 29,
+   "pytorch_tp": 25,
+   "pytorch_pred": 29,
+   "reference_seconds": 16.283236503601074,
+   "pytorch_seconds": 15.989582061767578
+  },
+  {
+   "image_id": "8810c21650a10fcd",
+   "gt_count": 146,
+   "reference_tp": 125,
+   "reference_pred": 138,
+   "pytorch_tp": 125,
+   "pytorch_pred": 138,
+   "reference_seconds": 32.975109338760376,
+   "pytorch_seconds": 32.730427503585815
+  },
+  {
+   "image_id": "88b0fd32829904ad",
+   "gt_count": 321,
+   "reference_tp": 149,
+   "reference_pred": 531,
+   "pytorch_tp": 149,
+   "pytorch_pred": 531,
+   "reference_seconds": 143.3354732990265,
+   "pytorch_seconds": 138.38846349716187
+  },
+  {
+   "image_id": "8945b438ca69c53d",
+   "gt_count": 60,
+   "reference_tp": 20,
+   "reference_pred": 38,
+   "pytorch_tp": 20,
+   "pytorch_pred": 38,
+   "reference_seconds": 11.266173362731934,
+   "pytorch_seconds": 11.403756856918335
+  },
+  {
+   "image_id": "8a40ef856f3386fb",
+   "gt_count": 57,
+   "reference_tp": 49,
+   "reference_pred": 58,
+   "pytorch_tp": 49,
+   "pytorch_pred": 58,
+   "reference_seconds": 16.57879376411438,
+   "pytorch_seconds": 18.33223867416382
+  },
+  {
+   "image_id": "8aefbe1100e167e0",
+   "gt_count": 61,
+   "reference_tp": 51,
+   "reference_pred": 59,
+   "pytorch_tp": 51,
+   "pytorch_pred": 59,
+   "reference_seconds": 14.675297021865845,
+   "pytorch_seconds": 16.215346813201904
+  },
+  {
+   "image_id": "8bef560adb926251",
+   "gt_count": 49,
+   "reference_tp": 27,
+   "reference_pred": 54,
+   "pytorch_tp": 27,
+   "pytorch_pred": 54,
+   "reference_seconds": 13.227242946624756,
+   "pytorch_seconds": 14.475204706192017
+  },
+  {
+   "image_id": "8cddab2cac8a9f5a",
+   "gt_count": 32,
+   "reference_tp": 18,
+   "reference_pred": 35,
+   "pytorch_tp": 18,
+   "pytorch_pred": 35,
+   "reference_seconds": 9.920185804367065,
+   "pytorch_seconds": 10.783541917800903
+  },
+  {
+   "image_id": "8d7f69a59688c5f6",
+   "gt_count": 41,
+   "reference_tp": 25,
+   "reference_pred": 38,
+   "pytorch_tp": 25,
+   "pytorch_pred": 38,
+   "reference_seconds": 15.908127069473267,
+   "pytorch_seconds": 14.814053058624268
+  },
+  {
+   "image_id": "8f013afad88ab9c4",
+   "gt_count": 132,
+   "reference_tp": 132,
+   "reference_pred": 132,
+   "pytorch_tp": 132,
+   "pytorch_pred": 132,
+   "reference_seconds": 33.54303288459778,
+   "pytorch_seconds": 33.237282037734985
+  },
+  {
+   "image_id": "8f80cc3eac928e4e",
+   "gt_count": 41,
+   "reference_tp": 26,
+   "reference_pred": 49,
+   "pytorch_tp": 26,
+   "pytorch_pred": 49,
+   "reference_seconds": 16.379164457321167,
+   "pytorch_seconds": 15.211756467819214
+  },
+  {
+   "image_id": "902b8cf14489c26a",
+   "gt_count": 111,
+   "reference_tp": 54,
+   "reference_pred": 125,
+   "pytorch_tp": 54,
+   "pytorch_pred": 125,
+   "reference_seconds": 36.48892641067505,
+   "pytorch_seconds": 35.91076993942261
+  },
+  {
+   "image_id": "927605050ac52bf2",
+   "gt_count": 57,
+   "reference_tp": 51,
+   "reference_pred": 56,
+   "pytorch_tp": 51,
+   "pytorch_pred": 56,
+   "reference_seconds": 16.015024185180664,
+   "pytorch_seconds": 16.309483289718628
+  },
+  {
+   "image_id": "932d823576f57e52",
+   "gt_count": 46,
+   "reference_tp": 40,
+   "reference_pred": 44,
+   "pytorch_tp": 40,
+   "pytorch_pred": 44,
+   "reference_seconds": 15.230598211288452,
+   "pytorch_seconds": 14.417579412460327
+  },
+  {
+   "image_id": "93cfb18faa4182b7",
+   "gt_count": 67,
+   "reference_tp": 22,
+   "reference_pred": 27,
+   "pytorch_tp": 22,
+   "pytorch_pred": 27,
+   "reference_seconds": 10.180953741073608,
+   "pytorch_seconds": 9.315522909164429
+  },
+  {
+   "image_id": "9481fb68c6e7e583",
+   "gt_count": 72,
+   "reference_tp": 49,
+   "reference_pred": 72,
+   "pytorch_tp": 49,
+   "pytorch_pred": 72,
+   "reference_seconds": 21.803717851638794,
+   "pytorch_seconds": 20.53283405303955
+  },
+  {
+   "image_id": "953c7ae77abe90e1",
+   "gt_count": 44,
+   "reference_tp": 27,
+   "reference_pred": 46,
+   "pytorch_tp": 27,
+   "pytorch_pred": 46,
+   "reference_seconds": 11.689260005950928,
+   "pytorch_seconds": 11.932106494903564
+  },
+  {
+   "image_id": "96281225aff95e63",
+   "gt_count": 107,
+   "reference_tp": 107,
+   "reference_pred": 111,
+   "pytorch_tp": 107,
+   "pytorch_pred": 111,
+   "reference_seconds": 27.039538621902466,
+   "pytorch_seconds": 28.10503602027893
+  },
+  {
+   "image_id": "976149c72a2fde3e",
+   "gt_count": 14,
+   "reference_tp": 1,
+   "reference_pred": 10,
+   "pytorch_tp": 1,
+   "pytorch_pred": 10,
+   "reference_seconds": 3.8968393802642822,
+   "pytorch_seconds": 4.79328727722168
+  },
+  {
+   "image_id": "97b57ca309f9c760",
+   "gt_count": 32,
+   "reference_tp": 24,
+   "reference_pred": 33,
+   "pytorch_tp": 24,
+   "pytorch_pred": 33,
+   "reference_seconds": 9.956953763961792,
+   "pytorch_seconds": 9.4057035446167
+  },
+  {
+   "image_id": "98330c52c6102550",
+   "gt_count": 66,
+   "reference_tp": 54,
+   "reference_pred": 76,
+   "pytorch_tp": 54,
+   "pytorch_pred": 76,
+   "reference_seconds": 21.121058225631714,
+   "pytorch_seconds": 20.05530333518982
+  },
+  {
+   "image_id": "994d59ce4196369a",
+   "gt_count": 36,
+   "reference_tp": 21,
+   "reference_pred": 35,
+   "pytorch_tp": 21,
+   "pytorch_pred": 35,
+   "reference_seconds": 11.953563451766968,
+   "pytorch_seconds": 12.123977899551392
+  },
+  {
+   "image_id": "9a318a77f227a2bb",
+   "gt_count": 70,
+   "reference_tp": 54,
+   "reference_pred": 69,
+   "pytorch_tp": 54,
+   "pytorch_pred": 69,
+   "reference_seconds": 18.610233068466187,
+   "pytorch_seconds": 18.89619255065918
+  },
+  {
+   "image_id": "9aea2908fbe20915",
+   "gt_count": 60,
+   "reference_tp": 56,
+   "reference_pred": 59,
+   "pytorch_tp": 56,
+   "pytorch_pred": 59,
+   "reference_seconds": 15.544488430023193,
+   "pytorch_seconds": 16.51111674308777
+  },
+  {
+   "image_id": "9bc50232cc07d5b2",
+   "gt_count": 186,
+   "reference_tp": 163,
+   "reference_pred": 183,
+   "pytorch_tp": 163,
+   "pytorch_pred": 183,
+   "reference_seconds": 44.17425012588501,
+   "pytorch_seconds": 46.225088119506836
+  },
+  {
+   "image_id": "9c7d75ff8378fc04",
+   "gt_count": 208,
+   "reference_tp": 208,
+   "reference_pred": 212,
+   "pytorch_tp": 208,
+   "pytorch_pred": 212,
+   "reference_seconds": 45.16190791130066,
+   "pytorch_seconds": 50.70482420921326
+  },
+  {
+   "image_id": "9d7a8cdb3953fe37",
+   "gt_count": 136,
+   "reference_tp": 136,
+   "reference_pred": 136,
+   "pytorch_tp": 136,
+   "pytorch_pred": 136,
+   "reference_seconds": 37.17642068862915,
+   "pytorch_seconds": 34.7633912563324
+  },
+  {
+   "image_id": "9e0fcca265493d88",
+   "gt_count": 78,
+   "reference_tp": 47,
+   "reference_pred": 98,
+   "pytorch_tp": 47,
+   "pytorch_pred": 98,
+   "reference_seconds": 26.067150592803955,
+   "pytorch_seconds": 26.460859775543213
+  },
+  {
+   "image_id": "9fe785e3f2ea6f25",
+   "gt_count": 108,
+   "reference_tp": 92,
+   "reference_pred": 106,
+   "pytorch_tp": 92,
+   "pytorch_pred": 106,
+   "reference_seconds": 29.4840726852417,
+   "pytorch_seconds": 29.074945211410522
+  },
+  {
+   "image_id": "a058d9561cdb9540",
+   "gt_count": 46,
+   "reference_tp": 43,
+   "reference_pred": 48,
+   "pytorch_tp": 43,
+   "pytorch_pred": 48,
+   "reference_seconds": 15.492093563079834,
+   "pytorch_seconds": 16.97630286216736
+  },
+  {
+   "image_id": "a0ee219f05e2a1f9",
+   "gt_count": 75,
+   "reference_tp": 39,
+   "reference_pred": 53,
+   "pytorch_tp": 39,
+   "pytorch_pred": 53,
+   "reference_seconds": 13.816205501556396,
+   "pytorch_seconds": 13.90812873840332
+  },
+  {
+   "image_id": "a16527a081cfad77",
+   "gt_count": 200,
+   "reference_tp": 173,
+   "reference_pred": 189,
+   "pytorch_tp": 173,
+   "pytorch_pred": 189,
+   "reference_seconds": 44.623565673828125,
+   "pytorch_seconds": 44.216397523880005
+  },
+  {
+   "image_id": "a24d6a2c03c7e3f0",
+   "gt_count": 91,
+   "reference_tp": 46,
+   "reference_pred": 94,
+   "pytorch_tp": 46,
+   "pytorch_pred": 94,
+   "reference_seconds": 28.21049213409424,
+   "pytorch_seconds": 28.512205600738525
+  },
+  {
+   "image_id": "a3335d4757d72cb7",
+   "gt_count": 92,
+   "reference_tp": 87,
+   "reference_pred": 107,
+   "pytorch_tp": 87,
+   "pytorch_pred": 107,
+   "reference_seconds": 32.899638652801514,
+   "pytorch_seconds": 30.868744611740112
+  },
+  {
+   "image_id": "a37fe11243a80824",
+   "gt_count": 63,
+   "reference_tp": 54,
+   "reference_pred": 61,
+   "pytorch_tp": 54,
+   "pytorch_pred": 61,
+   "reference_seconds": 15.792237520217896,
+   "pytorch_seconds": 15.812669277191162
+  },
+  {
+   "image_id": "a46c42324fd5e86d",
+   "gt_count": 153,
+   "reference_tp": 109,
+   "reference_pred": 155,
+   "pytorch_tp": 109,
+   "pytorch_pred": 155,
+   "reference_seconds": 39.8871705532074,
+   "pytorch_seconds": 38.776198387145996
+  },
+  {
+   "image_id": "a4e2a75d729799a9",
+   "gt_count": 227,
+   "reference_tp": 202,
+   "reference_pred": 223,
+   "pytorch_tp": 202,
+   "pytorch_pred": 223,
+   "reference_seconds": 50.65945291519165,
+   "pytorch_seconds": 51.0369131565094
+  },
+  {
+   "image_id": "a54ddf1e6277925d",
+   "gt_count": 142,
+   "reference_tp": 140,
+   "reference_pred": 143,
+   "pytorch_tp": 140,
+   "pytorch_pred": 143,
+   "reference_seconds": 32.38058948516846,
+   "pytorch_seconds": 35.023600339889526
+  },
+  {
+   "image_id": "a66b594954509b88",
+   "gt_count": 32,
+   "reference_tp": 18,
+   "reference_pred": 36,
+   "pytorch_tp": 18,
+   "pytorch_pred": 36,
+   "reference_seconds": 17.50536799430847,
+   "pytorch_seconds": 14.293040752410889
+  },
+  {
+   "image_id": "a70c2664cc03e480",
+   "gt_count": 67,
+   "reference_tp": 51,
+   "reference_pred": 61,
+   "pytorch_tp": 51,
+   "pytorch_pred": 61,
+   "reference_seconds": 17.44060206413269,
+   "pytorch_seconds": 19.782409191131592
+  },
+  {
+   "image_id": "a8e61071d4db04b0",
+   "gt_count": 173,
+   "reference_tp": 113,
+   "reference_pred": 156,
+   "pytorch_tp": 114,
+   "pytorch_pred": 156,
+   "reference_seconds": 45.4349160194397,
+   "pytorch_seconds": 45.965943574905396
+  },
+  {
+   "image_id": "a9ebd5e98ca02c94",
+   "gt_count": 45,
+   "reference_tp": 14,
+   "reference_pred": 50,
+   "pytorch_tp": 14,
+   "pytorch_pred": 50,
+   "reference_seconds": 14.687670230865479,
+   "pytorch_seconds": 14.216784954071045
+  },
+  {
+   "image_id": "ab1b97c8e766fa46",
+   "gt_count": 26,
+   "reference_tp": 26,
+   "reference_pred": 26,
+   "pytorch_tp": 26,
+   "pytorch_pred": 26,
+   "reference_seconds": 8.237780332565308,
+   "pytorch_seconds": 8.237160921096802
+  },
+  {
+   "image_id": "ab6fb759938e462b",
+   "gt_count": 23,
+   "reference_tp": 20,
+   "reference_pred": 23,
+   "pytorch_tp": 20,
+   "pytorch_pred": 23,
+   "reference_seconds": 8.21093225479126,
+   "pytorch_seconds": 6.681429147720337
+  },
+  {
+   "image_id": "ac3d773811c66875",
+   "gt_count": 56,
+   "reference_tp": 19,
+   "reference_pred": 22,
+   "pytorch_tp": 19,
+   "pytorch_pred": 22,
+   "reference_seconds": 8.328369855880737,
+   "pytorch_seconds": 7.79239296913147
+  },
+  {
+   "image_id": "ac9bd37be02371e4",
+   "gt_count": 60,
+   "reference_tp": 30,
+   "reference_pred": 59,
+   "pytorch_tp": 30,
+   "pytorch_pred": 59,
+   "reference_seconds": 16.53012466430664,
+   "pytorch_seconds": 16.25432801246643
+  },
+  {
+   "image_id": "ad7691eae2816d16",
+   "gt_count": 30,
+   "reference_tp": 12,
+   "reference_pred": 28,
+   "pytorch_tp": 12,
+   "pytorch_pred": 28,
+   "reference_seconds": 9.565210103988647,
+   "pytorch_seconds": 10.00012493133545
+  },
+  {
+   "image_id": "adf5b660bcebbcdd",
+   "gt_count": 22,
+   "reference_tp": 17,
+   "reference_pred": 21,
+   "pytorch_tp": 17,
+   "pytorch_pred": 21,
+   "reference_seconds": 7.429993629455566,
+   "pytorch_seconds": 7.652251243591309
+  },
+  {
+   "image_id": "aea89976939d8d43",
+   "gt_count": 130,
+   "reference_tp": 88,
+   "reference_pred": 161,
+   "pytorch_tp": 88,
+   "pytorch_pred": 161,
+   "reference_seconds": 43.28544521331787,
+   "pytorch_seconds": 45.81252121925354
+  },
+  {
+   "image_id": "af476ad416e8e8cc",
+   "gt_count": 197,
+   "reference_tp": 125,
+   "reference_pred": 189,
+   "pytorch_tp": 125,
+   "pytorch_pred": 189,
+   "reference_seconds": 51.345033168792725,
+   "pytorch_seconds": 49.86679220199585
+  },
+  {
+   "image_id": "b041d855cd129c74",
+   "gt_count": 68,
+   "reference_tp": 58,
+   "reference_pred": 68,
+   "pytorch_tp": 58,
+   "pytorch_pred": 68,
+   "reference_seconds": 18.045586347579956,
+   "pytorch_seconds": 18.07578182220459
+  },
+  {
+   "image_id": "b0d2e7080fe72bdb",
+   "gt_count": 44,
+   "reference_tp": 39,
+   "reference_pred": 45,
+   "pytorch_tp": 39,
+   "pytorch_pred": 45,
+   "reference_seconds": 12.62080979347229,
+   "pytorch_seconds": 13.371532678604126
+  },
+  {
+   "image_id": "b1a4bc0f59530104",
+   "gt_count": 186,
+   "reference_tp": 125,
+   "reference_pred": 183,
+   "pytorch_tp": 125,
+   "pytorch_pred": 183,
+   "reference_seconds": 41.634982109069824,
+   "pytorch_seconds": 43.85566782951355
+  },
+  {
+   "image_id": "b2ab54c48633d102",
+   "gt_count": 39,
+   "reference_tp": 25,
+   "reference_pred": 38,
+   "pytorch_tp": 25,
+   "pytorch_pred": 38,
+   "reference_seconds": 12.212353944778442,
+   "pytorch_seconds": 12.139881610870361
+  },
+  {
+   "image_id": "b35065e15af8a57c",
+   "gt_count": 94,
+   "reference_tp": 50,
+   "reference_pred": 115,
+   "pytorch_tp": 50,
+   "pytorch_pred": 115,
+   "reference_seconds": 30.91794228553772,
+   "pytorch_seconds": 30.812042236328125
+  },
+  {
+   "image_id": "b3acef0d0d4c3da7",
+   "gt_count": 75,
+   "reference_tp": 68,
+   "reference_pred": 75,
+   "pytorch_tp": 68,
+   "pytorch_pred": 75,
+   "reference_seconds": 21.280033111572266,
+   "pytorch_seconds": 19.262097358703613
+  },
+  {
+   "image_id": "b461e26bf5258272",
+   "gt_count": 34,
+   "reference_tp": 26,
+   "reference_pred": 34,
+   "pytorch_tp": 26,
+   "pytorch_pred": 34,
+   "reference_seconds": 16.005992889404297,
+   "pytorch_seconds": 14.944446802139282
+  },
+  {
+   "image_id": "b4cc87af903b8270",
+   "gt_count": 37,
+   "reference_tp": 24,
+   "reference_pred": 34,
+   "pytorch_tp": 24,
+   "pytorch_pred": 34,
+   "reference_seconds": 13.940285444259644,
+   "pytorch_seconds": 12.994383573532104
+  },
+  {
+   "image_id": "b5f5328791706e65",
+   "gt_count": 191,
+   "reference_tp": 119,
+   "reference_pred": 262,
+   "pytorch_tp": 118,
+   "pytorch_pred": 262,
+   "reference_seconds": 63.16933012008667,
+   "pytorch_seconds": 64.45860695838928
+  },
+  {
+   "image_id": "b6f77fde778118e6",
+   "gt_count": 30,
+   "reference_tp": 13,
+   "reference_pred": 18,
+   "pytorch_tp": 13,
+   "pytorch_pred": 18,
+   "reference_seconds": 8.59936237335205,
+   "pytorch_seconds": 7.857375860214233
+  },
+  {
+   "image_id": "b7c7ccf2e0c2514f",
+   "gt_count": 100,
+   "reference_tp": 51,
+   "reference_pred": 105,
+   "pytorch_tp": 51,
+   "pytorch_pred": 105,
+   "reference_seconds": 25.628046989440918,
+   "pytorch_seconds": 24.95242428779602
+  },
+  {
+   "image_id": "b8e086d44d32d6a3",
+   "gt_count": 72,
+   "reference_tp": 59,
+   "reference_pred": 72,
+   "pytorch_tp": 59,
+   "pytorch_pred": 72,
+   "reference_seconds": 19.628150463104248,
+   "pytorch_seconds": 19.614878177642822
+  },
+  {
+   "image_id": "ba5c0190fefe90ee",
+   "gt_count": 69,
+   "reference_tp": 37,
+   "reference_pred": 91,
+   "pytorch_tp": 37,
+   "pytorch_pred": 91,
+   "reference_seconds": 25.419896602630615,
+   "pytorch_seconds": 24.297053813934326
+  },
+  {
+   "image_id": "bbe51b4d4c6abb60",
+   "gt_count": 159,
+   "reference_tp": 155,
+   "reference_pred": 160,
+   "pytorch_tp": 155,
+   "pytorch_pred": 160,
+   "reference_seconds": 36.41496539115906,
+   "pytorch_seconds": 39.05317234992981
+  },
+  {
+   "image_id": "bc673e80701102b0",
+   "gt_count": 86,
+   "reference_tp": 77,
+   "reference_pred": 90,
+   "pytorch_tp": 77,
+   "pytorch_pred": 90,
+   "reference_seconds": 27.853872537612915,
+   "pytorch_seconds": 25.711522817611694
+  },
+  {
+   "image_id": "bdc508254b92ff40",
+   "gt_count": 149,
+   "reference_tp": 137,
+   "reference_pred": 161,
+   "pytorch_tp": 137,
+   "pytorch_pred": 161,
+   "reference_seconds": 38.50113010406494,
+   "pytorch_seconds": 42.32244253158569
+  },
+  {
+   "image_id": "be03199fbd6828bd",
+   "gt_count": 57,
+   "reference_tp": 42,
+   "reference_pred": 62,
+   "pytorch_tp": 42,
+   "pytorch_pred": 62,
+   "reference_seconds": 17.493220329284668,
+   "pytorch_seconds": 16.807899713516235
+  },
+  {
+   "image_id": "bf264e83b996725d",
+   "gt_count": 246,
+   "reference_tp": 61,
+   "reference_pred": 274,
+   "pytorch_tp": 61,
+   "pytorch_pred": 274,
+   "reference_seconds": 59.533716440200806,
+   "pytorch_seconds": 65.59543800354004
+  },
+  {
+   "image_id": "bfa1ecc0aa6e9711",
+   "gt_count": 156,
+   "reference_tp": 150,
+   "reference_pred": 153,
+   "pytorch_tp": 150,
+   "pytorch_pred": 153,
+   "reference_seconds": 37.90143799781799,
+   "pytorch_seconds": 38.65163564682007
+  },
+  {
+   "image_id": "c00455713bb72880",
+   "gt_count": 102,
+   "reference_tp": 95,
+   "reference_pred": 101,
+   "pytorch_tp": 95,
+   "pytorch_pred": 101,
+   "reference_seconds": 28.711505651474,
+   "pytorch_seconds": 27.019413232803345
+  },
+  {
+   "image_id": "c1a0d647178b0b6e",
+   "gt_count": 38,
+   "reference_tp": 21,
+   "reference_pred": 51,
+   "pytorch_tp": 21,
+   "pytorch_pred": 51,
+   "reference_seconds": 17.11063551902771,
+   "pytorch_seconds": 16.36184072494507
+  },
+  {
+   "image_id": "c29c95348ac50688",
+   "gt_count": 35,
+   "reference_tp": 26,
+   "reference_pred": 28,
+   "pytorch_tp": 26,
+   "pytorch_pred": 28,
+   "reference_seconds": 9.604872703552246,
+   "pytorch_seconds": 9.007908582687378
+  },
+  {
+   "image_id": "c3421dd00e99672d",
+   "gt_count": 71,
+   "reference_tp": 47,
+   "reference_pred": 88,
+   "pytorch_tp": 47,
+   "pytorch_pred": 88,
+   "reference_seconds": 25.75312042236328,
+   "pytorch_seconds": 22.98731303215027
+  },
+  {
+   "image_id": "c3ec492f39ba2cf8",
+   "gt_count": 41,
+   "reference_tp": 28,
+   "reference_pred": 43,
+   "pytorch_tp": 28,
+   "pytorch_pred": 43,
+   "reference_seconds": 12.058674097061157,
+   "pytorch_seconds": 12.312910795211792
+  },
+  {
+   "image_id": "c4962d6f41bcbaff",
+   "gt_count": 33,
+   "reference_tp": 12,
+   "reference_pred": 29,
+   "pytorch_tp": 12,
+   "pytorch_pred": 29,
+   "reference_seconds": 9.263964653015137,
+   "pytorch_seconds": 9.172937631607056
+  },
+  {
+   "image_id": "c4e5700442be90e4",
+   "gt_count": 50,
+   "reference_tp": 38,
+   "reference_pred": 57,
+   "pytorch_tp": 38,
+   "pytorch_pred": 57,
+   "reference_seconds": 19.692936420440674,
+   "pytorch_seconds": 16.79203963279724
+  },
+  {
+   "image_id": "c5b3801984c98e40",
+   "gt_count": 88,
+   "reference_tp": 31,
+   "reference_pred": 161,
+   "pytorch_tp": 31,
+   "pytorch_pred": 161,
+   "reference_seconds": 40.56932067871094,
+   "pytorch_seconds": 40.79830622673035
+  },
+  {
+   "image_id": "c6706d06947cc8db",
+   "gt_count": 51,
+   "reference_tp": 34,
+   "reference_pred": 113,
+   "pytorch_tp": 34,
+   "pytorch_pred": 113,
+   "reference_seconds": 27.138136386871338,
+   "pytorch_seconds": 26.586777448654175
+  },
+  {
+   "image_id": "c825b89a7e98b1eb",
+   "gt_count": 110,
+   "reference_tp": 66,
+   "reference_pred": 94,
+   "pytorch_tp": 66,
+   "pytorch_pred": 94,
+   "reference_seconds": 24.708876132965088,
+   "pytorch_seconds": 24.25702142715454
+  },
+  {
+   "image_id": "c917b5a9ca321696",
+   "gt_count": 80,
+   "reference_tp": 78,
+   "reference_pred": 80,
+   "pytorch_tp": 78,
+   "pytorch_pred": 80,
+   "reference_seconds": 24.946457624435425,
+   "pytorch_seconds": 25.611709594726562
+  },
+  {
+   "image_id": "c97ff293a9a809a2",
+   "gt_count": 161,
+   "reference_tp": 33,
+   "reference_pred": 77,
+   "pytorch_tp": 33,
+   "pytorch_pred": 79,
+   "reference_seconds": 19.649598598480225,
+   "pytorch_seconds": 54.338844776153564
+  },
+  {
+   "image_id": "ca006c4d55df903e",
+   "gt_count": 322,
+   "reference_tp": 298,
+   "reference_pred": 350,
+   "pytorch_tp": 298,
+   "pytorch_pred": 350,
+   "reference_seconds": 86.55004096031189,
+   "pytorch_seconds": 399.42079877853394
+  },
+  {
+   "image_id": "ca53d1296468fadc",
+   "gt_count": 56,
+   "reference_tp": 45,
+   "reference_pred": 55,
+   "pytorch_tp": 45,
+   "pytorch_pred": 55,
+   "reference_seconds": 14.21077561378479,
+   "pytorch_seconds": 71.73280692100525
+  },
+  {
+   "image_id": "cc302d25c52e2da6",
+   "gt_count": 106,
+   "reference_tp": 92,
+   "reference_pred": 136,
+   "pytorch_tp": 92,
+   "pytorch_pred": 136,
+   "reference_seconds": 40.85803723335266,
+   "pytorch_seconds": 150.77456784248352
+  },
+  {
+   "image_id": "ccfb6e1e57489b5b",
+   "gt_count": 63,
+   "reference_tp": 40,
+   "reference_pred": 64,
+   "pytorch_tp": 40,
+   "pytorch_pred": 64,
+   "reference_seconds": 19.141148328781128,
+   "pytorch_seconds": 31.18487048149109
+  },
+  {
+   "image_id": "ce57c6105f89c98d",
+   "gt_count": 66,
+   "reference_tp": 49,
+   "reference_pred": 65,
+   "pytorch_tp": 49,
+   "pytorch_pred": 65,
+   "reference_seconds": 17.493836164474487,
+   "pytorch_seconds": 17.802417993545532
+  },
+  {
+   "image_id": "cf0142eb3037dde5",
+   "gt_count": 70,
+   "reference_tp": 51,
+   "reference_pred": 70,
+   "pytorch_tp": 51,
+   "pytorch_pred": 70,
+   "reference_seconds": 20.650635957717896,
+   "pytorch_seconds": 20.084885358810425
+  },
+  {
+   "image_id": "d082851626549c39",
+   "gt_count": 36,
+   "reference_tp": 36,
+   "reference_pred": 36,
+   "pytorch_tp": 36,
+   "pytorch_pred": 36,
+   "reference_seconds": 11.697412014007568,
+   "pytorch_seconds": 12.896805047988892
+  },
+  {
+   "image_id": "d14658b78cec2cf7",
+   "gt_count": 34,
+   "reference_tp": 18,
+   "reference_pred": 24,
+   "pytorch_tp": 18,
+   "pytorch_pred": 24,
+   "reference_seconds": 9.175970315933228,
+   "pytorch_seconds": 9.112959861755371
+  },
+  {
+   "image_id": "d292dbb21d93ede5",
+   "gt_count": 137,
+   "reference_tp": 110,
+   "reference_pred": 146,
+   "pytorch_tp": 110,
+   "pytorch_pred": 146,
+   "reference_seconds": 45.634868144989014,
+   "pytorch_seconds": 43.752341985702515
+  },
+  {
+   "image_id": "d35f5e9ced5515b8",
+   "gt_count": 59,
+   "reference_tp": 57,
+   "reference_pred": 59,
+   "pytorch_tp": 57,
+   "pytorch_pred": 59,
+   "reference_seconds": 19.1515691280365,
+   "pytorch_seconds": 18.093324184417725
+  },
+  {
+   "image_id": "d3d338ac14bf48ad",
+   "gt_count": 183,
+   "reference_tp": 93,
+   "reference_pred": 296,
+   "pytorch_tp": 93,
+   "pytorch_pred": 296,
+   "reference_seconds": 74.07095050811768,
+   "pytorch_seconds": 79.73721766471863
+  },
+  {
+   "image_id": "d4af94dc678962fd",
+   "gt_count": 147,
+   "reference_tp": 143,
+   "reference_pred": 147,
+   "pytorch_tp": 143,
+   "pytorch_pred": 147,
+   "reference_seconds": 34.67795538902283,
+   "pytorch_seconds": 36.24347972869873
+  },
+  {
+   "image_id": "d58d4d50211f605e",
+   "gt_count": 88,
+   "reference_tp": 81,
+   "reference_pred": 88,
+   "pytorch_tp": 81,
+   "pytorch_pred": 88,
+   "reference_seconds": 22.499804496765137,
+   "pytorch_seconds": 22.438426733016968
+  },
+  {
+   "image_id": "d6b587cc8f047c28",
+   "gt_count": 44,
+   "reference_tp": 20,
+   "reference_pred": 30,
+   "pytorch_tp": 20,
+   "pytorch_pred": 30,
+   "reference_seconds": 9.400153636932373,
+   "pytorch_seconds": 8.977255582809448
+  },
+  {
+   "image_id": "d7817c5120b73946",
+   "gt_count": 190,
+   "reference_tp": 181,
+   "reference_pred": 188,
+   "pytorch_tp": 181,
+   "pytorch_pred": 188,
+   "reference_seconds": 51.70504665374756,
+   "pytorch_seconds": 48.80626463890076
+  },
+  {
+   "image_id": "d848f72dbe4cdf9b",
+   "gt_count": 14,
+   "reference_tp": 10,
+   "reference_pred": 20,
+   "pytorch_tp": 10,
+   "pytorch_pred": 20,
+   "reference_seconds": 8.562437057495117,
+   "pytorch_seconds": 8.616772413253784
+  },
+  {
+   "image_id": "d8f6c27c291cccbf",
+   "gt_count": 92,
+   "reference_tp": 38,
+   "reference_pred": 67,
+   "pytorch_tp": 38,
+   "pytorch_pred": 67,
+   "reference_seconds": 18.599215030670166,
+   "pytorch_seconds": 19.547904014587402
+  },
+  {
+   "image_id": "d9e9136836ad922a",
+   "gt_count": 41,
+   "reference_tp": 39,
+   "reference_pred": 39,
+   "pytorch_tp": 39,
+   "pytorch_pred": 39,
+   "reference_seconds": 15.590219974517822,
+   "pytorch_seconds": 15.490644693374634
+  },
+  {
+   "image_id": "da58ad07eda4927b",
+   "gt_count": 92,
+   "reference_tp": 74,
+   "reference_pred": 75,
+   "pytorch_tp": 74,
+   "pytorch_pred": 75,
+   "reference_seconds": 19.632855653762817,
+   "pytorch_seconds": 20.8007915019989
+  },
+  {
+   "image_id": "db58a11c4f59fe20",
+   "gt_count": 47,
+   "reference_tp": 27,
+   "reference_pred": 54,
+   "pytorch_tp": 27,
+   "pytorch_pred": 54,
+   "reference_seconds": 17.614169120788574,
+   "pytorch_seconds": 15.519675254821777
+  },
+  {
+   "image_id": "dc44428b8cc592bb",
+   "gt_count": 159,
+   "reference_tp": 110,
+   "reference_pred": 171,
+   "pytorch_tp": 110,
+   "pytorch_pred": 171,
+   "reference_seconds": 38.23153901100159,
+   "pytorch_seconds": 43.88872718811035
+  },
+  {
+   "image_id": "dced6eeb59f4bbcf",
+   "gt_count": 163,
+   "reference_tp": 149,
+   "reference_pred": 183,
+   "pytorch_tp": 149,
+   "pytorch_pred": 183,
+   "reference_seconds": 42.278775215148926,
+   "pytorch_seconds": 42.85889792442322
+  },
+  {
+   "image_id": "dd90edd054effcaa",
+   "gt_count": 45,
+   "reference_tp": 16,
+   "reference_pred": 27,
+   "pytorch_tp": 16,
+   "pytorch_pred": 27,
+   "reference_seconds": 10.179125785827637,
+   "pytorch_seconds": 8.721267461776733
+  },
+  {
+   "image_id": "de95864b12e0162d",
+   "gt_count": 97,
+   "reference_tp": 76,
+   "reference_pred": 112,
+   "pytorch_tp": 76,
+   "pytorch_pred": 112,
+   "reference_seconds": 34.322829246520996,
+   "pytorch_seconds": 33.25165796279907
+  },
+  {
+   "image_id": "df6bdf921bd8ba21",
+   "gt_count": 41,
+   "reference_tp": 24,
+   "reference_pred": 41,
+   "pytorch_tp": 24,
+   "pytorch_pred": 41,
+   "reference_seconds": 13.463821172714233,
+   "pytorch_seconds": 13.962085008621216
+  },
+  {
+   "image_id": "dfd1096a8cfa4c7e",
+   "gt_count": 161,
+   "reference_tp": 158,
+   "reference_pred": 162,
+   "pytorch_tp": 158,
+   "pytorch_pred": 162,
+   "reference_seconds": 38.24186420440674,
+   "pytorch_seconds": 39.09575128555298
+  },
+  {
+   "image_id": "e05bcbb8e7600e24",
+   "gt_count": 108,
+   "reference_tp": 99,
+   "reference_pred": 109,
+   "pytorch_tp": 99,
+   "pytorch_pred": 109,
+   "reference_seconds": 26.91264772415161,
+   "pytorch_seconds": 26.68069052696228
+  },
+  {
+   "image_id": "e11456bf12285ed3",
+   "gt_count": 107,
+   "reference_tp": 67,
+   "reference_pred": 88,
+   "pytorch_tp": 67,
+   "pytorch_pred": 88,
+   "reference_seconds": 22.443533182144165,
+   "pytorch_seconds": 22.63506770133972
+  },
+  {
+   "image_id": "e208f4673281283b",
+   "gt_count": 72,
+   "reference_tp": 52,
+   "reference_pred": 73,
+   "pytorch_tp": 52,
+   "pytorch_pred": 73,
+   "reference_seconds": 21.76701068878174,
+   "pytorch_seconds": 20.25088620185852
+  },
+  {
+   "image_id": "e36d3804f288a70f",
+   "gt_count": 113,
+   "reference_tp": 105,
+   "reference_pred": 119,
+   "pytorch_tp": 105,
+   "pytorch_pred": 119,
+   "reference_seconds": 31.634228706359863,
+   "pytorch_seconds": 30.110682249069214
+  },
+  {
+   "image_id": "e3ffd0c640d66df1",
+   "gt_count": 29,
+   "reference_tp": 7,
+   "reference_pred": 10,
+   "pytorch_tp": 7,
+   "pytorch_pred": 10,
+   "reference_seconds": 4.9700541496276855,
+   "pytorch_seconds": 4.742602109909058
+  },
+  {
+   "image_id": "e4c52eaa3d28c841",
+   "gt_count": 274,
+   "reference_tp": 267,
+   "reference_pred": 274,
+   "pytorch_tp": 267,
+   "pytorch_pred": 274,
+   "reference_seconds": 61.658894777297974,
+   "pytorch_seconds": 64.82605314254761
+  },
+  {
+   "image_id": "e5b1687bc73d7804",
+   "gt_count": 57,
+   "reference_tp": 32,
+   "reference_pred": 46,
+   "pytorch_tp": 32,
+   "pytorch_pred": 46,
+   "reference_seconds": 14.701352596282959,
+   "pytorch_seconds": 13.995620250701904
+  },
+  {
+   "image_id": "e6f45de7925db6f5",
+   "gt_count": 35,
+   "reference_tp": 26,
+   "reference_pred": 33,
+   "pytorch_tp": 26,
+   "pytorch_pred": 33,
+   "reference_seconds": 11.982416868209839,
+   "pytorch_seconds": 10.957434892654419
+  },
+  {
+   "image_id": "e864fb2db1a073c2",
+   "gt_count": 45,
+   "reference_tp": 30,
+   "reference_pred": 43,
+   "pytorch_tp": 30,
+   "pytorch_pred": 43,
+   "reference_seconds": 14.735578060150146,
+   "pytorch_seconds": 15.086991548538208
+  },
+  {
+   "image_id": "e966d48f77cc771f",
+   "gt_count": 39,
+   "reference_tp": 20,
+   "reference_pred": 43,
+   "pytorch_tp": 20,
+   "pytorch_pred": 43,
+   "reference_seconds": 16.605613946914673,
+   "pytorch_seconds": 15.826664209365845
+  },
+  {
+   "image_id": "ea5adfc88f576367",
+   "gt_count": 275,
+   "reference_tp": 267,
+   "reference_pred": 270,
+   "pytorch_tp": 267,
+   "pytorch_pred": 270,
+   "reference_seconds": 66.89603614807129,
+   "pytorch_seconds": 64.4363579750061
+  },
+  {
+   "image_id": "eaee38e88c385f87",
+   "gt_count": 60,
+   "reference_tp": 32,
+   "reference_pred": 46,
+   "pytorch_tp": 32,
+   "pytorch_pred": 46,
+   "reference_seconds": 18.756268978118896,
+   "pytorch_seconds": 17.494494438171387
+  },
+  {
+   "image_id": "eb8c79cd2f1e0825",
+   "gt_count": 39,
+   "reference_tp": 20,
+   "reference_pred": 42,
+   "pytorch_tp": 20,
+   "pytorch_pred": 42,
+   "reference_seconds": 12.78006100654602,
+   "pytorch_seconds": 12.594091892242432
+  },
+  {
+   "image_id": "ec35fec6f8961547",
+   "gt_count": 69,
+   "reference_tp": 53,
+   "reference_pred": 73,
+   "pytorch_tp": 53,
+   "pytorch_pred": 73,
+   "reference_seconds": 21.8632230758667,
+   "pytorch_seconds": 22.54023003578186
+  },
+  {
+   "image_id": "ed2093e7d0cf04e7",
+   "gt_count": 257,
+   "reference_tp": 218,
+   "reference_pred": 236,
+   "pytorch_tp": 218,
+   "pytorch_pred": 236,
+   "reference_seconds": 53.11787295341492,
+   "pytorch_seconds": 54.15597081184387
+  },
+  {
+   "image_id": "edb870be76750888",
+   "gt_count": 50,
+   "reference_tp": 35,
+   "reference_pred": 71,
+   "pytorch_tp": 35,
+   "pytorch_pred": 71,
+   "reference_seconds": 17.69982671737671,
+   "pytorch_seconds": 17.794231414794922
+  },
+  {
+   "image_id": "ee97c1324f182e0c",
+   "gt_count": 344,
+   "reference_tp": 332,
+   "reference_pred": 342,
+   "pytorch_tp": 332,
+   "pytorch_pred": 342,
+   "reference_seconds": 76.55064630508423,
+   "pytorch_seconds": 78.97724747657776
+  },
+  {
+   "image_id": "ef6494b292a26413",
+   "gt_count": 270,
+   "reference_tp": 211,
+   "reference_pred": 259,
+   "pytorch_tp": 211,
+   "pytorch_pred": 259,
+   "reference_seconds": 63.091386795043945,
+   "pytorch_seconds": 65.20556712150574
+  },
+  {
+   "image_id": "f15545c0f8eb51d3",
+   "gt_count": 57,
+   "reference_tp": 52,
+   "reference_pred": 60,
+   "pytorch_tp": 52,
+   "pytorch_pred": 60,
+   "reference_seconds": 16.15888285636902,
+   "pytorch_seconds": 15.042210102081299
+  },
+  {
+   "image_id": "f1c30c47c7d51b17",
+   "gt_count": 174,
+   "reference_tp": 114,
+   "reference_pred": 175,
+   "pytorch_tp": 114,
+   "pytorch_pred": 175,
+   "reference_seconds": 46.744096517562866,
+   "pytorch_seconds": 46.38486385345459
+  },
+  {
+   "image_id": "f28d6a384687f0a5",
+   "gt_count": 115,
+   "reference_tp": 56,
+   "reference_pred": 112,
+   "pytorch_tp": 56,
+   "pytorch_pred": 112,
+   "reference_seconds": 38.18585681915283,
+   "pytorch_seconds": 36.52595806121826
+  },
+  {
+   "image_id": "f3e973b78b9cfb76",
+   "gt_count": 39,
+   "reference_tp": 30,
+   "reference_pred": 49,
+   "pytorch_tp": 30,
+   "pytorch_pred": 49,
+   "reference_seconds": 13.170711755752563,
+   "pytorch_seconds": 12.761473417282104
+  },
+  {
+   "image_id": "f4642aa7cacffba4",
+   "gt_count": 0,
+   "reference_tp": 0,
+   "reference_pred": 0,
+   "pytorch_tp": 0,
+   "pytorch_pred": 0,
+   "reference_seconds": 0.5997393131256104,
+   "pytorch_seconds": 0.2540760040283203
+  },
+  {
+   "image_id": "f4bd31e301f5f613",
+   "gt_count": 207,
+   "reference_tp": 104,
+   "reference_pred": 360,
+   "pytorch_tp": 104,
+   "pytorch_pred": 360,
+   "reference_seconds": 84.47931146621704,
+   "pytorch_seconds": 83.81618785858154
+  },
+  {
+   "image_id": "f56a3acba1b39f9c",
+   "gt_count": 244,
+   "reference_tp": 210,
+   "reference_pred": 213,
+   "pytorch_tp": 210,
+   "pytorch_pred": 213,
+   "reference_seconds": 49.56821274757385,
+   "pytorch_seconds": 48.74632239341736
+  },
+  {
+   "image_id": "f6382fc0c0c8a23c",
+   "gt_count": 58,
+   "reference_tp": 35,
+   "reference_pred": 59,
+   "pytorch_tp": 35,
+   "pytorch_pred": 59,
+   "reference_seconds": 15.589807987213135,
+   "pytorch_seconds": 15.103781700134277
+  },
+  {
+   "image_id": "f77f2292658b8b07",
+   "gt_count": 51,
+   "reference_tp": 17,
+   "reference_pred": 29,
+   "pytorch_tp": 17,
+   "pytorch_pred": 29,
+   "reference_seconds": 10.758123397827148,
+   "pytorch_seconds": 9.356454372406006
+  },
+  {
+   "image_id": "f83cc42de5f1ad6d",
+   "gt_count": 57,
+   "reference_tp": 43,
+   "reference_pred": 70,
+   "pytorch_tp": 43,
+   "pytorch_pred": 70,
+   "reference_seconds": 18.81570339202881,
+   "pytorch_seconds": 17.23490023612976
+  },
+  {
+   "image_id": "f8cdc71c1b30a5a4",
+   "gt_count": 112,
+   "reference_tp": 106,
+   "reference_pred": 112,
+   "pytorch_tp": 106,
+   "pytorch_pred": 112,
+   "reference_seconds": 30.596866130828857,
+   "pytorch_seconds": 31.927038192749023
+  },
+  {
+   "image_id": "f9731a42ce72e738",
+   "gt_count": 57,
+   "reference_tp": 42,
+   "reference_pred": 59,
+   "pytorch_tp": 42,
+   "pytorch_pred": 59,
+   "reference_seconds": 17.09408712387085,
+   "pytorch_seconds": 16.099931240081787
+  },
+  {
+   "image_id": "fb4bab6c2db6407e",
+   "gt_count": 172,
+   "reference_tp": 122,
+   "reference_pred": 171,
+   "pytorch_tp": 122,
+   "pytorch_pred": 171,
+   "reference_seconds": 44.607051610946655,
+   "pytorch_seconds": 45.31417512893677
+  },
+  {
+   "image_id": "fbe008a36fb2a53c",
+   "gt_count": 156,
+   "reference_tp": 147,
+   "reference_pred": 154,
+   "pytorch_tp": 147,
+   "pytorch_pred": 154,
+   "reference_seconds": 37.55777359008789,
+   "pytorch_seconds": 35.087936878204346
+  },
+  {
+   "image_id": "fc7fe9b6289c8004",
+   "gt_count": 60,
+   "reference_tp": 49,
+   "reference_pred": 55,
+   "pytorch_tp": 49,
+   "pytorch_pred": 55,
+   "reference_seconds": 15.063341856002808,
+   "pytorch_seconds": 15.340088605880737
+  },
+  {
+   "image_id": "fe07d4bae206aa1f",
+   "gt_count": 37,
+   "reference_tp": 21,
+   "reference_pred": 33,
+   "pytorch_tp": 21,
+   "pytorch_pred": 33,
+   "reference_seconds": 9.741639852523804,
+   "pytorch_seconds": 10.419873714447021
+  },
+  {
+   "image_id": "fee6e10b47e7353a",
+   "gt_count": 171,
+   "reference_tp": 167,
+   "reference_pred": 169,
+   "pytorch_tp": 167,
+   "pytorch_pred": 169,
+   "reference_seconds": 45.16586947441101,
+   "pytorch_seconds": 45.74357223510742
+  },
+  {
+   "image_id": "ff641068bb5d8c03",
+   "gt_count": 65,
+   "reference_tp": 39,
+   "reference_pred": 62,
+   "pytorch_tp": 39,
+   "pytorch_pred": 62,
+   "reference_seconds": 22.42448902130127,
+   "pytorch_seconds": 21.820127725601196
+  },
+  {
+   "image_id": "fff21410301b0683",
+   "gt_count": 176,
+   "reference_tp": 169,
+   "reference_pred": 174,
+   "pytorch_tp": 169,
+   "pytorch_pred": 174,
+   "reference_seconds": 44.74858522415161,
+   "pytorch_seconds": 46.66487503051758
+  }
+ ]
+}

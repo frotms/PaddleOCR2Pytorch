@@ -119,23 +119,29 @@ protocol on a deterministic evenly-spaced sample. Ultralytics does not publish
 the exact 300-photo list, so the 300-photo sample used here differs (30,349
 ground-truth words vs 29,543 reported).
 
-A full 300-image run takes about 1.5 hours per engine on CPU, so the reported
-check uses a **30-image evenly-spaced sample** drawn with the same rule:
+A full 300-image run on CPU was completed for both engines:
 
-- ASCII normalisation: 3,244 ground-truth words; reference and PyTorch both
-  predict 3,295 words with 2,719 true positives, **word F1 = 83.16**
-  (Unicode normalisation: 82.99);
-- 27/30 images have identical predicted-word multisets; each of the other three
-  differs by one word (`Voyesa`/`Voyea`, `CNE`/`CNEW`, `tirmctisa`/`tirctisa`),
-  with the same TP and prediction count, so word F1 is unchanged. Those words
-  have recognition confidences of about 0.38-0.55 (normal words are usually
-  above 0.9), consistent with a low-confidence single-character flip;
-- mean time: reference 17.44 s/image, PyTorch 18.74 s/image (CPU).
+- ASCII normalisation: 30,349 ground-truth words; reference predicts 31,235
+  words with 22,904 true positives (**word F1 74.3830**), PyTorch predicts
+  31,238 with 22,904 true positives (**word F1 74.3793**);
+- Unicode normalisation: reference 74.2625, PyTorch 74.2588;
+- 260/300 images have identical predicted-word multisets. The other 40 differ,
+  mostly by one reference-only and one PyTorch-only word. Only six images
+  differ in TP or prediction count (per-image TP differs by at most 1,
+  prediction count by at most 2); aggregate TP is identical (22,904), and the
+  word-F1 difference is **0.0036 percentage points**;
+- the differing words are low-confidence cases: sampled differences have
+  recognition confidences of about 0.4-0.77, and the image with the most
+  differences (7de2f5cff1aee947, 23 words) has a mean recognition confidence of
+  only 0.54, consistent with the ~`5e-6` logit difference noted above;
+- both engines ran concurrently, so the recorded times (27.72 s and 42.42 s
+  per image) include CPU contention and are not performance results.
 
-The 30 images are not the official 300, so **83.16 is not directly comparable
-with the official 77.4**; the acceptance check is that both implementations
-produce identical word F1 on the same images. Per-image results are in
-[doc/yolo26_ocr_validation/hiertext_30/](../yolo26_ocr_validation/hiertext_30/).
+The sample is not the official 300-photo list (30,349 ground-truth words here
+vs 29,543 reported), so **74.3830 is not directly comparable with the official
+77.4**. The acceptance check is the agreement between the two implementations
+on the same images. Per-image results are in
+[doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/).
 COCO-Text is training data in the official recipe and has no published
 Ultralytics accuracy table.
 

@@ -22,7 +22,7 @@ This repository aims to
   2. 🔤 **Recognition**: reuses the PP-OCRv6 PyTorch port already in this repository, no ONNX Runtime / PaddlePaddle
   3. 🔄 **Page OCR**: arbitrary rotation, 0°/180° disambiguation, line grouping and reading order
   4. 📊 **Parity**: per-image differential validation against the original; detection geometry error ~1e-4 px and matching text
-  5. 🧪 **Benchmark**: Ultralytics HierText word-F1 protocol reproduced (30-image sample, both pipelines agree)
+  5. 🧪 **Benchmark**: full 300-image Ultralytics HierText word-F1 protocol (reference 74.3830 / PyTorch 74.3793)
 
   Licence: `yoloocr/` is a separate AGPL-3.0 component (see [yoloocr/LICENSE](./yoloocr/LICENSE)); the rest of the repository is Apache-2.0. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the inventory.
 

@@ -89,24 +89,27 @@ word F1 规则为：预测/GT 词小写化、只保留字母/数字、长度 ≥
 - 数据：HierText `validation.jsonl.gz` + Open Images `ocr/validation.tgz`；
 - 采样：按 `image_id` 排序、筛选长边 480–1600，再等距采样；
 - Ultralytics 未公开 300 张的固定列表，因此无法逐张对齐；按同一规则抽 300 张时
-  GT 词数为 **30,349**（官方报告 29,543）；
-- 全量 300 张在 CPU 上约需 1.5 小时/引擎；本次在相同采样规则下跑 **30 张等距样本**
-  （GT 3,244 词）：
-  - ASCII 归一化：原方案与 PyTorch 均为 predicted 3,295 / TP 2,719，**word F1 = 83.16**；
-  - Unicode 归一化：两者均为 **82.99**；
-  - 逐图 27/30 的预测词多重集合完全相同；其余 3 张各有 1 个词因单字符识别结果不同
-    （`Voyesa`/`Voyea`、`CNE`/`CNEW`、`tirmctisa`/`tirctisa`），TP 与预测词数不变，
-    因此 F1 相同；这些词的识别置信度约 0.38–0.55，属于低置信度单字符翻转；
-  - 平均耗时：原方案 17.44 s/图，PyTorch 18.74 s/图（CPU）。
-- 逐图指标见 [`hiertext_30/summary.json`](hiertext_30/summary.json) 与
-  [`hiertext_30/summary.md`](hiertext_30/summary.md)。
+  本采样 GT 词数为 **30,349**（官方报告 29,543）；
+- 本次跑完 **300 张**（32 线程 CPU，reference/PyTorch 两个进程并行；ASCII 归一化）：
+  - 原方案：predicted 31,235 / TP 22,904，**word F1 = 74.3830**；
+  - PyTorch：predicted 31,238 / TP 22,904，**word F1 = 74.3793**；
+  - Unicode 归一化：原方案 **74.2625**，PyTorch **74.2588**；
+  - 逐图 260/300 的预测词多重集合完全相同；其余 40 张有差异，多数为
+    1 个 ref-only + 1 个 py-only 词；仅 6 张的 TP/预测词数不同
+    （单图 TP 最大差 1，predicted 最大差 2），总 TP 相同，F1 相差 **0.0036** 个百分点；
+  - 差异集中在低置信度词/图像：抽样差异词识别置信度约 0.4–0.77，
+    差异最多的 7de2f5cff1aee947 图（23 个词不同）平均识别置信度仅 0.54，
+    与识别 logits 约 `5e-6` 的数值差异一致；
+  - 两个引擎并行运行，单图耗时 27.72 s / 42.42 s 含 CPU 争用，不作为性能结论。
+- 逐图指标见 [`hiertext_300/summary.json`](hiertext_300/summary.json) 与
+  [`hiertext_300/summary.md`](hiertext_300/summary.md)。
 
 数据目录需包含 `gt/validation.jsonl.gz` 和 `source/validation/<image_id>.jpg`：
 
 ```bash
 python tools/validation/hiertext_ocr_benchmark.py \
-    --hiertext_root /path/to/hiertext --num_images 30 \
-    --engine both --out validation/hiertext_30 \
+    --hiertext_root /path/to/hiertext --num_images 300 \
+    --engine both --out validation/hiertext_300 \
     --det_pt yolo26x-text.pt --det_pth ptocr_yolo26x-text.pth \
     --det_cfg configs/yolo26_text/yolo26x-text.yml \
     --rec_onnx PP-OCRv6_medium_rec.onnx \
@@ -115,17 +118,18 @@ python tools/validation/hiertext_ocr_benchmark.py \
     --imgsz 1280
 ```
 
-原生方案与 PyTorch 方案也可分别运行后合并：
+原生方案与 PyTorch 方案也可分别运行后合并（本次 300 张即用此方式并行跑）：
 
 ```bash
 # 两个终端分别运行 --engine reference 和 --engine pytorch
 python tools/validation/hiertext_ocr_benchmark.py --engine merge \
-    --hiertext_root /path/to/hiertext --num_images 30 \
+    --hiertext_root /path/to/hiertext --num_images 300 \
     --reference_dir ref_out --pytorch_dir py_out --out merged
 ```
 
-> 30 张抽样与官方 300 张不是同一图片集，**83.16 不能与官方 77.4 直接比较**；
-> 该复现的验收重点是同一批图片上两种实现的 word F1 完全一致。
+> 该 300 张采样与官方 300 张列表不是同一批图片（本采样 GT 30,349 vs 官方 29,543），
+> **74.3830 不能与官方 77.4 直接比较**；该复现的验收重点是同一批图片上两种实现的
+> word F1 相差仅 0.0036 个百分点，且总 TP 相同。
 
 COCO-Text 在官方方案中仅作为训练数据（Scene Text OBB 数据集），指南没有给出
 COCO-Text 上的官方精度表，因此没有可对齐的“官方 COCO-Text 数字”。

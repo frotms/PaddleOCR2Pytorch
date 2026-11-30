@@ -275,19 +275,24 @@ Ultralytics OCR 指南的精度基准使用 **HierText validation 的 300 张照
 - 数据：HierText `validation.jsonl.gz` + Open Images `ocr/validation.tgz`；
 - 采样：按 `image_id` 排序，筛选长边 480–1600，再等距取图；
 - Ultralytics 官方未公开 300 张的固定列表，无法逐张对齐；按上述规则抽 300 张时
-  GT 词数为 **30,349**（官方报告为 29,543）；
-- 全量 300 张在 CPU 上约需 1.5 小时/引擎。本次在相同采样规则下跑 **30 张等距样本**：
-  ASCII 归一化 GT 3,244 词，原方案与本方案均为 predicted 3,295 / TP 2,719，
-  **word F1 = 83.16**（Unicode 归一化为 82.99）；
-- 30 张中 27 张的预测词多重集合完全相同；其余 3 张各有 1 个词不同
-  （`Voyesa`/`Voyea`、`CNE`/`CNEW`、`tirmctisa`/`tirctisa`），但 TP 与预测词数相同，
-  因此 word F1 不受影响。这些词的识别置信度约 0.38–0.55（正常词通常 >0.9），
-  属于低置信度单字符翻转，与 8.3 中约 `5e-6` 的识别 logits 数值差异一致；
-- 平均耗时：原方案 17.44 s/图，PyTorch 18.74 s/图（CPU）；
-- 逐图结果见 [doc/yolo26_ocr_validation/hiertext_30/](../yolo26_ocr_validation/hiertext_30/)。
+  本采样 GT 词数为 **30,349**（官方报告为 29,543）；
+- 本次已跑完该 **300 张**采样：
+  - ASCII 归一化：GT 30,349 词；原方案 predicted 31,235 / TP 22,904，word F1 = **74.3830**；
+    PyTorch predicted 31,238 / TP 22,904，word F1 = **74.3793**；
+  - Unicode 归一化：原方案 **74.2625**，PyTorch **74.2588**；
+  - 逐图 **260/300** 的预测词多重集合完全相同；其余 40 张有差异，多数为
+    1 个 ref-only + 1 个 py-only 词；仅 6 张的 TP/预测词数不同
+    （单图 TP 最大差 1，predicted 最大差 2），但总 TP 相同（22,904），
+    两边 word F1 相差仅 **0.0036** 个百分点；
+  - 差异集中在低置信度词/图像：抽样检查的差异词识别置信度约 0.4–0.77；
+    差异最多的 7de2f5cff1aee947 图（23 个词不同）整体平均识别置信度仅 0.54；
+    这与 8.3 中约 `5e-6` 的识别 logits 数值差异一致；
+  - 两个引擎并行运行，单图耗时 27.72 s / 42.42 s 含 CPU 争用，不作为性能结论；
+- 逐图结果见 [doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/)。
 
-> 30 张抽样与官方 300 张不是同一图片集，**83.16 不能与官方 77.4 直接比较**。
-> 本复现的验收重点是：在同一批图片上，原方案与本方案的 word F1 完全一致。
+> 该 300 张采样与官方 300 张列表不是同一批图片（本采样 GT 30,349 vs 官方 29,543），
+> **74.3830 不能与官方 77.4 直接比较**。本次验收重点是：在同一批图片上，
+> 原方案与 PyTorch 的 word F1 仅相差 0.0036 个百分点，且总 TP 相同。
 
 > COCO-Text 在官方方案中只作为训练数据（Scene Text OBB 数据集），指南没有给出
 > COCO-Text 上的官方精度表；如需 COCO-Text 评测，可用同一脚本的指标在 COCO-Text val
