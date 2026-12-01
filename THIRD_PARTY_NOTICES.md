@@ -16,6 +16,8 @@ PP-OCRv6 OCR port. It is a technical notice, not legal advice.
 YOLO26-Text weights are derived from AGPL-3.0 material and must be treated as
 AGPL-3.0.
 
+The branch-level license notice is in [BRANCH_LICENSE.md](BRANCH_LICENSE.md).
+
 ## License boundary in this branch
 
 This branch is **mixed-license**. The AGPL-3.0 component is isolated as:

@@ -24,7 +24,7 @@ This repository aims to
   4. 📊 **Parity**: per-image differential validation against the original; polygon IoU min 1.000000 and exact text (56/56 images)
   5. 🧪 **Benchmark**: full 300-image Ultralytics HierText word-F1 protocol (300/300 words identical to the reference, F1 74.3830)
 
-  Licence: `yoloocr/` is a separate AGPL-3.0 component (see [yoloocr/LICENSE](./yoloocr/LICENSE)); the rest of the repository is Apache-2.0. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the inventory.
+  Licence: `yoloocr/` is a separate AGPL-3.0 component (see [yoloocr/LICENSE](./yoloocr/LICENSE)); the rest of the repository is Apache-2.0. See [BRANCH_LICENSE.md](./BRANCH_LICENSE.md) for this branch's license notice and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the inventory.
 
 - 2026.06.20 **[PP-StructureV3](./ptstructure/)** Document Structure Analysis System (full pipeline complete):
   1. 📄 **Layout Detection**: 23 categories (title, text, table, figure, formula, seal, etc.)

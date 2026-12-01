@@ -19,8 +19,18 @@ Ultralytics 在 2026 年发布了 YOLO OCR 方案：
 |---|---|---|
 | 检测 | Ultralytics YOLO26-Text `.pt` | `yoloocr/` 中独立重建的 PyTorch 模型 |
 | 识别 | PP-OCRv6 `.onnx` + ONNX Runtime | 本仓库 PP-OCRv6 PyTorch 实现（`pytorchocr`） |
-| 运行时依赖 | `ultralytics`、`onnxruntime` | `torch`、`opencv-python`、`pyyaml` |
+| 运行时依赖 | `ultralytics`、`onnxruntime` | `torch`、`numpy`、`opencv-python`、`PyYAML` |
 | 转换依赖 | — | `ultralytics` 仅用于读取 `.pt` 检查点 |
+
+依赖清单见仓库根目录 [`requirements.txt`](../../requirements.txt)。纯 PyTorch 推理只需要
+`torch`、`numpy`、`opencv-python`、`PyYAML`；`ultralytics`、`onnxruntime`、`shapely`
+仅用于转换和与原方案做差分验证：
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
 
 > 说明：YOLO26-Text 的网络结构与 OCR 后处理逻辑来自 Ultralytics（**AGPL-3.0**）。
 > 本目录代码是对其推理路径的重新实现，使用/分发时请遵守 AGPL-3.0；详见文末“许可证”。
@@ -217,6 +227,17 @@ for w in words:
 6. 输出原图坐标系下的词、行号与阅读顺序。
 
 ## 八、精度验证
+
+**精度摘要**
+
+| 验证 | 结果 |
+|---|---|
+| 56 图差分（n / x） | **56/56** 文本完全一致；检测/文本 F1 = **1.0**；多边形 IoU 最小 **1.000000**；识别/检测置信度 MAE = **0** |
+| HierText 300 图 | **300/300** 逐词一致；ASCII word F1 **74.3830**、Unicode **74.2625**（原方案与 PyTorch 相同） |
+| 模型级 | 检测器原始输出最大差 **0.0**；PP-OCRv6 logits 最大差 **5.48e-6** |
+
+详细数据见 8.1–8.4。官方 HierText 77.4 使用的是未公开的另一批 300 张图片，
+不能与本复现的 74.3830 直接比较。
 
 验证脚本：[`tools/validation/yolo26_ocr_diff.py`](../../tools/validation/yolo26_ocr_diff.py)。
 它在同一批图片上分别运行：

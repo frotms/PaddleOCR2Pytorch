@@ -24,7 +24,7 @@
   4. 📊 **精度对齐**：与原方案逐图差分，多边形 IoU 最小 1.000000，文本 56/56 完全一致
   5. 🧪 **基准**：完整复现 Ultralytics HierText 300 图 word-F1 协议（与原方案 300/300 逐词一致，F1 74.3830）
 
-  许可证：`yoloocr/` 为独立的 AGPL-3.0 组件（见 [yoloocr/LICENSE](./yoloocr/LICENSE)），其余代码为 Apache-2.0；总览见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+  许可证：`yoloocr/` 为独立的 AGPL-3.0 组件（见 [yoloocr/LICENSE](./yoloocr/LICENSE)），其余代码为 Apache-2.0；本分支的许可证说明见 [BRANCH_LICENSE.md](./BRANCH_LICENSE.md)，总览见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 
 - 2026.06.20 **[PP-StructureV3](./ptstructure/)** 文档结构化解析系统移植（全功能完成）：
   1. 📄 **布局检测**：23类文档区域（标题、正文、表格、图片、公式、印章等）

@@ -1,0 +1,22 @@
+# Dependencies for the YOLO26-Text + PP-OCRv6 PyTorch port and its validation.
+# Validated with Python 3.11.18 on x86_64 CPU (no GPU).
+#
+# The +cpu wheels below come from the PyTorch CPU index. For CUDA, install
+# matching torch/torchvision builds from https://pytorch.org/get-started/locally/
+# and keep the remaining versions.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- Core pure-PyTorch inference -------------------------------------------
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+numpy==2.4.6
+opencv-python==5.1.0.95
+PyYAML==6.0.4
+Pillow==13.0.0
+
+# --- Conversion and differential/reference validation (optional) -----------
+# ultralytics is needed to read .pt checkpoints and to run the reference
+# pipeline; onnxruntime runs the reference PP-OCRv6 recognizer.
+ultralytics==8.4.220
+onnxruntime==1.32.0
+shapely==2.2.0

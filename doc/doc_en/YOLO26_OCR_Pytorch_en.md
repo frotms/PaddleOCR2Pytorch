@@ -23,8 +23,19 @@ This port replaces both stages with PyTorch:
 |---|---|---|
 | Detector | Ultralytics `.pt` | standalone model in `yoloocr/yolo26_text.py` |
 | Recognizer | PP-OCRv6 `.onnx` + ONNX Runtime | PP-OCRv6 PyTorch (`pytorchocr`) |
-| Runtime deps | `ultralytics`, `onnxruntime` | `torch`, `opencv-python`, `pyyaml` |
+| Runtime deps | `ultralytics`, `onnxruntime` | `torch`, `numpy`, `opencv-python`, `PyYAML` |
 | Conversion deps | — | `ultralytics` only to read the `.pt` checkpoint |
+
+Dependencies are pinned in [`requirements.txt`](../../requirements.txt). Pure
+PyTorch inference needs only `torch`, `numpy`, `opencv-python` and `PyYAML`;
+`ultralytics`, `onnxruntime` and `shapely` are for conversion and differential
+validation:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
 
 ## Conversion
 
@@ -75,6 +86,17 @@ Defaults follow Ultralytics OCR: `imgsz=1280`, `conf=0.25`, rotated NMS
 `iou=0.5`, `max_det=1000`, word crops 48 px high, width-sorted batches of 8.
 
 ## Validation
+
+**Accuracy summary**
+
+| Validation | Result |
+|---|---|
+| 56-image differential (n / x) | **56/56** exact text; detection/text F1 = **1.0**; polygon IoU min **1.000000**; recognition/detection confidence MAE = **0** |
+| HierText 300 images | **300/300** identical words; ASCII word F1 **74.3830**, Unicode **74.2625** (same for both pipelines) |
+| Model level | detector raw output max diff **0.0**; PP-OCRv6 logits max diff **5.48e-6** |
+
+Details in 8.1-8.4. The official HierText 77.4 uses a different, unpublished
+300-photo list and is not directly comparable with 74.3830.
 
 `tools/validation/yolo26_ocr_diff.py` runs the original Ultralytics solution
 and this PyTorch pipeline on the same images and reports detection/text P/R/F1,
