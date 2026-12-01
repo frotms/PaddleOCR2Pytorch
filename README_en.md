@@ -17,11 +17,11 @@ This repository aims to
 
 **Recent updates**
 
-- 2026.11.30 **[YOLO26-Text + PP-OCRv6](./doc/doc_en/YOLO26_OCR_Pytorch_en.md)**: pure PyTorch port of the Ultralytics YOLO OCR solution
+- 2026.12.01 **[YOLO26-Text + PP-OCRv6](./doc/doc_en/YOLO26_OCR_Pytorch_en.md)**: pure PyTorch port of the Ultralytics YOLO OCR solution
   1. 🔍 **Detection**: YOLO26-Text (OBB) converted from the Ultralytics `.pt` into a standalone PyTorch model, no `ultralytics` runtime
   2. 🔤 **Recognition**: reuses the PP-OCRv6 PyTorch port already in this repository, no ONNX Runtime / PaddlePaddle
   3. 🔄 **Page OCR**: arbitrary rotation, 0°/180° disambiguation, line grouping and reading order
-  4. 📊 **Parity**: per-image differential validation against the original; detection polygons and text are bit-identical (56/56 images)
+  4. 📊 **Parity**: per-image differential validation against the original; polygon IoU min 1.000000 and exact text (56/56 images)
   5. 🧪 **Benchmark**: full 300-image Ultralytics HierText word-F1 protocol (300/300 words identical to the reference, F1 74.3830)
 
   Licence: `yoloocr/` is a separate AGPL-3.0 component (see [yoloocr/LICENSE](./yoloocr/LICENSE)); the rest of the repository is Apache-2.0. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the inventory.

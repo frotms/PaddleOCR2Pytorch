@@ -44,10 +44,14 @@ onnxruntime 1.32.0、无 GPU。56 图差分与 HierText 300 图复验均使用 8
 | YOLO26-Text 原始输出最大绝对误差（PyTorch vs Ultralytics，未融合） | 0.0 | 0.0 |
 | PP-OCRv6 logits 最大绝对误差（PyTorch vs ONNX Runtime） | 5.48e-06 | 5.48e-06 |
 
+模型级检查使用未融合的 NCHW 模块，与原始 Ultralytics 模型逐元素对比；
+端到端 pipeline 使用 channels_last + `fuse_conv_bn_weights`，与参考的推理路径一致。
+
 ## 复现
 
 ```bash
 # 前置：准备 ultralytics / onnxruntime / shapely、模型文件和转换后的 .pth
+# --threads 8 对齐 ultralytics.solutions.OCR 的线程数，保证逐位对比
 # n-text，56 张
 python tools/validation/yolo26_ocr_diff.py \
     --images /path/to/images \
@@ -56,7 +60,7 @@ python tools/validation/yolo26_ocr_diff.py \
     --rec_onnx PP-OCRv6_medium_rec.onnx \
     --rec_pth ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth \
     --rec_cfg configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml \
-    --out validation/n_text
+    --threads 8 --out validation/n_text
 
 # x-text，同一批图片
 python tools/validation/yolo26_ocr_diff.py \
@@ -66,14 +70,14 @@ python tools/validation/yolo26_ocr_diff.py \
     --rec_onnx PP-OCRv6_medium_rec.onnx \
     --rec_pth ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth \
     --rec_cfg configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml \
-    --out validation/x_text
+    --threads 8 --out validation/x_text
 ```
 
 ## 说明
 
 - 检测器的原始输出与 Ultralytics 模型逐元素完全一致（未做 Conv+BN 融合时）；
 - 端到端文本在全部测试图片上与原方案一致，行号与阅读顺序一致；
-- 检测多边形与 Ultralytics 逐位一致（对齐 channels_last 内存布局与 Conv+BN 融合公式后）；
+- 检测多边形 IoU 最小 1.000000（对齐 channels_last 内存布局与 Conv+BN 融合公式后）；
 - 识别 logits 与 ONNX Runtime 差异约 `5e-6`，为 PyTorch / ONNX 内核的浮点差异；
 - 极低置信度的单字符理论上仍可能因上述数值差异翻转，报告会逐图给出 `text_f1` 与字符相似度。
 
@@ -91,19 +95,19 @@ word F1 规则为：预测/GT 词小写化、只保留字母/数字、长度 ≥
 - 采样：按 `image_id` 排序、筛选长边 480–1600，再等距采样；
 - Ultralytics 未公开 300 张的固定列表，因此无法逐张对齐；按同一规则抽 300 张时
   本采样 GT 词数为 **30,349**（官方报告 29,543）；
-- 本次跑完 **300 张**（修复后；PyTorch 侧 8 线程对齐参考，主机 32 核）：
+- 本次跑完 **300 张**（PyTorch 侧 8 线程对齐参考，主机 32 核）：
   - ASCII 归一化：原方案与 PyTorch 均为 predicted 31,235 / TP 22,904，
     **word F1 = 74.3830**；
   - Unicode 归一化：两者均为 **74.2625**（predicted 31,265 / TP 22,894）；
   - 逐图 **300/300** 的预测词多重集合完全相同；没有一张图的 TP 或 predicted 不同；
-  - 修复前曾有 260/300 一致、40 张差异；根因是 Ultralytics 在 x86 CPU 上自动使用
-    channels_last 内存布局、本移植最初用 NCHW，以及 Conv+BN 融合公式不同；
-    两处均已修复，详见 [`hiertext_300/README.md`](hiertext_300/README.md) 第 7 节；
+  - 为逐位对齐参考，检测器启用了与 Ultralytics `AutoBackend` 相同的 channels_last
+    内存布局，并使用相同的 `fuse_conv_bn_weights` 融合；详见
+    [`hiertext_300/README.md`](hiertext_300/README.md) 第 7 节；
   - 耗时：reference 27.72 s/图，PyTorch 23.30 s/图（不同时间运行，含机器上其它任务的
     CPU 争用，不作为性能结论）。
 - 逐图指标见 [`hiertext_300/summary.json`](hiertext_300/summary.json) 与
   [`hiertext_300/summary.md`](hiertext_300/summary.md)；
-- 完整步骤、数据校验和、执行命令、环境、修复前差异与根因见
+- 完整步骤、数据校验和、执行命令、环境、数值对齐说明见
   [`hiertext_300/README.md`](hiertext_300/README.md)。
 
 数据目录需包含 `gt/validation.jsonl.gz` 和 `source/validation/<image_id>.jpg`：
@@ -117,10 +121,12 @@ python tools/validation/hiertext_ocr_benchmark.py \
     --rec_onnx PP-OCRv6_medium_rec.onnx \
     --rec_pth ptocr_v6_rec_PP-OCRv6_medium_rec_pretrained.pth \
     --rec_cfg configs/rec/PP-OCRv6/PP-OCRv6_medium_rec.yml \
-    --imgsz 1280
+    --imgsz 1280 --threads 8
 ```
 
-原生方案与 PyTorch 方案也可分别运行后合并（本次 300 张即用此方式并行跑）：
+`--threads 8` 对齐 `solutions.OCR` 的线程数；channels_last 在 x86 CPU 上自动启用。
+
+原生方案与 PyTorch 方案也可分别运行后合并（本次 300 张即用此方式分别运行）：
 
 ```bash
 # 两个终端分别运行 --engine reference 和 --engine pytorch

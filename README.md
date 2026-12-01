@@ -17,11 +17,11 @@
 
 **近期更新**
 
-- 2026.11.30 **[YOLO26-Text + PP-OCRv6](./doc/doc_ch/YOLO26_OCR_Pytorch.md)**：Ultralytics YOLO OCR 方案的纯 PyTorch 移植
+- 2026.12.01 **[YOLO26-Text + PP-OCRv6](./doc/doc_ch/YOLO26_OCR_Pytorch.md)**：Ultralytics YOLO OCR 方案的纯 PyTorch 移植
   1. 🔍 **检测**：YOLO26-Text (OBB) 从 Ultralytics `.pt` 转换为独立 PyTorch 模型，无需 `ultralytics` 运行时
   2. 🔤 **识别**：复用本仓库 PP-OCRv6 PyTorch 移植，无需 ONNX Runtime / PaddlePaddle
   3. 🔄 **整页 OCR**：任意角度、0°/180° 消歧、按行分组与阅读顺序
-  4. 📊 **精度对齐**：与原方案逐图差分，检测多边形与文本均逐位一致（56/56 图）
+  4. 📊 **精度对齐**：与原方案逐图差分，多边形 IoU 最小 1.000000，文本 56/56 完全一致
   5. 🧪 **基准**：完整复现 Ultralytics HierText 300 图 word-F1 协议（与原方案 300/300 逐词一致，F1 74.3830）
 
   许可证：`yoloocr/` 为独立的 AGPL-3.0 组件（见 [yoloocr/LICENSE](./yoloocr/LICENSE)），其余代码为 Apache-2.0；总览见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

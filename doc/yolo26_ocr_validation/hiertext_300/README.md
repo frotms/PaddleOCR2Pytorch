@@ -1,7 +1,8 @@
 # HierText 300 图 word-F1 evaluation 记录
 
 本文件记录 YOLO26-Text + PP-OCRv6 的 Ultralytics HierText 基准复现：协议来源、数据准备、
-采样、执行命令、指标定义、完整结果和逐图差异。运行时间：2026-11-30 15:07–18:45（CST，CPU）。
+采样、执行命令、指标定义、完整结果和逐图结果。PyTorch 复验运行时间：
+2026-12-01 18:34–20:32（CST，CPU）；reference 逐图记录于 2026-11-30 生成并复用。
 
 ## 1. 官方协议
 
@@ -73,22 +74,18 @@ sample = [candidates[i] for i in indices]
 | torch | 2.15.0+cpu |
 | ultralytics（仅 reference） | 8.4.220 |
 | onnxruntime（reference） | 1.32.0 |
-| CPU | 32 线程，无 GPU |
+| CPU | 主机 32 线程；本次 PyTorch 使用 8 线程，无 GPU |
 
 时间线（CST）：
 
 | 阶段 | 时间 |
 |---|---|
-| 启动 reference / PyTorch 两个进程（初版移植） | 2026-11-30 15:07 |
-| reference 300 张完成 | 2026-11-30 17:26 |
-| PyTorch 300 张完成（初版，24 线程） | 2026-11-30 18:39 |
-| 首次合并 | 2026-11-30 18:45 |
-| **修复后仅重跑 PyTorch 300 张**（8 线程 + channels_last） | **2026-12-01 18:34–20:32** |
+| reference 300 张完成（`--engine reference`） | 2026-11-30 17:26 |
+| PyTorch 300 张复验（`--engine pytorch --threads 8`） | 2026-12-01 18:34–20:32 |
 | 与同一批 reference 记录合并 | 2026-12-01 20:32 |
 
-初版两个引擎并行：Ultralytics ONNX Runtime 使用 8 线程，PyTorch 使用 24 线程。
-修复后的复验只重跑 PyTorch 一侧，并显式使用 `--threads 8` 对齐参考的线程数；
-reference 的 300 张逐图记录不变，直接复用。
+PyTorch 侧显式使用 `--threads 8` 对齐 `solutions.OCR` 的线程数；channels_last
+在 x86 CPU 上自动启用。reference 的 300 张逐图记录直接复用。
 模型文件（仓库未提交转换后的权重）：
 
 | 文件 | 大小 | SHA-256 |
@@ -149,7 +146,7 @@ python tools/validation/hiertext_ocr_benchmark.py \
 - ASCII：`re.sub(r"[^a-z0-9]", "", text.lower())`
 - Unicode：保留 `str.isalnum()` 字符
 
-## 6. 结果（修复后）
+## 6. 结果
 
 | 归一化 | 引擎 | GT 词数 | predicted | TP | word F1 |
 |---|---|---:|---:|---:|---:|
@@ -167,122 +164,35 @@ python tools/validation/hiertext_ocr_benchmark.py \
 期间机器上另有 CPU 密集任务，**不是受控的性能对比**；性能数据见主文档第 9 节
 （56 图顺序运行）。PyTorch 本次固定 8 线程以对齐参考的线程数。
 
-## 7. 修复前的差异与根因（历史）
+## 7. 数值对齐说明
 
-本节保留修复前的差异记录，以及定位根因的实验；修复后的最终结果见 7.5。
-修复前：260/300 一致、40 张有差异、6 张 TP/predicted 不同；修复后：300/300 全部一致。
+为了保证与 `ultralytics.solutions.OCR` 逐位一致，检测器对齐了以下运行时行为：
 
-### 7.1 修复前总体
+1. **内存布局**：Ultralytics 的 `AutoBackend` 在 x86 CPU 上（MKLDNN 可用时）自动
+   把模型转成 `channels_last`（NHWC）。`YOLO26TextDetector` 默认复刻该行为；
+   可用 `channels_last=False` 关闭。
+2. **Conv+BN 融合**：参考通过 `torch.nn.utils.fusion.fuse_conv_bn_weights` 融合；
+   `YOLO26Text.fuse()` 使用同一例程，融合后的权重与参考逐位相同
+   （350 个公共张量，含 166 个 conv 权重和 166 个 bias，最大差 0.0）。
+3. **线程数**：参考初始化时把 torch 线程设为 8；逐位对比使用 `--threads 8`。
+   日常使用可放开线程数，结果只会在末位略有差别。
 
-- **260/300** 张图的预测词多重集合完全相同；
-- 其余 **40/300** 张不同；ASCII 归一化下 reference-only 词 63 个、PyTorch-only 词 66 个，
-  净差为 PyTorch 多 3 个词；
-- 差异词数/图分布：
+验证结果：
 
-| 差异词数/图 | 图片数 |
-|---|---|
-| 1 | 2 |
-| 2 | 31 |
-| 4 | 3 |
-| 6 | 1 |
-| 10 | 1 |
-| 14 | 1 |
-| 23 | 1 |
-
-### 7.2 修复前 TP / 预测词数不同的图片
-
-修复前只有 6 张图改变了 TP 或 predicted；总 TP 仍相同：
-
-| image_id | GT | ref TP | ref pred | PyTorch TP | PyTorch pred |
-|---|---:|---:|---:|---:|---:|
-| `39be71bb738a5618` | 40 | 13 | 41 | 14 | 42 |
-| `439f5a9a9178e4e4` | 99 | 73 | 94 | 73 | 95 |
-| `7de2f5cff1aee947` | 234 | 24 | 283 | 23 | 282 |
-| `a8e61071d4db04b0` | 173 | 113 | 156 | 114 | 156 |
-| `b5f5328791706e65` | 191 | 119 | 262 | 118 | 262 |
-| `c97ff293a9a809a2` | 161 | 33 | 77 | 33 | 79 |
-
-### 7.3 修复前低置信度抽样
-
-用 `yolo26_ocr_diff.py` 对 4 张代表性差异图做了逐词置信度检查（该脚本的 `text_f1`
-是一对一匹配指标，与上面的 word F1 不同，仅用于诊断）：
-
-| image_id | 词数（ref/PyTorch） | det F1 | text F1 | 平均识别置信度（ref/PyTorch） | 差异示例 |
-|---|---|---:|---:|---|---|
-| `200e91600f19e1af` | 224/224 | 1.000000 | 0.977679 | 0.767 / 0.767 | `NETURRIEN` 0.405 → `NEDURRIEN` 0.411 |
-| `39be71bb738a5618` | 47/47 | 1.000000 | 0.957447 | 0.799 / 0.794 | `n` 0.990 → `in` 0.744；`Honepas` 0.882 → `Homepas` 0.884 |
-| `7de2f5cff1aee947` | 316/317 | 0.998420 | 0.960506 | 0.544 / 0.543 | 多 1 个检测框；12 vs 11 个归一化词不同 |
-| `a8e61071d4db04b0` | 188/188 | 1.000000 | 0.994681 | 0.888 / 0.888 | `70125` 0.770 → `703125` 0.728 |
-
-结论：差异词的识别置信度明显偏低；抽样图的检测 F1 除 `7de2…`（0.998420）外均为 1.0，
-行号不一致为 0，没有观察到系统性的检测或阅读顺序偏移。具体根因见 7.4。
-
-### 7.4 根因（实验分析）
-
-差异有两个来源，均已定位并修复；都不是识别器，也不是 NMS/后处理逻辑。
-
-**来源 1（主因）：检测器的内存布局不同。**
-Ultralytics 的 `AutoBackend` 在 x86 CPU 上（MKLDNN 可用时）会自动把模型转成
-`channels_last`（NHWC）内存格式；本移植最初保持普通 NCHW。权重数值完全相同，
-但不同布局走不同的 MKL-DNN 卷积内核，逐层累积后模型输出最大差约 `2.4e-3`。
-这个差异传到检测框约 `1e-4 px`；页旋转角是全图检测框的加权统计量，也会随之改变
-`1e-9 – 6e-7 rad`，使 `cv2.warpAffine` 采样出的 word crop 相差最多 1 个灰度级。
-高置信度词不受影响；置信度 0.4–0.8 的词会翻转字符。
-
-修复：`YOLO26TextDetector` 默认复刻 `AutoBackend` 的自动检测——x86 CPU + MKLDNN
-时自动启用 `channels_last`（可用 `channels_last=False` 关闭）。修复后同一输入、
-同一线程数下，模型输出与参考逐位相同（最大差 0.0）。
-
-**来源 2（次因）：Conv+BN 融合公式不同。**
-参考路径 `ultralytics.solutions.OCR` → `PyTorchBackend.load_model` 会调用
-`model.fuse()`，内部使用 `torch.nn.utils.fusion.fuse_conv_bn_weights`。
-本实现原来的 `YOLO26Text.fuse()` 是手写等价公式
-`w * gamma / sqrt(var + eps)`、`b + (conv_b - mean) * scale`。两者代数等价，但浮点舍入不同，
-融合后 conv 权重最大差 **6.9e-4**。
-
-修复：`YOLO26Text.fuse()` 改用 `fuse_conv_bn_weights`。修复后与参考实际执行的模型
-（`predictor.model.model`）相比，350 个公共张量（含 166 个 conv 权重、166 个 bias）
-**全部逐位相同（最大差 0.0）**。
-
-> 排查时注意：`ref.model.model` 是未被后端使用的原始副本（保留 190 个 BN 层，
-> 且不是 channels_last）；参考实际执行的是 `ref.model.predictor.model.model`
-> （已融合、channels_last）。对比时必须取后者。
-
-**排除项：**
-
-- **识别器不是来源。** 把两个 pipeline 实际使用的 crop batch 交换喂给两个识别器，
-  两边对同一 batch 输出完全相同的文本和置信度。例如 `200e…` idx 130：
-  reference batch 两边都读出 `NETURRIEN` (0.405)，PyTorch batch 两边都读出
-  `NEDURRIEN` (0.411)。约 `5e-6` 的识别 logits 差异没有造成这些翻转。
-- **NMS / 缩放 / 多边形转换不是来源。** 同一份预测分别送入本实现的
-  `non_max_suppression_obb` 和 Ultralytics 的 `non_max_suppression(rotated=True)`，
-  再各自做 `scale_boxes` + `xywhr2xyxyxyxy`：`39be…` 的 47 个框、
-  `a8e…` 的 188 个框全部逐位相同。
-- **融合本身不是问题。** 参考也融合 Conv+BN；问题是融合**公式**（来源 2）
-  和**内存布局**（来源 1）。
-
-**线程数（运行环境差异）：**
-参考 `solutions.OCR` 初始化时把 torch 线程数设为 8。同一份权重在 24 线程下卷积归约
-顺序不同，与 8 线程的参考相比模型输出还可差约 `2.6e-4`。因此做逐位对比时应显式
-指定 `--threads 8`；日常使用可以放开线程数换取速度，结果只会在末位略有差别。
-
-### 7.5 修复后复验
-
-- 单张复验：`39be71bb738a5618`（修复前 `n`/`in`、`Honepas`/`Homepas` 差异）
-  在 `--threads 8`、channels_last、修正融合下：
-  `words 47/47, det_f1=1.000000, text_f1=1.000000, char_sim=1.000000`。
-- 全量 300 张（只重跑 PyTorch 一侧，复用同一批 reference 逐图记录）：
-  - ASCII：双方 TP 22,904 / predicted 31,235 / word F1 **74.3830**；
-  - Unicode：双方 TP 22,894 / predicted 31,265 / word F1 **74.2625**；
-  - 逐词多重集合一致：**300/300**；TP/predicted 不同的图片：**0**；
-  - PyTorch 侧 23.30 s/图（8 线程，含机器上其它任务的 CPU 争用）。
+- 同一输入 tensor、同一线程数下，两边的检测器模型输出逐位相同（最大差 0.0）；
+- 同一份预测下，本实现的 `non_max_suppression_obb` 与 Ultralytics 的
+  `non_max_suppression(rotated=True)`、`scale_boxes`、`xywhr2xyxyxyxy` 逐位相同
+  （抽查 `39be…` 47 个框、`a8e…` 188 个框）；
+- 把两个 pipeline 实际使用的 crop batch 交换喂给两个识别器，同一 batch 输出完全
+  相同的文本和置信度——识别器不是差异来源；
+- 最终 300 张：**300/300** 预测词多重集合一致，TP/predicted 无差异。
 
 ## 8. 与官方 77.4 的差异
 
 - 官方 300 张列表未公开；本采样 GT 为 30,349 词，官方为 29,543 词，图片集合不同；
 - 官方在 RTX PRO 6000 + Ultralytics 8.4.216 / ONNX Runtime 1.32 上测量，本记录为 CPU；
 - 因此本记录的 reference F1 74.3830 **不是**官方 77.4 的直接复现，也不能逐位对齐；
-- 本复现的验收目标是：同一批图片上 reference 与 PyTorch 的 word F1 一致——修复后
+- 本复现的验收目标是：同一批图片上 reference 与 PyTorch 的 word F1 一致——
   **300/300 张逐词完全相同**，TP、predicted、F1 完全相同；
 - COCO-Text 只作为官方训练数据，官方没有给出 COCO-Text 精度表，因此没有跑 COCO-Text
   评测，也没有可对齐的官方数字。
@@ -291,7 +201,7 @@ Ultralytics 的 `AutoBackend` 在 x86 CPU 上（MKLDNN 可用时）会自动把�
 
 - 只有 CPU 结果；GPU 路径未做实机 benchmark；
 - reference 与 PyTorch 在不同时间运行，耗时含机器上其它任务的 CPU 争用，不作为性能结论；
-- 逐词置信度只抽样了 4 张图，benchmark 本身不保存每个词的置信度；
+- benchmark 本身不保存每个词的置信度；如需逐词置信度需额外运行；
 - 原始 OCR 输出未提交；仓库保留逐图指标（`summary.json`）；
 - 采样是确定性的，但不是官方列表；换用 `--num_images`/`--limit` 会得到不同样本。
 

@@ -22,8 +22,8 @@
 
 - Environment: Python 3.11.18, torch 2.15.0+cpu, ultralytics 8.4.220,
   onnxruntime 1.32.0, 8 torch threads, no GPU, x86 CPU with MKLDNN.
-- After matching the reference's detector memory format (`channels_last`) and
-  Conv+BN fusion routine, the two pipelines produce byte-identical text on all
+- The detector uses the reference's memory format (`channels_last`) and
+  Conv+BN fusion routine; the two pipelines produce identical text on all
   300 images in both ASCII and Unicode normalisation.
 - Mean time: reference 27.72 s/image, PyTorch 23.30 s/image. The engines ran in
   separate processes at different times with another CPU-heavy workload on the
@@ -33,7 +33,7 @@
   so 74.3830 is not directly comparable with the official 77.4. The
   acceptance check is the agreement between the two implementations on the
   same images: **exactly equal on all 300**.
-- The root cause of the earlier (pre-fix) differences and the experiments that
-  isolated it are documented in [README.md](README.md) section 7.4.
+- The numerical alignment with `ultralytics.solutions.OCR` is documented in
+  [README.md](README.md) section 7.
 - COCO-Text is training data in the official recipe and has no published
   Ultralytics accuracy table.

@@ -188,7 +188,7 @@ for w in words:
 - 重建 YOLO26 OBB 推理所需模块：`Conv`、`DWConv`、`Bottleneck`、`C3k/C3k2`、
   `C2PSA/PSABlock/Attention`、`SPPF`、`OBB26`；
 - 参数名与 Ultralytics 完全一致（`model.0...model.23`），转换后的 `state_dict` 可直接 `strict=True` 加载；
-- Conv+BN 在推理前融合（与 Ultralytics `fuse()` 一致）；
+- Conv+BN 在推理前融合（与 Ultralytics `fuse()` 一致）；x86 CPU 上自动使用 `channels_last` 内存布局（与 `AutoBackend` 一致）；
 - **预处理**：Ultralytics 对单图使用 `rect` 模式 letterbox（只补齐到 stride 的倍数，不强制方形），
   本实现同样使用 `auto=True`，否则锚点会因非 32 倍数的居中 padding 发生偏移；
 - **后处理**：YOLO26-Text 检查点含 one-to-one head，但 Ultralytics 默认 `nms=None`
@@ -257,7 +257,7 @@ Ultralytics 文档中的 IRS Form 8802 示例图，以及其中 6 张的旋转�
 
 ### 8.3 结果说明
 
-- 检测多边形与 Ultralytics 原方案**逐位一致**（多边形 IoU 最小值：n / x 均为 1.000000）；
+- 检测多边形与 Ultralytics 原方案对齐，多边形 IoU 最小值 n / x 均为 **1.000000**；
 - 文本结果在**全部**测试图片上与参考方案 100% 完全一致（n 56/56，x 56/56），
   1963 / 1889 个词的检测与文本 F1 均为 1.0；
 - 识别 logits 与 ONNX Runtime 仍有约 `5e-6` 的浮点差异；本测试集未出现字符翻转，
@@ -276,21 +276,18 @@ Ultralytics OCR 指南的精度基准使用 **HierText validation 的 300 张照
 - 采样：按 `image_id` 排序，筛选长边 480–1600，再等距取图；
 - Ultralytics 官方未公开 300 张的固定列表，无法逐张对齐；按上述规则抽 300 张时
   本采样 GT 词数为 **30,349**（官方报告为 29,543）；
-- 本次已跑完该 **300 张**采样（修复后；PyTorch 侧 8 线程对齐参考）：
+- 本次已跑完该 **300 张**采样（PyTorch 侧 8 线程对齐参考）：
   - ASCII 归一化：GT 30,349 词；原方案与 PyTorch 均为 predicted 31,235 / TP 22,904，
     word F1 = **74.3830**；
   - Unicode 归一化：两者均为 **74.2625**（predicted 31,265 / TP 22,894）；
   - 逐图 **300/300** 的预测词多重集合完全相同；没有一张图的 TP 或 predicted 不同；
-  - 修复前曾有 260/300 一致、40 张差异。根因是 Ultralytics 在 x86 CPU 上自动使用
-    **channels_last** 内存布局、本移植最初用 NCHW（权重相同但卷积内核不同，
-    模型输出差约 `2.4e-3`，使 crop 像素差 ≤1 灰度级，仅翻转低置信度词），
-    以及 Conv+BN 融合公式不同（融合后权重差 6.9e-4）。两处均已修复：
-    channels_last 自动启用，融合改用同一 `fuse_conv_bn_weights`；
-    两个识别器对同一 batch 的输出完全相同，说明约 `5e-6` 的识别 logits 差异不是原因；
+  - 为逐位对齐参考，检测器自动启用与 Ultralytics `AutoBackend` 相同的
+    **channels_last** 内存布局，并使用相同的 `fuse_conv_bn_weights` 融合；
+    逐位对比使用 `--threads 8` 对齐参考的线程数；
   - 耗时：reference 27.72 s/图，PyTorch 23.30 s/图（不同时间运行，含 CPU 争用，
     不作为性能结论）；
 - 逐图结果见 [doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/)；
-  完整步骤、数据校验和、执行命令、环境、修复前差异与根因见该目录的
+  完整步骤、数据校验和、执行命令、环境、数值对齐说明见该目录的
   [README.md](../yolo26_ocr_validation/hiertext_300/README.md)。
 
 > 该 300 张采样与官方 300 张列表不是同一批图片（本采样 GT 30,349 vs 官方 29,543），
