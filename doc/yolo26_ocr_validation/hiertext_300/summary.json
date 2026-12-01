@@ -11,9 +11,11 @@
   "torch": "2.15.0+cpu",
   "ultralytics": "8.4.220",
   "onnxruntime": "1.32.0",
-  "cpu_threads": 32,
+  "cpu_threads": 8,
   "gpu": false,
-  "note": "reference and PyTorch engines ran concurrently; per-image times include CPU contention"
+  "channels_last": true,
+  "detector_fusion": "torch.nn.utils.fusion.fuse_conv_bn_weights",
+  "note": "torch threads set to 8 to match ultralytics.solutions.OCR; reference and PyTorch ran in separate processes at different times, so the recorded times are not a controlled performance comparison"
  },
  "official_reference": {
   "dataset": "HierText validation",
@@ -34,12 +36,12 @@
   },
   "pytorch": {
    "tp": 22904,
-   "pred": 31238,
-   "f1": 74.37933330085895
+   "pred": 31235,
+   "f1": 74.38295661210705
   },
-  "identical_word_multisets": 260,
+  "identical_word_multisets": 300,
   "reference_seconds_mean": 27.72004519144694,
-  "pytorch_seconds_mean": 42.420008997122444
+  "pytorch_seconds_mean": 23.30429100036621
  },
  "unicode": {
   "normalizer": "unicode",
@@ -52,15 +54,15 @@
   },
   "pytorch": {
    "tp": 22894,
-   "pred": 31268,
-   "f1": 74.25883879338308
+   "pred": 31265,
+   "f1": 74.2624519519276
   },
-  "identical_word_multisets": 260,
+  "identical_word_multisets": 300,
   "reference_seconds_mean": 27.72004519144694,
-  "pytorch_seconds_mean": 42.420008997122444
+  "pytorch_seconds_mean": 23.30429100036621
  },
- "images_with_any_word_difference": 40,
- "images_with_tp_or_pred_difference": 6,
+ "images_with_any_word_difference": 0,
+ "images_with_tp_or_pred_difference": 0,
  "per_image": [
   {
    "image_id": "002a72617c3b1335",
@@ -70,7 +72,7 @@
    "pytorch_tp": 52,
    "pytorch_pred": 69,
    "reference_seconds": 21.91622543334961,
-   "pytorch_seconds": 44.45364832878113
+   "pytorch_seconds": 96.0229504108429
   },
   {
    "image_id": "012bfb1d9f9afc48",
@@ -80,7 +82,7 @@
    "pytorch_tp": 104,
    "pytorch_pred": 105,
    "reference_seconds": 22.612606287002563,
-   "pytorch_seconds": 51.41296172142029
+   "pytorch_seconds": 118.33536028862
   },
   {
    "image_id": "02062d203a421358",
@@ -90,7 +92,7 @@
    "pytorch_tp": 141,
    "pytorch_pred": 148,
    "reference_seconds": 37.865617752075195,
-   "pytorch_seconds": 78.97426390647888
+   "pytorch_seconds": 147.30340051651
   },
   {
    "image_id": "02c8733cf12ebba8",
@@ -100,7 +102,7 @@
    "pytorch_tp": 121,
    "pytorch_pred": 215,
    "reference_seconds": 51.452847957611084,
-   "pytorch_seconds": 96.64347839355469
+   "pytorch_seconds": 194.7170021533966
   },
   {
    "image_id": "038f858c839906a6",
@@ -110,7 +112,7 @@
    "pytorch_tp": 17,
    "pytorch_pred": 29,
    "reference_seconds": 13.163707256317139,
-   "pytorch_seconds": 22.12837290763855
+   "pytorch_seconds": 40.768091440200806
   },
   {
    "image_id": "046e05f524d46d86",
@@ -120,7 +122,7 @@
    "pytorch_tp": 58,
    "pytorch_pred": 125,
    "reference_seconds": 30.49937605857849,
-   "pytorch_seconds": 55.685901403427124
+   "pytorch_seconds": 137.86344528198242
   },
   {
    "image_id": "0532d7adab8961c4",
@@ -130,7 +132,7 @@
    "pytorch_tp": 301,
    "pytorch_pred": 316,
    "reference_seconds": 75.7927176952362,
-   "pytorch_seconds": 136.64041590690613
+   "pytorch_seconds": 292.1720612049103
   },
   {
    "image_id": "05ee9d2ad48c11c2",
@@ -140,7 +142,7 @@
    "pytorch_tp": 76,
    "pytorch_pred": 136,
    "reference_seconds": 33.33393573760986,
-   "pytorch_seconds": 62.45301580429077
+   "pytorch_seconds": 128.30609774589539
   },
   {
    "image_id": "067f8b10014b5255",
@@ -150,7 +152,7 @@
    "pytorch_tp": 101,
    "pytorch_pred": 106,
    "reference_seconds": 28.696678161621094,
-   "pytorch_seconds": 49.71298551559448
+   "pytorch_seconds": 130.0653908252716
   },
   {
    "image_id": "07f328166c0ebbf7",
@@ -160,7 +162,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 137,
    "reference_seconds": 34.10890078544617,
-   "pytorch_seconds": 64.49098038673401
+   "pytorch_seconds": 157.02202105522156
   },
   {
    "image_id": "08305773da04ad9b",
@@ -170,7 +172,7 @@
    "pytorch_tp": 250,
    "pytorch_pred": 271,
    "reference_seconds": 63.066081523895264,
-   "pytorch_seconds": 115.09057116508484
+   "pytorch_seconds": 257.1305112838745
   },
   {
    "image_id": "0983bde18b019dcf",
@@ -180,7 +182,7 @@
    "pytorch_tp": 125,
    "pytorch_pred": 129,
    "reference_seconds": 32.97482442855835,
-   "pytorch_seconds": 63.36133551597595
+   "pytorch_seconds": 94.99811148643494
   },
   {
    "image_id": "0ae116c3ada0d021",
@@ -190,7 +192,7 @@
    "pytorch_tp": 19,
    "pytorch_pred": 33,
    "reference_seconds": 10.825923442840576,
-   "pytorch_seconds": 18.67655634880066
+   "pytorch_seconds": 19.00271224975586
   },
   {
    "image_id": "0c7023f269a3270b",
@@ -200,7 +202,7 @@
    "pytorch_tp": 66,
    "pytorch_pred": 78,
    "reference_seconds": 21.304559469223022,
-   "pytorch_seconds": 38.627541065216064
+   "pytorch_seconds": 12.659717321395874
   },
   {
    "image_id": "0d4b98f6e671ba04",
@@ -210,7 +212,7 @@
    "pytorch_tp": 108,
    "pytorch_pred": 109,
    "reference_seconds": 25.545646905899048,
-   "pytorch_seconds": 48.146479845047
+   "pytorch_seconds": 16.613081216812134
   },
   {
    "image_id": "0e01b00e2f7d55c9",
@@ -220,7 +222,7 @@
    "pytorch_tp": 6,
    "pytorch_pred": 52,
    "reference_seconds": 14.265596151351929,
-   "pytorch_seconds": 24.397290468215942
+   "pytorch_seconds": 8.554245233535767
   },
   {
    "image_id": "0f45d5fd725377ad",
@@ -230,7 +232,7 @@
    "pytorch_tp": 77,
    "pytorch_pred": 81,
    "reference_seconds": 21.14681887626648,
-   "pytorch_seconds": 39.70193862915039
+   "pytorch_seconds": 19.018388509750366
   },
   {
    "image_id": "0fd766b5b6e8f7db",
@@ -240,7 +242,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 66,
    "reference_seconds": 18.137498140335083,
-   "pytorch_seconds": 35.92201352119446
+   "pytorch_seconds": 11.602530241012573
   },
   {
    "image_id": "1177e2fd519784db",
@@ -250,7 +252,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 36,
    "reference_seconds": 12.862400770187378,
-   "pytorch_seconds": 19.793891429901123
+   "pytorch_seconds": 11.813596487045288
   },
   {
    "image_id": "1244a2a60fe1e3b7",
@@ -260,7 +262,7 @@
    "pytorch_tp": 90,
    "pytorch_pred": 108,
    "reference_seconds": 28.14485502243042,
-   "pytorch_seconds": 50.179200887680054
+   "pytorch_seconds": 35.3966166973114
   },
   {
    "image_id": "13160f4632e4206e",
@@ -270,7 +272,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 51,
    "reference_seconds": 12.450511455535889,
-   "pytorch_seconds": 26.318379163742065
+   "pytorch_seconds": 19.140757083892822
   },
   {
    "image_id": "141c2ff280973553",
@@ -280,7 +282,7 @@
    "pytorch_tp": 105,
    "pytorch_pred": 212,
    "reference_seconds": 59.54512691497803,
-   "pytorch_seconds": 106.80450582504272
+   "pytorch_seconds": 66.83255434036255
   },
   {
    "image_id": "14e6a0a3d2866128",
@@ -290,7 +292,7 @@
    "pytorch_tp": 65,
    "pytorch_pred": 92,
    "reference_seconds": 30.27694010734558,
-   "pytorch_seconds": 45.65260910987854
+   "pytorch_seconds": 28.43949031829834
   },
   {
    "image_id": "154058472bd0c3bf",
@@ -300,7 +302,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 25,
    "reference_seconds": 8.735602855682373,
-   "pytorch_seconds": 14.64443588256836
+   "pytorch_seconds": 11.385517597198486
   },
   {
    "image_id": "165841a765529adb",
@@ -310,7 +312,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 79,
    "reference_seconds": 20.985958099365234,
-   "pytorch_seconds": 39.383098125457764
+   "pytorch_seconds": 28.501634120941162
   },
   {
    "image_id": "1768f5c1ffe59276",
@@ -320,7 +322,7 @@
    "pytorch_tp": 60,
    "pytorch_pred": 65,
    "reference_seconds": 19.11793613433838,
-   "pytorch_seconds": 34.75454115867615
+   "pytorch_seconds": 24.180933237075806
   },
   {
    "image_id": "184a4fa1dbd30187",
@@ -330,7 +332,7 @@
    "pytorch_tp": 201,
    "pytorch_pred": 203,
    "reference_seconds": 42.186837911605835,
-   "pytorch_seconds": 88.23661541938782
+   "pytorch_seconds": 63.1263644695282
   },
   {
    "image_id": "190dfcc6b9c70686",
@@ -340,7 +342,7 @@
    "pytorch_tp": 31,
    "pytorch_pred": 33,
    "reference_seconds": 12.618502378463745,
-   "pytorch_seconds": 20.480674982070923
+   "pytorch_seconds": 12.950871229171753
   },
   {
    "image_id": "19f35832ded88c36",
@@ -350,7 +352,7 @@
    "pytorch_tp": 28,
    "pytorch_pred": 31,
    "reference_seconds": 11.66955018043518,
-   "pytorch_seconds": 20.782543182373047
+   "pytorch_seconds": 7.229711294174194
   },
   {
    "image_id": "1ad92876e643bf3b",
@@ -360,7 +362,7 @@
    "pytorch_tp": 74,
    "pytorch_pred": 94,
    "reference_seconds": 29.03404712677002,
-   "pytorch_seconds": 47.70411396026611
+   "pytorch_seconds": 16.78783679008484
   },
   {
    "image_id": "1cc17232ecf7f50c",
@@ -370,7 +372,7 @@
    "pytorch_tp": 19,
    "pytorch_pred": 32,
    "reference_seconds": 8.72350788116455,
-   "pytorch_seconds": 17.34804391860962
+   "pytorch_seconds": 6.217271566390991
   },
   {
    "image_id": "1e419dd031950099",
@@ -380,7 +382,7 @@
    "pytorch_tp": 41,
    "pytorch_pred": 59,
    "reference_seconds": 17.74013900756836,
-   "pytorch_seconds": 28.222879886627197
+   "pytorch_seconds": 9.313701391220093
   },
   {
    "image_id": "1f255548177b105c",
@@ -390,7 +392,7 @@
    "pytorch_tp": 53,
    "pytorch_pred": 56,
    "reference_seconds": 22.060379028320312,
-   "pytorch_seconds": 39.686227560043335
+   "pytorch_seconds": 13.599094152450562
   },
   {
    "image_id": "200e91600f19e1af",
@@ -400,7 +402,7 @@
    "pytorch_tp": 81,
    "pytorch_pred": 198,
    "reference_seconds": 53.46510910987854,
-   "pytorch_seconds": 95.06398606300354
+   "pytorch_seconds": 47.82214713096619
   },
   {
    "image_id": "2220ff78dd6ca0d9",
@@ -410,7 +412,7 @@
    "pytorch_tp": 21,
    "pytorch_pred": 27,
    "reference_seconds": 7.947814226150513,
-   "pytorch_seconds": 15.749155044555664
+   "pytorch_seconds": 13.848394870758057
   },
   {
    "image_id": "2326a8ed5e328d67",
@@ -420,7 +422,7 @@
    "pytorch_tp": 212,
    "pytorch_pred": 266,
    "reference_seconds": 67.21156883239746,
-   "pytorch_seconds": 133.63083028793335
+   "pytorch_seconds": 80.86216616630554
   },
   {
    "image_id": "2442eba4be2be4a6",
@@ -430,7 +432,7 @@
    "pytorch_tp": 8,
    "pytorch_pred": 18,
    "reference_seconds": 6.96240496635437,
-   "pytorch_seconds": 11.02685832977295
+   "pytorch_seconds": 8.286973237991333
   },
   {
    "image_id": "24ddfa1233bae8eb",
@@ -440,7 +442,7 @@
    "pytorch_tp": 35,
    "pytorch_pred": 50,
    "reference_seconds": 15.803558111190796,
-   "pytorch_seconds": 26.829867362976074
+   "pytorch_seconds": 20.530285120010376
   },
   {
    "image_id": "25d5a0112e9dd001",
@@ -450,7 +452,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 25,
    "reference_seconds": 9.601524591445923,
-   "pytorch_seconds": 15.478071451187134
+   "pytorch_seconds": 12.421201944351196
   },
   {
    "image_id": "26f277396dad6e00",
@@ -460,7 +462,7 @@
    "pytorch_tp": 291,
    "pytorch_pred": 293,
    "reference_seconds": 71.40276455879211,
-   "pytorch_seconds": 131.8632583618164
+   "pytorch_seconds": 90.53236937522888
   },
   {
    "image_id": "27dbbff1acd56a80",
@@ -470,7 +472,7 @@
    "pytorch_tp": 126,
    "pytorch_pred": 141,
    "reference_seconds": 36.58085608482361,
-   "pytorch_seconds": 80.52743911743164
+   "pytorch_seconds": 29.905031204223633
   },
   {
    "image_id": "28f076fd05fa25ee",
@@ -480,7 +482,7 @@
    "pytorch_tp": 24,
    "pytorch_pred": 31,
    "reference_seconds": 10.721983194351196,
-   "pytorch_seconds": 20.025429487228394
+   "pytorch_seconds": 6.969995498657227
   },
   {
    "image_id": "299c450d173f2851",
@@ -490,7 +492,7 @@
    "pytorch_tp": 140,
    "pytorch_pred": 158,
    "reference_seconds": 37.07478618621826,
-   "pytorch_seconds": 75.20249485969543
+   "pytorch_seconds": 28.20678734779358
   },
   {
    "image_id": "2a8b8861dfb1fce0",
@@ -500,7 +502,7 @@
    "pytorch_tp": 93,
    "pytorch_pred": 99,
    "reference_seconds": 26.717244148254395,
-   "pytorch_seconds": 51.2326283454895
+   "pytorch_seconds": 20.878292322158813
   },
   {
    "image_id": "2b73260fcddd14d9",
@@ -510,7 +512,7 @@
    "pytorch_tp": 2,
    "pytorch_pred": 6,
    "reference_seconds": 11.218483448028564,
-   "pytorch_seconds": 21.746814727783203
+   "pytorch_seconds": 9.55687165260315
   },
   {
    "image_id": "2c31f643264a740d",
@@ -520,7 +522,7 @@
    "pytorch_tp": 119,
    "pytorch_pred": 139,
    "reference_seconds": 35.33617329597473,
-   "pytorch_seconds": 70.5706033706665
+   "pytorch_seconds": 25.85820698738098
   },
   {
    "image_id": "2d3c84244b2604e7",
@@ -530,7 +532,7 @@
    "pytorch_tp": 247,
    "pytorch_pred": 265,
    "reference_seconds": 62.761725664138794,
-   "pytorch_seconds": 113.21710586547852
+   "pytorch_seconds": 45.24966335296631
   },
   {
    "image_id": "2dc3d17d2830cad9",
@@ -540,7 +542,7 @@
    "pytorch_tp": 113,
    "pytorch_pred": 131,
    "reference_seconds": 30.970556020736694,
-   "pytorch_seconds": 55.46566390991211
+   "pytorch_seconds": 21.16887378692627
   },
   {
    "image_id": "2e6e0c735f5ab39f",
@@ -550,7 +552,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 28,
    "reference_seconds": 12.021852254867554,
-   "pytorch_seconds": 22.94748616218567
+   "pytorch_seconds": 9.464710474014282
   },
   {
    "image_id": "2fb9e467b76c0d23",
@@ -560,7 +562,7 @@
    "pytorch_tp": 79,
    "pytorch_pred": 114,
    "reference_seconds": 29.44352388381958,
-   "pytorch_seconds": 52.13562798500061
+   "pytorch_seconds": 20.82553005218506
   },
   {
    "image_id": "30a7208a7004d7f4",
@@ -570,7 +572,7 @@
    "pytorch_tp": 74,
    "pytorch_pred": 76,
    "reference_seconds": 20.98351263999939,
-   "pytorch_seconds": 39.71832203865051
+   "pytorch_seconds": 13.648042917251587
   },
   {
    "image_id": "31205fe72d27f86d",
@@ -580,7 +582,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 63,
    "reference_seconds": 15.73345398902893,
-   "pytorch_seconds": 35.854081869125366
+   "pytorch_seconds": 11.86245608329773
   },
   {
    "image_id": "31cda85e8b8b31cd",
@@ -590,7 +592,7 @@
    "pytorch_tp": 72,
    "pytorch_pred": 87,
    "reference_seconds": 23.27879524230957,
-   "pytorch_seconds": 44.215765714645386
+   "pytorch_seconds": 16.112740755081177
   },
   {
    "image_id": "331343d51edcc293",
@@ -600,7 +602,7 @@
    "pytorch_tp": 31,
    "pytorch_pred": 46,
    "reference_seconds": 12.648432731628418,
-   "pytorch_seconds": 22.65832257270813
+   "pytorch_seconds": 8.04424500465393
   },
   {
    "image_id": "339f0faf07e2fcce",
@@ -610,7 +612,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 77,
    "reference_seconds": 20.6525239944458,
-   "pytorch_seconds": 38.94454288482666
+   "pytorch_seconds": 12.225693702697754
   },
   {
    "image_id": "34ee2167a1180f55",
@@ -620,7 +622,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 68,
    "reference_seconds": 20.26669692993164,
-   "pytorch_seconds": 39.5303418636322
+   "pytorch_seconds": 12.3333420753479
   },
   {
    "image_id": "360d7ca86574da12",
@@ -630,7 +632,7 @@
    "pytorch_tp": 136,
    "pytorch_pred": 145,
    "reference_seconds": 45.43116092681885,
-   "pytorch_seconds": 80.92608046531677
+   "pytorch_seconds": 27.23357343673706
   },
   {
    "image_id": "369ed1b407e15e98",
@@ -640,7 +642,7 @@
    "pytorch_tp": 33,
    "pytorch_pred": 56,
    "reference_seconds": 14.3854820728302,
-   "pytorch_seconds": 27.182773113250732
+   "pytorch_seconds": 9.288480758666992
   },
   {
    "image_id": "3795554e0b6dba00",
@@ -650,7 +652,7 @@
    "pytorch_tp": 8,
    "pytorch_pred": 34,
    "reference_seconds": 12.546005487442017,
-   "pytorch_seconds": 22.109400033950806
+   "pytorch_seconds": 7.453857183456421
   },
   {
    "image_id": "385dbb2bdeb03817",
@@ -660,7 +662,7 @@
    "pytorch_tp": 1,
    "pytorch_pred": 9,
    "reference_seconds": 6.3556036949157715,
-   "pytorch_seconds": 9.781110048294067
+   "pytorch_seconds": 3.402035713195801
   },
   {
    "image_id": "38de75cff0c08524",
@@ -670,17 +672,17 @@
    "pytorch_tp": 122,
    "pytorch_pred": 122,
    "reference_seconds": 30.953442096710205,
-   "pytorch_seconds": 58.67349123954773
+   "pytorch_seconds": 18.759366512298584
   },
   {
    "image_id": "39be71bb738a5618",
    "gt_count": 40,
    "reference_tp": 13,
    "reference_pred": 41,
-   "pytorch_tp": 14,
-   "pytorch_pred": 42,
+   "pytorch_tp": 13,
+   "pytorch_pred": 41,
    "reference_seconds": 11.136614561080933,
-   "pytorch_seconds": 22.11011505126953
+   "pytorch_seconds": 8.624104022979736
   },
   {
    "image_id": "3a539030a31cdde1",
@@ -690,7 +692,7 @@
    "pytorch_tp": 222,
    "pytorch_pred": 261,
    "reference_seconds": 62.275582790374756,
-   "pytorch_seconds": 120.35094571113586
+   "pytorch_seconds": 39.206807136535645
   },
   {
    "image_id": "3b57c7b5ea8522c2",
@@ -700,7 +702,7 @@
    "pytorch_tp": 60,
    "pytorch_pred": 84,
    "reference_seconds": 23.33003306388855,
-   "pytorch_seconds": 42.44630575180054
+   "pytorch_seconds": 14.779126644134521
   },
   {
    "image_id": "3c57bae8f2575f7a",
@@ -710,7 +712,7 @@
    "pytorch_tp": 29,
    "pytorch_pred": 33,
    "reference_seconds": 11.642203092575073,
-   "pytorch_seconds": 20.566133499145508
+   "pytorch_seconds": 8.450874328613281
   },
   {
    "image_id": "3d07029a9acac0aa",
@@ -720,7 +722,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 44,
    "reference_seconds": 15.146015882492065,
-   "pytorch_seconds": 26.101284742355347
+   "pytorch_seconds": 8.852209091186523
   },
   {
    "image_id": "3d874195d3c70081",
@@ -730,7 +732,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 64,
    "reference_seconds": 17.368710041046143,
-   "pytorch_seconds": 32.61057138442993
+   "pytorch_seconds": 11.112117767333984
   },
   {
    "image_id": "3e4f6d4cc08b21bf",
@@ -740,7 +742,7 @@
    "pytorch_tp": 43,
    "pytorch_pred": 74,
    "reference_seconds": 22.568331241607666,
-   "pytorch_seconds": 40.90489649772644
+   "pytorch_seconds": 13.68108057975769
   },
   {
    "image_id": "3ebed15e17006b35",
@@ -750,7 +752,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 29,
    "reference_seconds": 9.473986864089966,
-   "pytorch_seconds": 20.87286877632141
+   "pytorch_seconds": 6.584696292877197
   },
   {
    "image_id": "3ff6a40f4278e231",
@@ -760,7 +762,7 @@
    "pytorch_tp": 31,
    "pytorch_pred": 45,
    "reference_seconds": 12.800247192382812,
-   "pytorch_seconds": 27.936431646347046
+   "pytorch_seconds": 8.277020692825317
   },
   {
    "image_id": "40e9423f6b91802c",
@@ -770,7 +772,7 @@
    "pytorch_tp": 275,
    "pytorch_pred": 276,
    "reference_seconds": 65.4646463394165,
-   "pytorch_seconds": 124.13320827484131
+   "pytorch_seconds": 39.59059953689575
   },
   {
    "image_id": "413b4a29b75c4201",
@@ -780,7 +782,7 @@
    "pytorch_tp": 217,
    "pytorch_pred": 222,
    "reference_seconds": 54.70891451835632,
-   "pytorch_seconds": 97.67240715026855
+   "pytorch_seconds": 31.660706996917725
   },
   {
    "image_id": "4214e1b8e7e6923e",
@@ -790,7 +792,7 @@
    "pytorch_tp": 82,
    "pytorch_pred": 92,
    "reference_seconds": 24.692314624786377,
-   "pytorch_seconds": 41.875712156295776
+   "pytorch_seconds": 14.882649898529053
   },
   {
    "image_id": "426258f67d547bdc",
@@ -800,7 +802,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 71,
    "reference_seconds": 19.126235485076904,
-   "pytorch_seconds": 34.7407546043396
+   "pytorch_seconds": 12.548611640930176
   },
   {
    "image_id": "439f5a9a9178e4e4",
@@ -808,9 +810,9 @@
    "reference_tp": 73,
    "reference_pred": 94,
    "pytorch_tp": 73,
-   "pytorch_pred": 95,
+   "pytorch_pred": 94,
    "reference_seconds": 27.104443311691284,
-   "pytorch_seconds": 51.29410457611084
+   "pytorch_seconds": 18.28815197944641
   },
   {
    "image_id": "44f2ba542afbaca4",
@@ -820,7 +822,7 @@
    "pytorch_tp": 24,
    "pytorch_pred": 67,
    "reference_seconds": 24.779460668563843,
-   "pytorch_seconds": 44.26977467536926
+   "pytorch_seconds": 16.507070541381836
   },
   {
    "image_id": "45be10d5c2c1047b",
@@ -830,7 +832,7 @@
    "pytorch_tp": 17,
    "pytorch_pred": 21,
    "reference_seconds": 7.4995667934417725,
-   "pytorch_seconds": 11.832990646362305
+   "pytorch_seconds": 4.777559041976929
   },
   {
    "image_id": "46759c073f68adb2",
@@ -840,7 +842,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 33,
    "reference_seconds": 10.757015466690063,
-   "pytorch_seconds": 22.85011076927185
+   "pytorch_seconds": 7.207738399505615
   },
   {
    "image_id": "4737ea0cee250d18",
@@ -850,7 +852,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 80,
    "reference_seconds": 21.968251705169678,
-   "pytorch_seconds": 41.079397678375244
+   "pytorch_seconds": 13.955029487609863
   },
   {
    "image_id": "48684d9a090bc746",
@@ -860,7 +862,7 @@
    "pytorch_tp": 36,
    "pytorch_pred": 38,
    "reference_seconds": 12.790567398071289,
-   "pytorch_seconds": 20.337329626083374
+   "pytorch_seconds": 6.707823038101196
   },
   {
    "image_id": "490afae9ff9e98a6",
@@ -870,7 +872,7 @@
    "pytorch_tp": 58,
    "pytorch_pred": 86,
    "reference_seconds": 26.568055629730225,
-   "pytorch_seconds": 45.11122107505798
+   "pytorch_seconds": 16.170862913131714
   },
   {
    "image_id": "4a0b265496ef2c85",
@@ -880,7 +882,7 @@
    "pytorch_tp": 125,
    "pytorch_pred": 142,
    "reference_seconds": 49.233771562576294,
-   "pytorch_seconds": 88.85098481178284
+   "pytorch_seconds": 29.535910606384277
   },
   {
    "image_id": "4ac125484be67681",
@@ -890,7 +892,7 @@
    "pytorch_tp": 48,
    "pytorch_pred": 65,
    "reference_seconds": 17.45121455192566,
-   "pytorch_seconds": 31.23155903816223
+   "pytorch_seconds": 11.203653812408447
   },
   {
    "image_id": "4b820628cf90c17f",
@@ -900,7 +902,7 @@
    "pytorch_tp": 68,
    "pytorch_pred": 74,
    "reference_seconds": 20.987998247146606,
-   "pytorch_seconds": 39.03230667114258
+   "pytorch_seconds": 13.343392610549927
   },
   {
    "image_id": "4c54e98a228679a7",
@@ -910,7 +912,7 @@
    "pytorch_tp": 74,
    "pytorch_pred": 314,
    "reference_seconds": 71.68570899963379,
-   "pytorch_seconds": 138.66627049446106
+   "pytorch_seconds": 43.89073443412781
   },
   {
    "image_id": "4cea4fea0d9813ba",
@@ -920,7 +922,7 @@
    "pytorch_tp": 107,
    "pytorch_pred": 118,
    "reference_seconds": 32.60981893539429,
-   "pytorch_seconds": 64.27283430099487
+   "pytorch_seconds": 19.857780694961548
   },
   {
    "image_id": "4d807fa76ef48fe1",
@@ -930,7 +932,7 @@
    "pytorch_tp": 67,
    "pytorch_pred": 89,
    "reference_seconds": 26.097406148910522,
-   "pytorch_seconds": 44.548365116119385
+   "pytorch_seconds": 15.092322587966919
   },
   {
    "image_id": "4e44f6d9fe158bce",
@@ -940,7 +942,7 @@
    "pytorch_tp": 22,
    "pytorch_pred": 23,
    "reference_seconds": 9.072036266326904,
-   "pytorch_seconds": 15.502473592758179
+   "pytorch_seconds": 5.481955051422119
   },
   {
    "image_id": "4f04a86194b5d994",
@@ -950,7 +952,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 32,
    "reference_seconds": 16.317985773086548,
-   "pytorch_seconds": 30.410574436187744
+   "pytorch_seconds": 10.540345668792725
   },
   {
    "image_id": "4fa281b23c19ca32",
@@ -960,7 +962,7 @@
    "pytorch_tp": 89,
    "pytorch_pred": 89,
    "reference_seconds": 30.945520401000977,
-   "pytorch_seconds": 56.03538393974304
+   "pytorch_seconds": 18.548556089401245
   },
   {
    "image_id": "5075e0a65470428a",
@@ -970,7 +972,7 @@
    "pytorch_tp": 85,
    "pytorch_pred": 129,
    "reference_seconds": 31.949069499969482,
-   "pytorch_seconds": 55.12287759780884
+   "pytorch_seconds": 18.825817584991455
   },
   {
    "image_id": "5156f1c4068a763a",
@@ -980,7 +982,7 @@
    "pytorch_tp": 48,
    "pytorch_pred": 48,
    "reference_seconds": 12.97810673713684,
-   "pytorch_seconds": 27.894780158996582
+   "pytorch_seconds": 7.284761667251587
   },
   {
    "image_id": "5262ca23757b930b",
@@ -990,7 +992,7 @@
    "pytorch_tp": 80,
    "pytorch_pred": 101,
    "reference_seconds": 27.361574172973633,
-   "pytorch_seconds": 52.69235157966614
+   "pytorch_seconds": 17.265117168426514
   },
   {
    "image_id": "537379049fbd93cb",
@@ -1000,7 +1002,7 @@
    "pytorch_tp": 82,
    "pytorch_pred": 134,
    "reference_seconds": 42.44581937789917,
-   "pytorch_seconds": 80.67968845367432
+   "pytorch_seconds": 26.904670238494873
   },
   {
    "image_id": "54b0c751287e7f8a",
@@ -1010,7 +1012,7 @@
    "pytorch_tp": 209,
    "pytorch_pred": 220,
    "reference_seconds": 50.638479232788086,
-   "pytorch_seconds": 97.99106740951538
+   "pytorch_seconds": 32.08884525299072
   },
   {
    "image_id": "5586c695edcb2e5a",
@@ -1020,7 +1022,7 @@
    "pytorch_tp": 127,
    "pytorch_pred": 156,
    "reference_seconds": 37.75340914726257,
-   "pytorch_seconds": 66.56592035293579
+   "pytorch_seconds": 22.34078812599182
   },
   {
    "image_id": "578e7c3936b3bbeb",
@@ -1030,7 +1032,7 @@
    "pytorch_tp": 99,
    "pytorch_pred": 121,
    "reference_seconds": 29.948920011520386,
-   "pytorch_seconds": 54.81240463256836
+   "pytorch_seconds": 17.399176597595215
   },
   {
    "image_id": "5841f489fb1b5f77",
@@ -1040,7 +1042,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 67,
    "reference_seconds": 18.679434537887573,
-   "pytorch_seconds": 32.19593000411987
+   "pytorch_seconds": 10.613456010818481
   },
   {
    "image_id": "58a0e272f66d774d",
@@ -1050,7 +1052,7 @@
    "pytorch_tp": 58,
    "pytorch_pred": 71,
    "reference_seconds": 21.305509567260742,
-   "pytorch_seconds": 42.402244567871094
+   "pytorch_seconds": 12.93921685218811
   },
   {
    "image_id": "59ef33e571f06b29",
@@ -1060,7 +1062,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 49,
    "reference_seconds": 17.408942699432373,
-   "pytorch_seconds": 30.694565773010254
+   "pytorch_seconds": 10.452089309692383
   },
   {
    "image_id": "5b3059143abdc589",
@@ -1070,7 +1072,7 @@
    "pytorch_tp": 56,
    "pytorch_pred": 70,
    "reference_seconds": 18.79977512359619,
-   "pytorch_seconds": 34.29659986495972
+   "pytorch_seconds": 10.329633951187134
   },
   {
    "image_id": "5bdfd41e73fc8f2d",
@@ -1080,7 +1082,7 @@
    "pytorch_tp": 24,
    "pytorch_pred": 31,
    "reference_seconds": 11.838322162628174,
-   "pytorch_seconds": 22.314866542816162
+   "pytorch_seconds": 7.381669521331787
   },
   {
    "image_id": "5cdc8dbdb49e6abf",
@@ -1090,7 +1092,7 @@
    "pytorch_tp": 173,
    "pytorch_pred": 317,
    "reference_seconds": 70.82594442367554,
-   "pytorch_seconds": 134.86175680160522
+   "pytorch_seconds": 43.7238655090332
   },
   {
    "image_id": "5d9da5dc7dbc8203",
@@ -1100,7 +1102,7 @@
    "pytorch_tp": 152,
    "pytorch_pred": 265,
    "reference_seconds": 66.49640130996704,
-   "pytorch_seconds": 125.12666392326355
+   "pytorch_seconds": 41.51566004753113
   },
   {
    "image_id": "5e07618a2ff3702e",
@@ -1110,7 +1112,7 @@
    "pytorch_tp": 56,
    "pytorch_pred": 60,
    "reference_seconds": 19.756728410720825,
-   "pytorch_seconds": 38.736398458480835
+   "pytorch_seconds": 12.13301396369934
   },
   {
    "image_id": "5f22a35e8c131e02",
@@ -1120,7 +1122,7 @@
    "pytorch_tp": 31,
    "pytorch_pred": 47,
    "reference_seconds": 13.323612213134766,
-   "pytorch_seconds": 24.67069697380066
+   "pytorch_seconds": 8.214731454849243
   },
   {
    "image_id": "611072ec17a82276",
@@ -1130,7 +1132,7 @@
    "pytorch_tp": 77,
    "pytorch_pred": 81,
    "reference_seconds": 20.10595393180847,
-   "pytorch_seconds": 39.75693082809448
+   "pytorch_seconds": 12.573061466217041
   },
   {
    "image_id": "61e81ffc28c1b3c2",
@@ -1140,7 +1142,7 @@
    "pytorch_tp": 140,
    "pytorch_pred": 154,
    "reference_seconds": 31.870418787002563,
-   "pytorch_seconds": 68.23256468772888
+   "pytorch_seconds": 22.19771432876587
   },
   {
    "image_id": "62e257cc31c5acef",
@@ -1150,7 +1152,7 @@
    "pytorch_tp": 45,
    "pytorch_pred": 63,
    "reference_seconds": 17.506582021713257,
-   "pytorch_seconds": 34.03728127479553
+   "pytorch_seconds": 10.61799931526184
   },
   {
    "image_id": "638bd4798d67198a",
@@ -1160,7 +1162,7 @@
    "pytorch_tp": 204,
    "pytorch_pred": 209,
    "reference_seconds": 62.181517362594604,
-   "pytorch_seconds": 113.22731637954712
+   "pytorch_seconds": 38.38368535041809
   },
   {
    "image_id": "6404e4604e29867d",
@@ -1170,7 +1172,7 @@
    "pytorch_tp": 11,
    "pytorch_pred": 27,
    "reference_seconds": 8.989389896392822,
-   "pytorch_seconds": 18.393375396728516
+   "pytorch_seconds": 5.475947618484497
   },
   {
    "image_id": "655810010bb20118",
@@ -1180,7 +1182,7 @@
    "pytorch_tp": 191,
    "pytorch_pred": 199,
    "reference_seconds": 43.47952151298523,
-   "pytorch_seconds": 90.99294137954712
+   "pytorch_seconds": 30.311201572418213
   },
   {
    "image_id": "6681494d1a4d383e",
@@ -1190,7 +1192,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 41,
    "reference_seconds": 11.078036069869995,
-   "pytorch_seconds": 24.425848245620728
+   "pytorch_seconds": 7.292726039886475
   },
   {
    "image_id": "673aa85a040eed0b",
@@ -1200,7 +1202,7 @@
    "pytorch_tp": 16,
    "pytorch_pred": 33,
    "reference_seconds": 10.091082334518433,
-   "pytorch_seconds": 21.904511213302612
+   "pytorch_seconds": 6.231314182281494
   },
   {
    "image_id": "67ec237312b9b462",
@@ -1210,7 +1212,7 @@
    "pytorch_tp": 28,
    "pytorch_pred": 55,
    "reference_seconds": 15.983941555023193,
-   "pytorch_seconds": 27.82726526260376
+   "pytorch_seconds": 9.078349828720093
   },
   {
    "image_id": "68597dd8ae4ddb29",
@@ -1220,7 +1222,7 @@
    "pytorch_tp": 116,
    "pytorch_pred": 121,
    "reference_seconds": 29.099597692489624,
-   "pytorch_seconds": 54.90327429771423
+   "pytorch_seconds": 18.747732639312744
   },
   {
    "image_id": "68adadcfab80ff61",
@@ -1230,7 +1232,7 @@
    "pytorch_tp": 61,
    "pytorch_pred": 64,
    "reference_seconds": 17.5942280292511,
-   "pytorch_seconds": 34.000890493392944
+   "pytorch_seconds": 11.38936734199524
   },
   {
    "image_id": "68f1f0e3d15201b2",
@@ -1240,7 +1242,7 @@
    "pytorch_tp": 58,
    "pytorch_pred": 82,
    "reference_seconds": 20.929176092147827,
-   "pytorch_seconds": 40.04264950752258
+   "pytorch_seconds": 13.107896327972412
   },
   {
    "image_id": "6a8784aca01629ff",
@@ -1250,7 +1252,7 @@
    "pytorch_tp": 33,
    "pytorch_pred": 45,
    "reference_seconds": 13.093787908554077,
-   "pytorch_seconds": 26.839285135269165
+   "pytorch_seconds": 8.132715940475464
   },
   {
    "image_id": "6bb598814409577d",
@@ -1260,7 +1262,7 @@
    "pytorch_tp": 69,
    "pytorch_pred": 73,
    "reference_seconds": 20.35839605331421,
-   "pytorch_seconds": 40.259824991226196
+   "pytorch_seconds": 12.590041399002075
   },
   {
    "image_id": "6ca7fbd2b041d562",
@@ -1270,7 +1272,7 @@
    "pytorch_tp": 174,
    "pytorch_pred": 231,
    "reference_seconds": 58.01471185684204,
-   "pytorch_seconds": 105.51019477844238
+   "pytorch_seconds": 34.64853882789612
   },
   {
    "image_id": "6ce679754fa8bc1c",
@@ -1280,7 +1282,7 @@
    "pytorch_tp": 274,
    "pytorch_pred": 289,
    "reference_seconds": 64.4500720500946,
-   "pytorch_seconds": 129.84275817871094
+   "pytorch_seconds": 39.81886172294617
   },
   {
    "image_id": "6db2a2ec8a1daa44",
@@ -1290,7 +1292,7 @@
    "pytorch_tp": 43,
    "pytorch_pred": 62,
    "reference_seconds": 18.864033460617065,
-   "pytorch_seconds": 33.37179446220398
+   "pytorch_seconds": 11.336078405380249
   },
   {
    "image_id": "6e67af67fe64e0d0",
@@ -1300,7 +1302,7 @@
    "pytorch_tp": 30,
    "pytorch_pred": 33,
    "reference_seconds": 10.317054271697998,
-   "pytorch_seconds": 19.048117876052856
+   "pytorch_seconds": 6.05161714553833
   },
   {
    "image_id": "6ecd7917a79d46b0",
@@ -1310,7 +1312,7 @@
    "pytorch_tp": 76,
    "pytorch_pred": 88,
    "reference_seconds": 21.6090886592865,
-   "pytorch_seconds": 40.816128730773926
+   "pytorch_seconds": 13.88306736946106
   },
   {
    "image_id": "6f7d4687a7434bbf",
@@ -1320,7 +1322,7 @@
    "pytorch_tp": 22,
    "pytorch_pred": 29,
    "reference_seconds": 10.08767557144165,
-   "pytorch_seconds": 20.72232460975647
+   "pytorch_seconds": 6.681706666946411
   },
   {
    "image_id": "70b850003066a941",
@@ -1330,7 +1332,7 @@
    "pytorch_tp": 19,
    "pytorch_pred": 49,
    "reference_seconds": 14.93071174621582,
-   "pytorch_seconds": 25.324218273162842
+   "pytorch_seconds": 8.274869680404663
   },
   {
    "image_id": "71c09f1798a59212",
@@ -1340,7 +1342,7 @@
    "pytorch_tp": 103,
    "pytorch_pred": 161,
    "reference_seconds": 38.34266400337219,
-   "pytorch_seconds": 75.3775749206543
+   "pytorch_seconds": 26.325101852416992
   },
   {
    "image_id": "7321243e6091af18",
@@ -1350,7 +1352,7 @@
    "pytorch_tp": 44,
    "pytorch_pred": 72,
    "reference_seconds": 17.837973594665527,
-   "pytorch_seconds": 34.81888198852539
+   "pytorch_seconds": 11.867201328277588
   },
   {
    "image_id": "73c4c581414b06fb",
@@ -1360,7 +1362,7 @@
    "pytorch_tp": 91,
    "pytorch_pred": 133,
    "reference_seconds": 30.89072322845459,
-   "pytorch_seconds": 60.972583055496216
+   "pytorch_seconds": 19.04362463951111
   },
   {
    "image_id": "743c85d498315a0e",
@@ -1370,7 +1372,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 40,
    "reference_seconds": 13.791526079177856,
-   "pytorch_seconds": 29.189157009124756
+   "pytorch_seconds": 8.836077213287354
   },
   {
    "image_id": "74a8f061d9e498fb",
@@ -1380,7 +1382,7 @@
    "pytorch_tp": 14,
    "pytorch_pred": 19,
    "reference_seconds": 7.148908853530884,
-   "pytorch_seconds": 15.566225051879883
+   "pytorch_seconds": 4.5962464809417725
   },
   {
    "image_id": "75450a277743f68f",
@@ -1390,7 +1392,7 @@
    "pytorch_tp": 40,
    "pytorch_pred": 79,
    "reference_seconds": 20.389643669128418,
-   "pytorch_seconds": 41.068076848983765
+   "pytorch_seconds": 13.722848653793335
   },
   {
    "image_id": "75cf3205fb81ef05",
@@ -1400,7 +1402,7 @@
    "pytorch_tp": 36,
    "pytorch_pred": 66,
    "reference_seconds": 19.60593843460083,
-   "pytorch_seconds": 37.073325872421265
+   "pytorch_seconds": 11.647445917129517
   },
   {
    "image_id": "76863547a40aad4d",
@@ -1410,7 +1412,7 @@
    "pytorch_tp": 34,
    "pytorch_pred": 146,
    "reference_seconds": 31.029298305511475,
-   "pytorch_seconds": 69.01400852203369
+   "pytorch_seconds": 22.378358125686646
   },
   {
    "image_id": "773068576ad46677",
@@ -1420,7 +1422,7 @@
    "pytorch_tp": 48,
    "pytorch_pred": 68,
    "reference_seconds": 20.676011323928833,
-   "pytorch_seconds": 39.93060278892517
+   "pytorch_seconds": 13.222162008285522
   },
   {
    "image_id": "77ddaec516b4c5cd",
@@ -1430,7 +1432,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 49,
    "reference_seconds": 15.065399408340454,
-   "pytorch_seconds": 29.969643354415894
+   "pytorch_seconds": 8.238300323486328
   },
   {
    "image_id": "78ecb642bf6fa4fe",
@@ -1440,7 +1442,7 @@
    "pytorch_tp": 38,
    "pytorch_pred": 44,
    "reference_seconds": 13.081671953201294,
-   "pytorch_seconds": 25.87647032737732
+   "pytorch_seconds": 7.544324636459351
   },
   {
    "image_id": "798d8fcc43a19044",
@@ -1450,7 +1452,7 @@
    "pytorch_tp": 78,
    "pytorch_pred": 78,
    "reference_seconds": 21.358996152877808,
-   "pytorch_seconds": 43.058494329452515
+   "pytorch_seconds": 12.223023653030396
   },
   {
    "image_id": "79ea3b5099d5c058",
@@ -1460,7 +1462,7 @@
    "pytorch_tp": 186,
    "pytorch_pred": 231,
    "reference_seconds": 55.866796255111694,
-   "pytorch_seconds": 107.46181392669678
+   "pytorch_seconds": 34.95364022254944
   },
   {
    "image_id": "7a7d0f471fe900e2",
@@ -1470,7 +1472,7 @@
    "pytorch_tp": 310,
    "pytorch_pred": 364,
    "reference_seconds": 79.22084736824036,
-   "pytorch_seconds": 152.4517788887024
+   "pytorch_seconds": 49.73766732215881
   },
   {
    "image_id": "7b37564703926a4e",
@@ -1480,7 +1482,7 @@
    "pytorch_tp": 164,
    "pytorch_pred": 231,
    "reference_seconds": 55.66490697860718,
-   "pytorch_seconds": 99.27006936073303
+   "pytorch_seconds": 32.078577756881714
   },
   {
    "image_id": "7bf68a14e5ae8164",
@@ -1490,7 +1492,7 @@
    "pytorch_tp": 38,
    "pytorch_pred": 55,
    "reference_seconds": 15.624921798706055,
-   "pytorch_seconds": 28.197736501693726
+   "pytorch_seconds": 9.305827379226685
   },
   {
    "image_id": "7d5f25d3c7f2eefa",
@@ -1500,17 +1502,17 @@
    "pytorch_tp": 68,
    "pytorch_pred": 318,
    "reference_seconds": 77.33327531814575,
-   "pytorch_seconds": 143.30595135688782
+   "pytorch_seconds": 47.82043814659119
   },
   {
    "image_id": "7de2f5cff1aee947",
    "gt_count": 234,
    "reference_tp": 24,
    "reference_pred": 283,
-   "pytorch_tp": 23,
-   "pytorch_pred": 282,
+   "pytorch_tp": 24,
+   "pytorch_pred": 283,
    "reference_seconds": 72.02833318710327,
-   "pytorch_seconds": 140.03504014015198
+   "pytorch_seconds": 45.525784492492676
   },
   {
    "image_id": "7ea8e3a75c4e0a6a",
@@ -1520,7 +1522,7 @@
    "pytorch_tp": 69,
    "pytorch_pred": 92,
    "reference_seconds": 22.395987033843994,
-   "pytorch_seconds": 43.49063682556152
+   "pytorch_seconds": 14.05246114730835
   },
   {
    "image_id": "7fa85603d2538876",
@@ -1530,7 +1532,7 @@
    "pytorch_tp": 194,
    "pytorch_pred": 197,
    "reference_seconds": 61.66914987564087,
-   "pytorch_seconds": 111.15856504440308
+   "pytorch_seconds": 35.85804224014282
   },
   {
    "image_id": "80614efdcf5be447",
@@ -1540,7 +1542,7 @@
    "pytorch_tp": 129,
    "pytorch_pred": 234,
    "reference_seconds": 62.8376739025116,
-   "pytorch_seconds": 113.87305736541748
+   "pytorch_seconds": 38.179391384124756
   },
   {
    "image_id": "80f21a5a480ccdd6",
@@ -1550,7 +1552,7 @@
    "pytorch_tp": 95,
    "pytorch_pred": 103,
    "reference_seconds": 34.20307183265686,
-   "pytorch_seconds": 68.69172883033752
+   "pytorch_seconds": 20.98969602584839
   },
   {
    "image_id": "81cffaf0db128b54",
@@ -1560,7 +1562,7 @@
    "pytorch_tp": 12,
    "pytorch_pred": 13,
    "reference_seconds": 5.469576120376587,
-   "pytorch_seconds": 9.69543170928955
+   "pytorch_seconds": 3.342648506164551
   },
   {
    "image_id": "82325235ce5d3931",
@@ -1570,7 +1572,7 @@
    "pytorch_tp": 47,
    "pytorch_pred": 98,
    "reference_seconds": 25.9791202545166,
-   "pytorch_seconds": 48.32779097557068
+   "pytorch_seconds": 16.308854341506958
   },
   {
    "image_id": "83265d4ad42b65eb",
@@ -1580,7 +1582,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 99,
    "reference_seconds": 29.496497631072998,
-   "pytorch_seconds": 55.16857647895813
+   "pytorch_seconds": 19.029669523239136
   },
   {
    "image_id": "83903a02870f67a3",
@@ -1590,7 +1592,7 @@
    "pytorch_tp": 246,
    "pytorch_pred": 267,
    "reference_seconds": 62.92267680168152,
-   "pytorch_seconds": 116.14972376823425
+   "pytorch_seconds": 36.67130899429321
   },
   {
    "image_id": "845ce347eb3a6afe",
@@ -1600,7 +1602,7 @@
    "pytorch_tp": 55,
    "pytorch_pred": 55,
    "reference_seconds": 18.164066791534424,
-   "pytorch_seconds": 28.512855529785156
+   "pytorch_seconds": 9.793665170669556
   },
   {
    "image_id": "85b03a9775a1fbde",
@@ -1610,7 +1612,7 @@
    "pytorch_tp": 130,
    "pytorch_pred": 281,
    "reference_seconds": 70.37511920928955,
-   "pytorch_seconds": 124.75429821014404
+   "pytorch_seconds": 42.41950345039368
   },
   {
    "image_id": "867decf27251e2a2",
@@ -1620,7 +1622,7 @@
    "pytorch_tp": 44,
    "pytorch_pred": 67,
    "reference_seconds": 22.12544536590576,
-   "pytorch_seconds": 32.93925976753235
+   "pytorch_seconds": 12.987008810043335
   },
   {
    "image_id": "870b721faf7b475d",
@@ -1630,7 +1632,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 29,
    "reference_seconds": 16.283236503601074,
-   "pytorch_seconds": 15.989582061767578
+   "pytorch_seconds": 9.995786190032959
   },
   {
    "image_id": "8810c21650a10fcd",
@@ -1640,7 +1642,7 @@
    "pytorch_tp": 125,
    "pytorch_pred": 138,
    "reference_seconds": 32.975109338760376,
-   "pytorch_seconds": 32.730427503585815
+   "pytorch_seconds": 19.73492693901062
   },
   {
    "image_id": "88b0fd32829904ad",
@@ -1650,7 +1652,7 @@
    "pytorch_tp": 149,
    "pytorch_pred": 531,
    "reference_seconds": 143.3354732990265,
-   "pytorch_seconds": 138.38846349716187
+   "pytorch_seconds": 83.44208478927612
   },
   {
    "image_id": "8945b438ca69c53d",
@@ -1660,7 +1662,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 38,
    "reference_seconds": 11.266173362731934,
-   "pytorch_seconds": 11.403756856918335
+   "pytorch_seconds": 6.871366024017334
   },
   {
    "image_id": "8a40ef856f3386fb",
@@ -1670,7 +1672,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 58,
    "reference_seconds": 16.57879376411438,
-   "pytorch_seconds": 18.33223867416382
+   "pytorch_seconds": 10.757633209228516
   },
   {
    "image_id": "8aefbe1100e167e0",
@@ -1680,7 +1682,7 @@
    "pytorch_tp": 51,
    "pytorch_pred": 59,
    "reference_seconds": 14.675297021865845,
-   "pytorch_seconds": 16.215346813201904
+   "pytorch_seconds": 10.07746148109436
   },
   {
    "image_id": "8bef560adb926251",
@@ -1690,7 +1692,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 54,
    "reference_seconds": 13.227242946624756,
-   "pytorch_seconds": 14.475204706192017
+   "pytorch_seconds": 8.817052602767944
   },
   {
    "image_id": "8cddab2cac8a9f5a",
@@ -1700,7 +1702,7 @@
    "pytorch_tp": 18,
    "pytorch_pred": 35,
    "reference_seconds": 9.920185804367065,
-   "pytorch_seconds": 10.783541917800903
+   "pytorch_seconds": 6.1600470542907715
   },
   {
    "image_id": "8d7f69a59688c5f6",
@@ -1710,7 +1712,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 38,
    "reference_seconds": 15.908127069473267,
-   "pytorch_seconds": 14.814053058624268
+   "pytorch_seconds": 9.077160120010376
   },
   {
    "image_id": "8f013afad88ab9c4",
@@ -1720,7 +1722,7 @@
    "pytorch_tp": 132,
    "pytorch_pred": 132,
    "reference_seconds": 33.54303288459778,
-   "pytorch_seconds": 33.237282037734985
+   "pytorch_seconds": 20.152535915374756
   },
   {
    "image_id": "8f80cc3eac928e4e",
@@ -1730,7 +1732,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 49,
    "reference_seconds": 16.379164457321167,
-   "pytorch_seconds": 15.211756467819214
+   "pytorch_seconds": 9.482718229293823
   },
   {
    "image_id": "902b8cf14489c26a",
@@ -1740,7 +1742,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 125,
    "reference_seconds": 36.48892641067505,
-   "pytorch_seconds": 35.91076993942261
+   "pytorch_seconds": 21.6718590259552
   },
   {
    "image_id": "927605050ac52bf2",
@@ -1750,7 +1752,7 @@
    "pytorch_tp": 51,
    "pytorch_pred": 56,
    "reference_seconds": 16.015024185180664,
-   "pytorch_seconds": 16.309483289718628
+   "pytorch_seconds": 9.83242392539978
   },
   {
    "image_id": "932d823576f57e52",
@@ -1760,7 +1762,7 @@
    "pytorch_tp": 40,
    "pytorch_pred": 44,
    "reference_seconds": 15.230598211288452,
-   "pytorch_seconds": 14.417579412460327
+   "pytorch_seconds": 9.458006620407104
   },
   {
    "image_id": "93cfb18faa4182b7",
@@ -1770,7 +1772,7 @@
    "pytorch_tp": 22,
    "pytorch_pred": 27,
    "reference_seconds": 10.180953741073608,
-   "pytorch_seconds": 9.315522909164429
+   "pytorch_seconds": 5.691764831542969
   },
   {
    "image_id": "9481fb68c6e7e583",
@@ -1780,7 +1782,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 72,
    "reference_seconds": 21.803717851638794,
-   "pytorch_seconds": 20.53283405303955
+   "pytorch_seconds": 13.325476884841919
   },
   {
    "image_id": "953c7ae77abe90e1",
@@ -1790,7 +1792,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 46,
    "reference_seconds": 11.689260005950928,
-   "pytorch_seconds": 11.932106494903564
+   "pytorch_seconds": 7.264104843139648
   },
   {
    "image_id": "96281225aff95e63",
@@ -1800,7 +1802,7 @@
    "pytorch_tp": 107,
    "pytorch_pred": 111,
    "reference_seconds": 27.039538621902466,
-   "pytorch_seconds": 28.10503602027893
+   "pytorch_seconds": 17.847774267196655
   },
   {
    "image_id": "976149c72a2fde3e",
@@ -1810,7 +1812,7 @@
    "pytorch_tp": 1,
    "pytorch_pred": 10,
    "reference_seconds": 3.8968393802642822,
-   "pytorch_seconds": 4.79328727722168
+   "pytorch_seconds": 3.2601723670959473
   },
   {
    "image_id": "97b57ca309f9c760",
@@ -1820,7 +1822,7 @@
    "pytorch_tp": 24,
    "pytorch_pred": 33,
    "reference_seconds": 9.956953763961792,
-   "pytorch_seconds": 9.4057035446167
+   "pytorch_seconds": 5.974480152130127
   },
   {
    "image_id": "98330c52c6102550",
@@ -1830,7 +1832,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 76,
    "reference_seconds": 21.121058225631714,
-   "pytorch_seconds": 20.05530333518982
+   "pytorch_seconds": 12.158915042877197
   },
   {
    "image_id": "994d59ce4196369a",
@@ -1840,7 +1842,7 @@
    "pytorch_tp": 21,
    "pytorch_pred": 35,
    "reference_seconds": 11.953563451766968,
-   "pytorch_seconds": 12.123977899551392
+   "pytorch_seconds": 7.446449041366577
   },
   {
    "image_id": "9a318a77f227a2bb",
@@ -1850,7 +1852,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 69,
    "reference_seconds": 18.610233068466187,
-   "pytorch_seconds": 18.89619255065918
+   "pytorch_seconds": 11.393852233886719
   },
   {
    "image_id": "9aea2908fbe20915",
@@ -1860,7 +1862,7 @@
    "pytorch_tp": 56,
    "pytorch_pred": 59,
    "reference_seconds": 15.544488430023193,
-   "pytorch_seconds": 16.51111674308777
+   "pytorch_seconds": 10.239341974258423
   },
   {
    "image_id": "9bc50232cc07d5b2",
@@ -1870,7 +1872,7 @@
    "pytorch_tp": 163,
    "pytorch_pred": 183,
    "reference_seconds": 44.17425012588501,
-   "pytorch_seconds": 46.225088119506836
+   "pytorch_seconds": 27.857779026031494
   },
   {
    "image_id": "9c7d75ff8378fc04",
@@ -1880,7 +1882,7 @@
    "pytorch_tp": 208,
    "pytorch_pred": 212,
    "reference_seconds": 45.16190791130066,
-   "pytorch_seconds": 50.70482420921326
+   "pytorch_seconds": 31.081254720687866
   },
   {
    "image_id": "9d7a8cdb3953fe37",
@@ -1890,7 +1892,7 @@
    "pytorch_tp": 136,
    "pytorch_pred": 136,
    "reference_seconds": 37.17642068862915,
-   "pytorch_seconds": 34.7633912563324
+   "pytorch_seconds": 21.68354368209839
   },
   {
    "image_id": "9e0fcca265493d88",
@@ -1900,7 +1902,7 @@
    "pytorch_tp": 47,
    "pytorch_pred": 98,
    "reference_seconds": 26.067150592803955,
-   "pytorch_seconds": 26.460859775543213
+   "pytorch_seconds": 15.870429992675781
   },
   {
    "image_id": "9fe785e3f2ea6f25",
@@ -1910,7 +1912,7 @@
    "pytorch_tp": 92,
    "pytorch_pred": 106,
    "reference_seconds": 29.4840726852417,
-   "pytorch_seconds": 29.074945211410522
+   "pytorch_seconds": 18.08303213119507
   },
   {
    "image_id": "a058d9561cdb9540",
@@ -1920,7 +1922,7 @@
    "pytorch_tp": 43,
    "pytorch_pred": 48,
    "reference_seconds": 15.492093563079834,
-   "pytorch_seconds": 16.97630286216736
+   "pytorch_seconds": 10.448615550994873
   },
   {
    "image_id": "a0ee219f05e2a1f9",
@@ -1930,7 +1932,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 53,
    "reference_seconds": 13.816205501556396,
-   "pytorch_seconds": 13.90812873840332
+   "pytorch_seconds": 8.912883043289185
   },
   {
    "image_id": "a16527a081cfad77",
@@ -1940,7 +1942,7 @@
    "pytorch_tp": 173,
    "pytorch_pred": 189,
    "reference_seconds": 44.623565673828125,
-   "pytorch_seconds": 44.216397523880005
+   "pytorch_seconds": 27.191895008087158
   },
   {
    "image_id": "a24d6a2c03c7e3f0",
@@ -1950,7 +1952,7 @@
    "pytorch_tp": 46,
    "pytorch_pred": 94,
    "reference_seconds": 28.21049213409424,
-   "pytorch_seconds": 28.512205600738525
+   "pytorch_seconds": 17.61197590827942
   },
   {
    "image_id": "a3335d4757d72cb7",
@@ -1960,7 +1962,7 @@
    "pytorch_tp": 87,
    "pytorch_pred": 107,
    "reference_seconds": 32.899638652801514,
-   "pytorch_seconds": 30.868744611740112
+   "pytorch_seconds": 21.4283766746521
   },
   {
    "image_id": "a37fe11243a80824",
@@ -1970,7 +1972,7 @@
    "pytorch_tp": 54,
    "pytorch_pred": 61,
    "reference_seconds": 15.792237520217896,
-   "pytorch_seconds": 15.812669277191162
+   "pytorch_seconds": 9.726189374923706
   },
   {
    "image_id": "a46c42324fd5e86d",
@@ -1980,7 +1982,7 @@
    "pytorch_tp": 109,
    "pytorch_pred": 155,
    "reference_seconds": 39.8871705532074,
-   "pytorch_seconds": 38.776198387145996
+   "pytorch_seconds": 23.627605676651
   },
   {
    "image_id": "a4e2a75d729799a9",
@@ -1990,7 +1992,7 @@
    "pytorch_tp": 202,
    "pytorch_pred": 223,
    "reference_seconds": 50.65945291519165,
-   "pytorch_seconds": 51.0369131565094
+   "pytorch_seconds": 30.757997274398804
   },
   {
    "image_id": "a54ddf1e6277925d",
@@ -2000,7 +2002,7 @@
    "pytorch_tp": 140,
    "pytorch_pred": 143,
    "reference_seconds": 32.38058948516846,
-   "pytorch_seconds": 35.023600339889526
+   "pytorch_seconds": 21.33146905899048
   },
   {
    "image_id": "a66b594954509b88",
@@ -2010,7 +2012,7 @@
    "pytorch_tp": 18,
    "pytorch_pred": 36,
    "reference_seconds": 17.50536799430847,
-   "pytorch_seconds": 14.293040752410889
+   "pytorch_seconds": 10.07947850227356
   },
   {
    "image_id": "a70c2664cc03e480",
@@ -2020,17 +2022,17 @@
    "pytorch_tp": 51,
    "pytorch_pred": 61,
    "reference_seconds": 17.44060206413269,
-   "pytorch_seconds": 19.782409191131592
+   "pytorch_seconds": 12.254344701766968
   },
   {
    "image_id": "a8e61071d4db04b0",
    "gt_count": 173,
    "reference_tp": 113,
    "reference_pred": 156,
-   "pytorch_tp": 114,
+   "pytorch_tp": 113,
    "pytorch_pred": 156,
    "reference_seconds": 45.4349160194397,
-   "pytorch_seconds": 45.965943574905396
+   "pytorch_seconds": 28.10475778579712
   },
   {
    "image_id": "a9ebd5e98ca02c94",
@@ -2040,7 +2042,7 @@
    "pytorch_tp": 14,
    "pytorch_pred": 50,
    "reference_seconds": 14.687670230865479,
-   "pytorch_seconds": 14.216784954071045
+   "pytorch_seconds": 9.47812533378601
   },
   {
    "image_id": "ab1b97c8e766fa46",
@@ -2050,7 +2052,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 26,
    "reference_seconds": 8.237780332565308,
-   "pytorch_seconds": 8.237160921096802
+   "pytorch_seconds": 4.994827508926392
   },
   {
    "image_id": "ab6fb759938e462b",
@@ -2060,7 +2062,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 23,
    "reference_seconds": 8.21093225479126,
-   "pytorch_seconds": 6.681429147720337
+   "pytorch_seconds": 4.364562749862671
   },
   {
    "image_id": "ac3d773811c66875",
@@ -2070,7 +2072,7 @@
    "pytorch_tp": 19,
    "pytorch_pred": 22,
    "reference_seconds": 8.328369855880737,
-   "pytorch_seconds": 7.79239296913147
+   "pytorch_seconds": 4.975395917892456
   },
   {
    "image_id": "ac9bd37be02371e4",
@@ -2080,7 +2082,7 @@
    "pytorch_tp": 30,
    "pytorch_pred": 59,
    "reference_seconds": 16.53012466430664,
-   "pytorch_seconds": 16.25432801246643
+   "pytorch_seconds": 9.900890588760376
   },
   {
    "image_id": "ad7691eae2816d16",
@@ -2090,7 +2092,7 @@
    "pytorch_tp": 12,
    "pytorch_pred": 28,
    "reference_seconds": 9.565210103988647,
-   "pytorch_seconds": 10.00012493133545
+   "pytorch_seconds": 5.7788331508636475
   },
   {
    "image_id": "adf5b660bcebbcdd",
@@ -2100,7 +2102,7 @@
    "pytorch_tp": 17,
    "pytorch_pred": 21,
    "reference_seconds": 7.429993629455566,
-   "pytorch_seconds": 7.652251243591309
+   "pytorch_seconds": 4.4215989112854
   },
   {
    "image_id": "aea89976939d8d43",
@@ -2110,7 +2112,7 @@
    "pytorch_tp": 88,
    "pytorch_pred": 161,
    "reference_seconds": 43.28544521331787,
-   "pytorch_seconds": 45.81252121925354
+   "pytorch_seconds": 29.485349416732788
   },
   {
    "image_id": "af476ad416e8e8cc",
@@ -2120,7 +2122,7 @@
    "pytorch_tp": 125,
    "pytorch_pred": 189,
    "reference_seconds": 51.345033168792725,
-   "pytorch_seconds": 49.86679220199585
+   "pytorch_seconds": 30.559656143188477
   },
   {
    "image_id": "b041d855cd129c74",
@@ -2130,7 +2132,7 @@
    "pytorch_tp": 58,
    "pytorch_pred": 68,
    "reference_seconds": 18.045586347579956,
-   "pytorch_seconds": 18.07578182220459
+   "pytorch_seconds": 10.98487639427185
   },
   {
    "image_id": "b0d2e7080fe72bdb",
@@ -2140,7 +2142,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 45,
    "reference_seconds": 12.62080979347229,
-   "pytorch_seconds": 13.371532678604126
+   "pytorch_seconds": 7.810719728469849
   },
   {
    "image_id": "b1a4bc0f59530104",
@@ -2150,7 +2152,7 @@
    "pytorch_tp": 125,
    "pytorch_pred": 183,
    "reference_seconds": 41.634982109069824,
-   "pytorch_seconds": 43.85566782951355
+   "pytorch_seconds": 25.980475425720215
   },
   {
    "image_id": "b2ab54c48633d102",
@@ -2160,7 +2162,7 @@
    "pytorch_tp": 25,
    "pytorch_pred": 38,
    "reference_seconds": 12.212353944778442,
-   "pytorch_seconds": 12.139881610870361
+   "pytorch_seconds": 7.301047086715698
   },
   {
    "image_id": "b35065e15af8a57c",
@@ -2170,7 +2172,7 @@
    "pytorch_tp": 50,
    "pytorch_pred": 115,
    "reference_seconds": 30.91794228553772,
-   "pytorch_seconds": 30.812042236328125
+   "pytorch_seconds": 17.927616596221924
   },
   {
    "image_id": "b3acef0d0d4c3da7",
@@ -2180,7 +2182,7 @@
    "pytorch_tp": 68,
    "pytorch_pred": 75,
    "reference_seconds": 21.280033111572266,
-   "pytorch_seconds": 19.262097358703613
+   "pytorch_seconds": 11.722308874130249
   },
   {
    "image_id": "b461e26bf5258272",
@@ -2190,7 +2192,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 34,
    "reference_seconds": 16.005992889404297,
-   "pytorch_seconds": 14.944446802139282
+   "pytorch_seconds": 10.460052251815796
   },
   {
    "image_id": "b4cc87af903b8270",
@@ -2200,17 +2202,17 @@
    "pytorch_tp": 24,
    "pytorch_pred": 34,
    "reference_seconds": 13.940285444259644,
-   "pytorch_seconds": 12.994383573532104
+   "pytorch_seconds": 8.538639068603516
   },
   {
    "image_id": "b5f5328791706e65",
    "gt_count": 191,
    "reference_tp": 119,
    "reference_pred": 262,
-   "pytorch_tp": 118,
+   "pytorch_tp": 119,
    "pytorch_pred": 262,
    "reference_seconds": 63.16933012008667,
-   "pytorch_seconds": 64.45860695838928
+   "pytorch_seconds": 41.41491460800171
   },
   {
    "image_id": "b6f77fde778118e6",
@@ -2220,7 +2222,7 @@
    "pytorch_tp": 13,
    "pytorch_pred": 18,
    "reference_seconds": 8.59936237335205,
-   "pytorch_seconds": 7.857375860214233
+   "pytorch_seconds": 5.341760635375977
   },
   {
    "image_id": "b7c7ccf2e0c2514f",
@@ -2230,7 +2232,7 @@
    "pytorch_tp": 51,
    "pytorch_pred": 105,
    "reference_seconds": 25.628046989440918,
-   "pytorch_seconds": 24.95242428779602
+   "pytorch_seconds": 14.896401405334473
   },
   {
    "image_id": "b8e086d44d32d6a3",
@@ -2240,7 +2242,7 @@
    "pytorch_tp": 59,
    "pytorch_pred": 72,
    "reference_seconds": 19.628150463104248,
-   "pytorch_seconds": 19.614878177642822
+   "pytorch_seconds": 11.8389253616333
   },
   {
    "image_id": "ba5c0190fefe90ee",
@@ -2250,7 +2252,7 @@
    "pytorch_tp": 37,
    "pytorch_pred": 91,
    "reference_seconds": 25.419896602630615,
-   "pytorch_seconds": 24.297053813934326
+   "pytorch_seconds": 14.848742723464966
   },
   {
    "image_id": "bbe51b4d4c6abb60",
@@ -2260,7 +2262,7 @@
    "pytorch_tp": 155,
    "pytorch_pred": 160,
    "reference_seconds": 36.41496539115906,
-   "pytorch_seconds": 39.05317234992981
+   "pytorch_seconds": 23.684000253677368
   },
   {
    "image_id": "bc673e80701102b0",
@@ -2270,7 +2272,7 @@
    "pytorch_tp": 77,
    "pytorch_pred": 90,
    "reference_seconds": 27.853872537612915,
-   "pytorch_seconds": 25.711522817611694
+   "pytorch_seconds": 16.432580709457397
   },
   {
    "image_id": "bdc508254b92ff40",
@@ -2280,7 +2282,7 @@
    "pytorch_tp": 137,
    "pytorch_pred": 161,
    "reference_seconds": 38.50113010406494,
-   "pytorch_seconds": 42.32244253158569
+   "pytorch_seconds": 26.57633328437805
   },
   {
    "image_id": "be03199fbd6828bd",
@@ -2290,7 +2292,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 62,
    "reference_seconds": 17.493220329284668,
-   "pytorch_seconds": 16.807899713516235
+   "pytorch_seconds": 10.81972861289978
   },
   {
    "image_id": "bf264e83b996725d",
@@ -2300,7 +2302,7 @@
    "pytorch_tp": 61,
    "pytorch_pred": 274,
    "reference_seconds": 59.533716440200806,
-   "pytorch_seconds": 65.59543800354004
+   "pytorch_seconds": 40.19029140472412
   },
   {
    "image_id": "bfa1ecc0aa6e9711",
@@ -2310,7 +2312,7 @@
    "pytorch_tp": 150,
    "pytorch_pred": 153,
    "reference_seconds": 37.90143799781799,
-   "pytorch_seconds": 38.65163564682007
+   "pytorch_seconds": 22.76114320755005
   },
   {
    "image_id": "c00455713bb72880",
@@ -2320,7 +2322,7 @@
    "pytorch_tp": 95,
    "pytorch_pred": 101,
    "reference_seconds": 28.711505651474,
-   "pytorch_seconds": 27.019413232803345
+   "pytorch_seconds": 17.23843550682068
   },
   {
    "image_id": "c1a0d647178b0b6e",
@@ -2330,7 +2332,7 @@
    "pytorch_tp": 21,
    "pytorch_pred": 51,
    "reference_seconds": 17.11063551902771,
-   "pytorch_seconds": 16.36184072494507
+   "pytorch_seconds": 10.246466875076294
   },
   {
    "image_id": "c29c95348ac50688",
@@ -2340,7 +2342,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 28,
    "reference_seconds": 9.604872703552246,
-   "pytorch_seconds": 9.007908582687378
+   "pytorch_seconds": 6.085267782211304
   },
   {
    "image_id": "c3421dd00e99672d",
@@ -2350,7 +2352,7 @@
    "pytorch_tp": 47,
    "pytorch_pred": 88,
    "reference_seconds": 25.75312042236328,
-   "pytorch_seconds": 22.98731303215027
+   "pytorch_seconds": 14.980164051055908
   },
   {
    "image_id": "c3ec492f39ba2cf8",
@@ -2360,7 +2362,7 @@
    "pytorch_tp": 28,
    "pytorch_pred": 43,
    "reference_seconds": 12.058674097061157,
-   "pytorch_seconds": 12.312910795211792
+   "pytorch_seconds": 7.412839412689209
   },
   {
    "image_id": "c4962d6f41bcbaff",
@@ -2370,7 +2372,7 @@
    "pytorch_tp": 12,
    "pytorch_pred": 29,
    "reference_seconds": 9.263964653015137,
-   "pytorch_seconds": 9.172937631607056
+   "pytorch_seconds": 5.646773338317871
   },
   {
    "image_id": "c4e5700442be90e4",
@@ -2380,7 +2382,7 @@
    "pytorch_tp": 38,
    "pytorch_pred": 57,
    "reference_seconds": 19.692936420440674,
-   "pytorch_seconds": 16.79203963279724
+   "pytorch_seconds": 10.519385814666748
   },
   {
    "image_id": "c5b3801984c98e40",
@@ -2390,7 +2392,7 @@
    "pytorch_tp": 31,
    "pytorch_pred": 161,
    "reference_seconds": 40.56932067871094,
-   "pytorch_seconds": 40.79830622673035
+   "pytorch_seconds": 25.590189218521118
   },
   {
    "image_id": "c6706d06947cc8db",
@@ -2400,7 +2402,7 @@
    "pytorch_tp": 34,
    "pytorch_pred": 113,
    "reference_seconds": 27.138136386871338,
-   "pytorch_seconds": 26.586777448654175
+   "pytorch_seconds": 16.553563833236694
   },
   {
    "image_id": "c825b89a7e98b1eb",
@@ -2410,7 +2412,7 @@
    "pytorch_tp": 66,
    "pytorch_pred": 94,
    "reference_seconds": 24.708876132965088,
-   "pytorch_seconds": 24.25702142715454
+   "pytorch_seconds": 14.943844318389893
   },
   {
    "image_id": "c917b5a9ca321696",
@@ -2420,7 +2422,7 @@
    "pytorch_tp": 78,
    "pytorch_pred": 80,
    "reference_seconds": 24.946457624435425,
-   "pytorch_seconds": 25.611709594726562
+   "pytorch_seconds": 16.843399047851562
   },
   {
    "image_id": "c97ff293a9a809a2",
@@ -2428,9 +2430,9 @@
    "reference_tp": 33,
    "reference_pred": 77,
    "pytorch_tp": 33,
-   "pytorch_pred": 79,
+   "pytorch_pred": 77,
    "reference_seconds": 19.649598598480225,
-   "pytorch_seconds": 54.338844776153564
+   "pytorch_seconds": 13.256337404251099
   },
   {
    "image_id": "ca006c4d55df903e",
@@ -2440,7 +2442,7 @@
    "pytorch_tp": 298,
    "pytorch_pred": 350,
    "reference_seconds": 86.55004096031189,
-   "pytorch_seconds": 399.42079877853394
+   "pytorch_seconds": 51.15561318397522
   },
   {
    "image_id": "ca53d1296468fadc",
@@ -2450,7 +2452,7 @@
    "pytorch_tp": 45,
    "pytorch_pred": 55,
    "reference_seconds": 14.21077561378479,
-   "pytorch_seconds": 71.73280692100525
+   "pytorch_seconds": 8.716241121292114
   },
   {
    "image_id": "cc302d25c52e2da6",
@@ -2460,7 +2462,7 @@
    "pytorch_tp": 92,
    "pytorch_pred": 136,
    "reference_seconds": 40.85803723335266,
-   "pytorch_seconds": 150.77456784248352
+   "pytorch_seconds": 24.13905429840088
   },
   {
    "image_id": "ccfb6e1e57489b5b",
@@ -2470,7 +2472,7 @@
    "pytorch_tp": 40,
    "pytorch_pred": 64,
    "reference_seconds": 19.141148328781128,
-   "pytorch_seconds": 31.18487048149109
+   "pytorch_seconds": 10.379284858703613
   },
   {
    "image_id": "ce57c6105f89c98d",
@@ -2480,7 +2482,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 65,
    "reference_seconds": 17.493836164474487,
-   "pytorch_seconds": 17.802417993545532
+   "pytorch_seconds": 11.498974561691284
   },
   {
    "image_id": "cf0142eb3037dde5",
@@ -2490,7 +2492,7 @@
    "pytorch_tp": 51,
    "pytorch_pred": 70,
    "reference_seconds": 20.650635957717896,
-   "pytorch_seconds": 20.084885358810425
+   "pytorch_seconds": 11.24606990814209
   },
   {
    "image_id": "d082851626549c39",
@@ -2500,7 +2502,7 @@
    "pytorch_tp": 36,
    "pytorch_pred": 36,
    "reference_seconds": 11.697412014007568,
-   "pytorch_seconds": 12.896805047988892
+   "pytorch_seconds": 7.875754117965698
   },
   {
    "image_id": "d14658b78cec2cf7",
@@ -2510,7 +2512,7 @@
    "pytorch_tp": 18,
    "pytorch_pred": 24,
    "reference_seconds": 9.175970315933228,
-   "pytorch_seconds": 9.112959861755371
+   "pytorch_seconds": 5.9377405643463135
   },
   {
    "image_id": "d292dbb21d93ede5",
@@ -2520,7 +2522,7 @@
    "pytorch_tp": 110,
    "pytorch_pred": 146,
    "reference_seconds": 45.634868144989014,
-   "pytorch_seconds": 43.752341985702515
+   "pytorch_seconds": 28.488232135772705
   },
   {
    "image_id": "d35f5e9ced5515b8",
@@ -2530,7 +2532,7 @@
    "pytorch_tp": 57,
    "pytorch_pred": 59,
    "reference_seconds": 19.1515691280365,
-   "pytorch_seconds": 18.093324184417725
+   "pytorch_seconds": 11.464670658111572
   },
   {
    "image_id": "d3d338ac14bf48ad",
@@ -2540,7 +2542,7 @@
    "pytorch_tp": 93,
    "pytorch_pred": 296,
    "reference_seconds": 74.07095050811768,
-   "pytorch_seconds": 79.73721766471863
+   "pytorch_seconds": 47.287474155426025
   },
   {
    "image_id": "d4af94dc678962fd",
@@ -2550,7 +2552,7 @@
    "pytorch_tp": 143,
    "pytorch_pred": 147,
    "reference_seconds": 34.67795538902283,
-   "pytorch_seconds": 36.24347972869873
+   "pytorch_seconds": 22.32315468788147
   },
   {
    "image_id": "d58d4d50211f605e",
@@ -2560,7 +2562,7 @@
    "pytorch_tp": 81,
    "pytorch_pred": 88,
    "reference_seconds": 22.499804496765137,
-   "pytorch_seconds": 22.438426733016968
+   "pytorch_seconds": 13.97866415977478
   },
   {
    "image_id": "d6b587cc8f047c28",
@@ -2570,7 +2572,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 30,
    "reference_seconds": 9.400153636932373,
-   "pytorch_seconds": 8.977255582809448
+   "pytorch_seconds": 5.715089559555054
   },
   {
    "image_id": "d7817c5120b73946",
@@ -2580,7 +2582,7 @@
    "pytorch_tp": 181,
    "pytorch_pred": 188,
    "reference_seconds": 51.70504665374756,
-   "pytorch_seconds": 48.80626463890076
+   "pytorch_seconds": 30.55814814567566
   },
   {
    "image_id": "d848f72dbe4cdf9b",
@@ -2590,7 +2592,7 @@
    "pytorch_tp": 10,
    "pytorch_pred": 20,
    "reference_seconds": 8.562437057495117,
-   "pytorch_seconds": 8.616772413253784
+   "pytorch_seconds": 5.057049751281738
   },
   {
    "image_id": "d8f6c27c291cccbf",
@@ -2600,7 +2602,7 @@
    "pytorch_tp": 38,
    "pytorch_pred": 67,
    "reference_seconds": 18.599215030670166,
-   "pytorch_seconds": 19.547904014587402
+   "pytorch_seconds": 11.685856580734253
   },
   {
    "image_id": "d9e9136836ad922a",
@@ -2610,7 +2612,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 39,
    "reference_seconds": 15.590219974517822,
-   "pytorch_seconds": 15.490644693374634
+   "pytorch_seconds": 9.3837571144104
   },
   {
    "image_id": "da58ad07eda4927b",
@@ -2620,7 +2622,7 @@
    "pytorch_tp": 74,
    "pytorch_pred": 75,
    "reference_seconds": 19.632855653762817,
-   "pytorch_seconds": 20.8007915019989
+   "pytorch_seconds": 11.92295527458191
   },
   {
    "image_id": "db58a11c4f59fe20",
@@ -2630,7 +2632,7 @@
    "pytorch_tp": 27,
    "pytorch_pred": 54,
    "reference_seconds": 17.614169120788574,
-   "pytorch_seconds": 15.519675254821777
+   "pytorch_seconds": 9.80149793624878
   },
   {
    "image_id": "dc44428b8cc592bb",
@@ -2640,7 +2642,7 @@
    "pytorch_tp": 110,
    "pytorch_pred": 171,
    "reference_seconds": 38.23153901100159,
-   "pytorch_seconds": 43.88872718811035
+   "pytorch_seconds": 26.232534170150757
   },
   {
    "image_id": "dced6eeb59f4bbcf",
@@ -2650,7 +2652,7 @@
    "pytorch_tp": 149,
    "pytorch_pred": 183,
    "reference_seconds": 42.278775215148926,
-   "pytorch_seconds": 42.85889792442322
+   "pytorch_seconds": 26.321974992752075
   },
   {
    "image_id": "dd90edd054effcaa",
@@ -2660,7 +2662,7 @@
    "pytorch_tp": 16,
    "pytorch_pred": 27,
    "reference_seconds": 10.179125785827637,
-   "pytorch_seconds": 8.721267461776733
+   "pytorch_seconds": 5.739834547042847
   },
   {
    "image_id": "de95864b12e0162d",
@@ -2670,7 +2672,7 @@
    "pytorch_tp": 76,
    "pytorch_pred": 112,
    "reference_seconds": 34.322829246520996,
-   "pytorch_seconds": 33.25165796279907
+   "pytorch_seconds": 19.615239143371582
   },
   {
    "image_id": "df6bdf921bd8ba21",
@@ -2680,7 +2682,7 @@
    "pytorch_tp": 24,
    "pytorch_pred": 41,
    "reference_seconds": 13.463821172714233,
-   "pytorch_seconds": 13.962085008621216
+   "pytorch_seconds": 8.382081985473633
   },
   {
    "image_id": "dfd1096a8cfa4c7e",
@@ -2690,7 +2692,7 @@
    "pytorch_tp": 158,
    "pytorch_pred": 162,
    "reference_seconds": 38.24186420440674,
-   "pytorch_seconds": 39.09575128555298
+   "pytorch_seconds": 23.019198179244995
   },
   {
    "image_id": "e05bcbb8e7600e24",
@@ -2700,7 +2702,7 @@
    "pytorch_tp": 99,
    "pytorch_pred": 109,
    "reference_seconds": 26.91264772415161,
-   "pytorch_seconds": 26.68069052696228
+   "pytorch_seconds": 16.35962414741516
   },
   {
    "image_id": "e11456bf12285ed3",
@@ -2710,7 +2712,7 @@
    "pytorch_tp": 67,
    "pytorch_pred": 88,
    "reference_seconds": 22.443533182144165,
-   "pytorch_seconds": 22.63506770133972
+   "pytorch_seconds": 13.761569738388062
   },
   {
    "image_id": "e208f4673281283b",
@@ -2720,7 +2722,7 @@
    "pytorch_tp": 52,
    "pytorch_pred": 73,
    "reference_seconds": 21.76701068878174,
-   "pytorch_seconds": 20.25088620185852
+   "pytorch_seconds": 12.970458269119263
   },
   {
    "image_id": "e36d3804f288a70f",
@@ -2730,7 +2732,7 @@
    "pytorch_tp": 105,
    "pytorch_pred": 119,
    "reference_seconds": 31.634228706359863,
-   "pytorch_seconds": 30.110682249069214
+   "pytorch_seconds": 19.241541385650635
   },
   {
    "image_id": "e3ffd0c640d66df1",
@@ -2740,7 +2742,7 @@
    "pytorch_tp": 7,
    "pytorch_pred": 10,
    "reference_seconds": 4.9700541496276855,
-   "pytorch_seconds": 4.742602109909058
+   "pytorch_seconds": 3.1065821647644043
   },
   {
    "image_id": "e4c52eaa3d28c841",
@@ -2750,7 +2752,7 @@
    "pytorch_tp": 267,
    "pytorch_pred": 274,
    "reference_seconds": 61.658894777297974,
-   "pytorch_seconds": 64.82605314254761
+   "pytorch_seconds": 38.155014753341675
   },
   {
    "image_id": "e5b1687bc73d7804",
@@ -2760,7 +2762,7 @@
    "pytorch_tp": 32,
    "pytorch_pred": 46,
    "reference_seconds": 14.701352596282959,
-   "pytorch_seconds": 13.995620250701904
+   "pytorch_seconds": 8.900861501693726
   },
   {
    "image_id": "e6f45de7925db6f5",
@@ -2770,7 +2772,7 @@
    "pytorch_tp": 26,
    "pytorch_pred": 33,
    "reference_seconds": 11.982416868209839,
-   "pytorch_seconds": 10.957434892654419
+   "pytorch_seconds": 6.981698036193848
   },
   {
    "image_id": "e864fb2db1a073c2",
@@ -2780,7 +2782,7 @@
    "pytorch_tp": 30,
    "pytorch_pred": 43,
    "reference_seconds": 14.735578060150146,
-   "pytorch_seconds": 15.086991548538208
+   "pytorch_seconds": 9.31204605102539
   },
   {
    "image_id": "e966d48f77cc771f",
@@ -2790,7 +2792,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 43,
    "reference_seconds": 16.605613946914673,
-   "pytorch_seconds": 15.826664209365845
+   "pytorch_seconds": 10.28490161895752
   },
   {
    "image_id": "ea5adfc88f576367",
@@ -2800,7 +2802,7 @@
    "pytorch_tp": 267,
    "pytorch_pred": 270,
    "reference_seconds": 66.89603614807129,
-   "pytorch_seconds": 64.4363579750061
+   "pytorch_seconds": 41.25369381904602
   },
   {
    "image_id": "eaee38e88c385f87",
@@ -2810,7 +2812,7 @@
    "pytorch_tp": 32,
    "pytorch_pred": 46,
    "reference_seconds": 18.756268978118896,
-   "pytorch_seconds": 17.494494438171387
+   "pytorch_seconds": 11.93894338607788
   },
   {
    "image_id": "eb8c79cd2f1e0825",
@@ -2820,7 +2822,7 @@
    "pytorch_tp": 20,
    "pytorch_pred": 42,
    "reference_seconds": 12.78006100654602,
-   "pytorch_seconds": 12.594091892242432
+   "pytorch_seconds": 8.061370611190796
   },
   {
    "image_id": "ec35fec6f8961547",
@@ -2830,7 +2832,7 @@
    "pytorch_tp": 53,
    "pytorch_pred": 73,
    "reference_seconds": 21.8632230758667,
-   "pytorch_seconds": 22.54023003578186
+   "pytorch_seconds": 13.668378829956055
   },
   {
    "image_id": "ed2093e7d0cf04e7",
@@ -2840,7 +2842,7 @@
    "pytorch_tp": 218,
    "pytorch_pred": 236,
    "reference_seconds": 53.11787295341492,
-   "pytorch_seconds": 54.15597081184387
+   "pytorch_seconds": 32.591731548309326
   },
   {
    "image_id": "edb870be76750888",
@@ -2850,7 +2852,7 @@
    "pytorch_tp": 35,
    "pytorch_pred": 71,
    "reference_seconds": 17.69982671737671,
-   "pytorch_seconds": 17.794231414794922
+   "pytorch_seconds": 10.561649084091187
   },
   {
    "image_id": "ee97c1324f182e0c",
@@ -2860,7 +2862,7 @@
    "pytorch_tp": 332,
    "pytorch_pred": 342,
    "reference_seconds": 76.55064630508423,
-   "pytorch_seconds": 78.97724747657776
+   "pytorch_seconds": 47.944002866744995
   },
   {
    "image_id": "ef6494b292a26413",
@@ -2870,7 +2872,7 @@
    "pytorch_tp": 211,
    "pytorch_pred": 259,
    "reference_seconds": 63.091386795043945,
-   "pytorch_seconds": 65.20556712150574
+   "pytorch_seconds": 39.4195339679718
   },
   {
    "image_id": "f15545c0f8eb51d3",
@@ -2880,7 +2882,7 @@
    "pytorch_tp": 52,
    "pytorch_pred": 60,
    "reference_seconds": 16.15888285636902,
-   "pytorch_seconds": 15.042210102081299
+   "pytorch_seconds": 9.14652967453003
   },
   {
    "image_id": "f1c30c47c7d51b17",
@@ -2890,7 +2892,7 @@
    "pytorch_tp": 114,
    "pytorch_pred": 175,
    "reference_seconds": 46.744096517562866,
-   "pytorch_seconds": 46.38486385345459
+   "pytorch_seconds": 29.60876154899597
   },
   {
    "image_id": "f28d6a384687f0a5",
@@ -2900,7 +2902,7 @@
    "pytorch_tp": 56,
    "pytorch_pred": 112,
    "reference_seconds": 38.18585681915283,
-   "pytorch_seconds": 36.52595806121826
+   "pytorch_seconds": 24.51126790046692
   },
   {
    "image_id": "f3e973b78b9cfb76",
@@ -2910,7 +2912,7 @@
    "pytorch_tp": 30,
    "pytorch_pred": 49,
    "reference_seconds": 13.170711755752563,
-   "pytorch_seconds": 12.761473417282104
+   "pytorch_seconds": 7.682098150253296
   },
   {
    "image_id": "f4642aa7cacffba4",
@@ -2920,7 +2922,7 @@
    "pytorch_tp": 0,
    "pytorch_pred": 0,
    "reference_seconds": 0.5997393131256104,
-   "pytorch_seconds": 0.2540760040283203
+   "pytorch_seconds": 0.21736931800842285
   },
   {
    "image_id": "f4bd31e301f5f613",
@@ -2930,7 +2932,7 @@
    "pytorch_tp": 104,
    "pytorch_pred": 360,
    "reference_seconds": 84.47931146621704,
-   "pytorch_seconds": 83.81618785858154
+   "pytorch_seconds": 52.17604660987854
   },
   {
    "image_id": "f56a3acba1b39f9c",
@@ -2940,7 +2942,7 @@
    "pytorch_tp": 210,
    "pytorch_pred": 213,
    "reference_seconds": 49.56821274757385,
-   "pytorch_seconds": 48.74632239341736
+   "pytorch_seconds": 29.383499145507812
   },
   {
    "image_id": "f6382fc0c0c8a23c",
@@ -2950,7 +2952,7 @@
    "pytorch_tp": 35,
    "pytorch_pred": 59,
    "reference_seconds": 15.589807987213135,
-   "pytorch_seconds": 15.103781700134277
+   "pytorch_seconds": 9.275653600692749
   },
   {
    "image_id": "f77f2292658b8b07",
@@ -2960,7 +2962,7 @@
    "pytorch_tp": 17,
    "pytorch_pred": 29,
    "reference_seconds": 10.758123397827148,
-   "pytorch_seconds": 9.356454372406006
+   "pytorch_seconds": 6.080625057220459
   },
   {
    "image_id": "f83cc42de5f1ad6d",
@@ -2970,7 +2972,7 @@
    "pytorch_tp": 43,
    "pytorch_pred": 70,
    "reference_seconds": 18.81570339202881,
-   "pytorch_seconds": 17.23490023612976
+   "pytorch_seconds": 10.723391056060791
   },
   {
    "image_id": "f8cdc71c1b30a5a4",
@@ -2980,7 +2982,7 @@
    "pytorch_tp": 106,
    "pytorch_pred": 112,
    "reference_seconds": 30.596866130828857,
-   "pytorch_seconds": 31.927038192749023
+   "pytorch_seconds": 19.95598316192627
   },
   {
    "image_id": "f9731a42ce72e738",
@@ -2990,7 +2992,7 @@
    "pytorch_tp": 42,
    "pytorch_pred": 59,
    "reference_seconds": 17.09408712387085,
-   "pytorch_seconds": 16.099931240081787
+   "pytorch_seconds": 10.389908075332642
   },
   {
    "image_id": "fb4bab6c2db6407e",
@@ -3000,7 +3002,7 @@
    "pytorch_tp": 122,
    "pytorch_pred": 171,
    "reference_seconds": 44.607051610946655,
-   "pytorch_seconds": 45.31417512893677
+   "pytorch_seconds": 28.510719299316406
   },
   {
    "image_id": "fbe008a36fb2a53c",
@@ -3010,7 +3012,7 @@
    "pytorch_tp": 147,
    "pytorch_pred": 154,
    "reference_seconds": 37.55777359008789,
-   "pytorch_seconds": 35.087936878204346
+   "pytorch_seconds": 21.883100271224976
   },
   {
    "image_id": "fc7fe9b6289c8004",
@@ -3020,7 +3022,7 @@
    "pytorch_tp": 49,
    "pytorch_pred": 55,
    "reference_seconds": 15.063341856002808,
-   "pytorch_seconds": 15.340088605880737
+   "pytorch_seconds": 9.261086463928223
   },
   {
    "image_id": "fe07d4bae206aa1f",
@@ -3030,7 +3032,7 @@
    "pytorch_tp": 21,
    "pytorch_pred": 33,
    "reference_seconds": 9.741639852523804,
-   "pytorch_seconds": 10.419873714447021
+   "pytorch_seconds": 6.304468393325806
   },
   {
    "image_id": "fee6e10b47e7353a",
@@ -3040,7 +3042,7 @@
    "pytorch_tp": 167,
    "pytorch_pred": 169,
    "reference_seconds": 45.16586947441101,
-   "pytorch_seconds": 45.74357223510742
+   "pytorch_seconds": 28.149733304977417
   },
   {
    "image_id": "ff641068bb5d8c03",
@@ -3050,7 +3052,7 @@
    "pytorch_tp": 39,
    "pytorch_pred": 62,
    "reference_seconds": 22.42448902130127,
-   "pytorch_seconds": 21.820127725601196
+   "pytorch_seconds": 14.145984888076782
   },
   {
    "image_id": "fff21410301b0683",
@@ -3060,7 +3062,7 @@
    "pytorch_tp": 169,
    "pytorch_pred": 174,
    "reference_seconds": 44.74858522415161,
-   "pytorch_seconds": 46.66487503051758
+   "pytorch_seconds": 28.33203911781311
   }
  ]
 }

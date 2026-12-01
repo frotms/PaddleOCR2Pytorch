@@ -131,6 +131,8 @@ def build_ours(args):
         max_det=args.max_det,
         imgsz=args.imgsz,
         rec_batch_size=args.rec_batch_size,
+        det_fuse=args.det_fuse,
+        channels_last=args.channels_last,
     )
 
 
@@ -270,8 +272,31 @@ def main():
     parser.add_argument("--iou", type=float, default=0.5)
     parser.add_argument("--max_det", type=int, default=1000)
     parser.add_argument("--rec_batch_size", type=int, default=8)
+    parser.add_argument(
+        "--det_fuse",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Fold detector Conv+BN (default); the reference does the same",
+    )
+    parser.add_argument(
+        "--threads",
+        type=int,
+        default=None,
+        help="torch CPU threads; set 8 to match the reference (solutions.OCR sets 8)",
+    )
+    parser.add_argument(
+        "--channels_last",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="NHWC detector memory format (default: auto, matching Ultralytics on x86 CPU)",
+    )
     parser.add_argument("--skip_model_check", action="store_true")
     args = parser.parse_args()
+
+    if args.threads is not None:
+        import torch
+
+        torch.set_num_threads(int(args.threads))
 
     paths = image_list(args.images)
     if not paths:

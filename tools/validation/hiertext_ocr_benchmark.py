@@ -137,6 +137,8 @@ def make_engines(args):
             args.rec_cfg,
             device=args.device,
             imgsz=args.imgsz,
+            det_fuse=args.det_fuse,
+            channels_last=args.channels_last,
         )
     return engines
 
@@ -160,8 +162,31 @@ def main():
     parser.add_argument("--rec_cfg", help="PP-OCRv6 rec YAML")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--imgsz", type=int, default=1280)
+    parser.add_argument(
+        "--det_fuse",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Fold detector Conv+BN (default); the reference does the same",
+    )
+    parser.add_argument(
+        "--threads",
+        type=int,
+        default=None,
+        help="torch CPU threads; set 8 to match the reference (solutions.OCR sets 8)",
+    )
+    parser.add_argument(
+        "--channels_last",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="NHWC detector memory format (default: auto, matching Ultralytics on x86 CPU)",
+    )
     parser.add_argument("--limit", type=int, default=None, help="Debug: only the first N sampled images")
     args = parser.parse_args()
+
+    if args.threads is not None:
+        import torch
+
+        torch.set_num_threads(int(args.threads))
 
     os.makedirs(args.out, exist_ok=True)
     annotations = load_annotations(args.hiertext_root, args.split)

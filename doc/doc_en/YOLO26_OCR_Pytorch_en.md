@@ -119,34 +119,30 @@ protocol on a deterministic evenly-spaced sample. Ultralytics does not publish
 the exact 300-photo list, so the 300-photo sample used here differs (30,349
 ground-truth words vs 29,543 reported).
 
-A full 300-image run on CPU was completed for both engines:
+A full 300-image run on CPU was completed for both engines (fixed detector):
 
-- ASCII normalisation: 30,349 ground-truth words; reference predicts 31,235
-  words with 22,904 true positives (**word F1 74.3830**), PyTorch predicts
-  31,238 with 22,904 true positives (**word F1 74.3793**);
-- Unicode normalisation: reference 74.2625, PyTorch 74.2588;
-- 260/300 images have identical predicted-word multisets. The other 40 differ,
-  mostly by one reference-only and one PyTorch-only word. Only six images
-  differ in TP or prediction count (per-image TP differs by at most 1,
-  prediction count by at most 2); aggregate TP is identical (22,904), and the
-  word-F1 difference is **0.0036 percentage points**;
-- the differing words are low-confidence cases: sampled differences have
-  recognition confidences of about 0.4-0.77, and the image with the most
-  differences (7de2f5cff1aee947, 23 words) has a mean recognition confidence of
-  only 0.54, consistent with the ~`5e-6` logit difference noted above;
-- both engines ran concurrently, so the recorded times (27.72 s and 42.42 s
-  per image) include CPU contention and are not performance results.
+- ASCII normalisation: 30,349 ground-truth words; reference and PyTorch both
+  predict 31,235 words with 22,904 true positives (**word F1 74.3830**);
+- Unicode normalisation: both 74.2625 (31,265 predicted / 22,894 TP);
+- **300/300 images have identical predicted-word multisets**; no image differs
+  in TP or prediction count;
+- the earlier port had 260/300 identical images. The root cause was analysed in
+  [doc/yolo26_ocr_validation/hiertext_300/README.md](../yolo26_ocr_validation/hiertext_300/README.md):
+  Ultralytics automatically uses **channels_last** on x86 CPU while this port
+  initially used NCHW, and the Conv+BN fold used a different formula. Both are
+  fixed (`channels_last` auto-enabled; `fuse_conv_bn_weights`); both recognizers
+  return identical text and confidence for identical crop batches, so the
+  ~5e-6 recognition logits are not the cause;
+- timings: reference 27.72 s/image, PyTorch 23.30 s/image, from separate runs
+  with other CPU-heavy work on the host, so they are not a controlled
+  performance result.
 
 The sample is not the official 300-photo list (30,349 ground-truth words here
 vs 29,543 reported), so **74.3830 is not directly comparable with the official
 77.4**. The acceptance check is the agreement between the two implementations
-on the same images. Per-image results are in
-[doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/);
-the detailed protocol, checksums, commands, environment, per-image difference
-analysis and confidence samples are in its
-[README.md](../yolo26_ocr_validation/hiertext_300/README.md), with word-level
-differences in
-[mismatches.json](../yolo26_ocr_validation/hiertext_300/mismatches.json).
+on the same images: **exactly equal on all 300**. Per-image results and the
+detailed protocol, checksums, commands, environment and root-cause analysis are
+in [doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/).
 COCO-Text is training data in the official recipe and has no published
 Ultralytics accuracy table.
 

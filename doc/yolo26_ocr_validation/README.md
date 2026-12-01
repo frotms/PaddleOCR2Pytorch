@@ -10,7 +10,8 @@
 逐图的完整 OCR 结果（原方案 / 本方案 JSON）未提交到仓库，可用文末命令重新生成。
 
 验证环境：Python 3.11.18、torch 2.15.0+cpu、ultralytics 8.4.220、
-onnxruntime 1.32.0、24 线程 CPU（无 GPU）。
+onnxruntime 1.32.0、无 GPU。56 图差分使用 24 线程；HierText 300 图复验使用
+8 线程以对齐 `ultralytics.solutions.OCR`。
 
 ## 测试集
 
@@ -90,22 +91,20 @@ word F1 规则为：预测/GT 词小写化、只保留字母/数字、长度 ≥
 - 采样：按 `image_id` 排序、筛选长边 480–1600，再等距采样；
 - Ultralytics 未公开 300 张的固定列表，因此无法逐张对齐；按同一规则抽 300 张时
   本采样 GT 词数为 **30,349**（官方报告 29,543）；
-- 本次跑完 **300 张**（32 线程 CPU，reference/PyTorch 两个进程并行；ASCII 归一化）：
-  - 原方案：predicted 31,235 / TP 22,904，**word F1 = 74.3830**；
-  - PyTorch：predicted 31,238 / TP 22,904，**word F1 = 74.3793**；
-  - Unicode 归一化：原方案 **74.2625**，PyTorch **74.2588**；
-  - 逐图 260/300 的预测词多重集合完全相同；其余 40 张有差异，多数为
-    1 个 ref-only + 1 个 py-only 词；仅 6 张的 TP/预测词数不同
-    （单图 TP 最大差 1，predicted 最大差 2），总 TP 相同，F1 相差 **0.0036** 个百分点；
-  - 差异集中在低置信度词/图像：抽样差异词识别置信度约 0.4–0.77，
-    差异最多的 7de2f5cff1aee947 图（23 个词不同）平均识别置信度仅 0.54，
-    与识别 logits 约 `5e-6` 的数值差异一致；
-  - 两个引擎并行运行，单图耗时 27.72 s / 42.42 s 含 CPU 争用，不作为性能结论。
+- 本次跑完 **300 张**（修复后；PyTorch 侧 8 线程对齐参考，主机 32 核）：
+  - ASCII 归一化：原方案与 PyTorch 均为 predicted 31,235 / TP 22,904，
+    **word F1 = 74.3830**；
+  - Unicode 归一化：两者均为 **74.2625**（predicted 31,265 / TP 22,894）；
+  - 逐图 **300/300** 的预测词多重集合完全相同；没有一张图的 TP 或 predicted 不同；
+  - 修复前曾有 260/300 一致、40 张差异；根因是 Ultralytics 在 x86 CPU 上自动使用
+    channels_last 内存布局、本移植最初用 NCHW，以及 Conv+BN 融合公式不同；
+    两处均已修复，详见 [`hiertext_300/README.md`](hiertext_300/README.md) 第 7 节；
+  - 耗时：reference 27.72 s/图，PyTorch 23.30 s/图（不同时间运行，含机器上其它任务的
+    CPU 争用，不作为性能结论）。
 - 逐图指标见 [`hiertext_300/summary.json`](hiertext_300/summary.json) 与
   [`hiertext_300/summary.md`](hiertext_300/summary.md)；
-- 完整步骤、数据校验和、执行命令、环境、逐图差异和低置信度抽样见
-  [`hiertext_300/README.md`](hiertext_300/README.md)，逐词差异见
-  [`hiertext_300/mismatches.json`](hiertext_300/mismatches.json)。
+- 完整步骤、数据校验和、执行命令、环境、修复前差异与根因见
+  [`hiertext_300/README.md`](hiertext_300/README.md)。
 
 数据目录需包含 `gt/validation.jsonl.gz` 和 `source/validation/<image_id>.jpg`：
 
@@ -132,7 +131,7 @@ python tools/validation/hiertext_ocr_benchmark.py --engine merge \
 
 > 该 300 张采样与官方 300 张列表不是同一批图片（本采样 GT 30,349 vs 官方 29,543），
 > **74.3830 不能与官方 77.4 直接比较**；该复现的验收重点是同一批图片上两种实现的
-> word F1 相差仅 0.0036 个百分点，且总 TP 相同。
+> **300/300 张逐词完全一致**，TP、predicted 和 word F1 相同。
 
 COCO-Text 在官方方案中仅作为训练数据（Scene Text OBB 数据集），指南没有给出
 COCO-Text 上的官方精度表，因此没有可对齐的“官方 COCO-Text 数字”。

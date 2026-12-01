@@ -32,6 +32,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.nn.utils.fusion import fuse_conv_bn_weights
 
 
 # ---------------------------------------------------------------------------
@@ -578,17 +579,28 @@ class YOLO26Text(nn.Module):
 
     @torch.no_grad()
     def fuse(self):
-        """Fold every Conv's BatchNorm into the convolution (Ultralytics inference path)."""
+        """Fold every Conv's BatchNorm into the convolution (Ultralytics inference path).
+
+        This calls ``torch.nn.utils.fusion.fuse_conv_bn_weights``, the same
+        routine Ultralytics' ``BaseModel.fuse`` uses, so the folded weights are
+        bit-identical to the reference.  An algebraically equivalent hand-written
+        formula (``w * gamma / sqrt(var + eps)``) rounds differently and left
+        the fused weights ~7e-4 away, which is enough to shift detections by
+        ~1e-4 px and flip low-confidence OCR words.
+        """
         for module in self.modules():
             if isinstance(module, Conv) and isinstance(module.bn, nn.BatchNorm2d):
                 bn = module.bn
-                scale = bn.weight / torch.sqrt(bn.running_var + bn.eps)
-                bias = bn.bias - bn.running_mean * scale
-                module.conv.weight.data.mul_(scale.reshape(-1, 1, 1, 1))
-                if module.conv.bias is None:
-                    module.conv.bias = nn.Parameter(bias.clone())
-                else:
-                    module.conv.bias.data.add_(bias)
+                module.conv.weight, module.conv.bias = fuse_conv_bn_weights(
+                    module.conv.weight,
+                    module.conv.bias,
+                    bn.running_mean,
+                    bn.running_var,
+                    bn.eps,
+                    bn.weight,
+                    bn.bias,
+                )
+                module.conv.requires_grad_(False)
                 module.bn = nn.Identity()
         return self
 
@@ -680,6 +692,11 @@ class YOLO26TextDetector:
         fuse: Fold Conv+BatchNorm before inference (matches Ultralytics).
         end2end: Use the one-to-one head (no NMS).  Ultralytics OCR uses
             ``False`` by default (one-to-many + rotated NMS).
+        channels_last: Use NHWC memory format.  ``None`` (default) mirrors
+            Ultralytics' ``AutoBackend``: enabled on x86 CPU when MKLDNN is
+            active.  The layout changes which CPU convolution kernel runs and
+            therefore the last float bits, so matching it is required for
+            bit-exact parity with ``ultralytics.solutions.OCR``.
     """
 
     def __init__(
@@ -693,7 +710,11 @@ class YOLO26TextDetector:
         imgsz=1280,
         end2end=False,
         fuse=True,
+        channels_last=None,
     ):
+        import platform
+        import sys
+
         import yaml
 
         with open(config_path, encoding="utf-8") as f:
@@ -711,6 +732,18 @@ class YOLO26TextDetector:
             self.model.fuse()
         self.device = torch.device(device)
         self.model.to(self.device)
+        if channels_last is None:
+            # Ultralytics AutoBackend auto-enables channels_last on x86 CPU.
+            channels_last = (
+                self.device.type == "cpu"
+                and platform.machine() in {"AMD64", "x86_64"}
+                and torch.backends.mkldnn.is_available()
+                and torch.backends.mkldnn.enabled
+                and sys.platform in {"linux", "win32"}
+            )
+        if channels_last:
+            self.model.to(memory_format=torch.channels_last)
+        self.channels_last = bool(channels_last)
         self.conf = float(conf)
         self.iou = float(iou)
         self.max_det = int(max_det)

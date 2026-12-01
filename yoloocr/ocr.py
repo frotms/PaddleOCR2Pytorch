@@ -65,6 +65,16 @@ class YOLO26OCR:
         max_det: Maximum words per image (1000 in Ultralytics OCR).
         imgsz: Detection size (1280 in Ultralytics OCR).
         rec_batch_size: Width-sorted recognition batch size (8).
+        det_fuse: Fold detector Conv+BatchNorm before inference (default True).
+            ``ultralytics.solutions.OCR`` also fuses (via ``PyTorchBackend``),
+            and :meth:`YOLO26Text.fuse` uses the same ``fuse_conv_bn_weights``
+            routine, so the default matches the reference weights bit for bit.
+            Set to False only to run the unfused Conv+BN graph; the reference
+            fuses, so keep True for parity.
+        channels_last: NHWC memory format for the detector.  ``None`` (default)
+            mirrors Ultralytics' ``AutoBackend``: enabled on x86 CPU when
+            MKLDNN is active.  This changes the CPU convolution kernel and the
+            last float bits, so leave it on for parity with the reference.
     """
 
     def __init__(
@@ -81,6 +91,8 @@ class YOLO26OCR:
         rec_batch_size=8,
         rec_optimize=True,
         end2end=False,
+        det_fuse=True,
+        channels_last=None,
     ):
         self.detector = YOLO26TextDetector(
             det_model_path,
@@ -91,6 +103,8 @@ class YOLO26OCR:
             max_det=max_det,
             imgsz=imgsz,
             end2end=end2end,
+            fuse=det_fuse,
+            channels_last=channels_last,
         )
         self.recognizer = PPOCRv6Recognizer(
             rec_model_path, rec_config_path, device=device, batch_size=rec_batch_size, optimize=rec_optimize

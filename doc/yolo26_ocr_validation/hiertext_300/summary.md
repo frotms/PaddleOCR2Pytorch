@@ -4,40 +4,36 @@
 - Settings: imgsz=1280, word-level multiset matching within each image
 - Reference: Ultralytics YOLO26-Text + PP-OCRv6 ONNX Runtime
 - PyTorch: yoloocr.YOLO26OCR
+- Detector: Conv+BN fused with `fuse_conv_bn_weights`; `channels_last` on x86 CPU;
+  torch threads = 8 (matches `ultralytics.solutions.OCR`)
 
 | normalizer | engine | GT words | predicted | TP | word F1 |
 |---|---|---|---|---|---|
 | ascii | reference | 30,349 | 31,235 | 22,904 | 74.3830 |
-| ascii | PyTorch | 30,349 | 31,238 | 22,904 | 74.3793 |
+| ascii | PyTorch | 30,349 | 31,235 | 22,904 | 74.3830 |
 | unicode | reference | 30,392 | 31,265 | 22,894 | 74.2625 |
-| unicode | PyTorch | 30,392 | 31,268 | 22,894 | 74.2588 |
+| unicode | PyTorch | 30,392 | 31,265 | 22,894 | 74.2625 |
 
-- Identical predicted-word multisets: 260/300
-- Images with any differing word: 40/300
-- Images with different TP or prediction count: 6/300 (per-image TP differs by at most 1,
-  prediction count by at most 2; aggregate TP is identical)
-
-Detailed evaluation log (protocol, data, commands, environment, results, difference
-analysis): [README.md](README.md). Per-image word-multiset differences:
-[mismatches.json](mismatches.json).
+- Identical predicted-word multisets: **300/300**
+- Images with any differing word: **0/300**
+- Images with different TP or prediction count: **0/300**
 
 ## Notes
 
 - Environment: Python 3.11.18, torch 2.15.0+cpu, ultralytics 8.4.220,
-  onnxruntime 1.32.0, 32 CPU threads, no GPU.
-- The reference and PyTorch engines ran concurrently; the recorded per-image
-  times (27.72 s and 42.42 s) include CPU contention and are not performance
-  results.
+  onnxruntime 1.32.0, 8 torch threads, no GPU, x86 CPU with MKLDNN.
+- After matching the reference's detector memory format (`channels_last`) and
+  Conv+BN fusion routine, the two pipelines produce byte-identical text on all
+  300 images in both ASCII and Unicode normalisation.
+- Mean time: reference 27.72 s/image, PyTorch 23.30 s/image. The engines ran in
+  separate processes at different times with another CPU-heavy workload on the
+  host, so these timings are not a controlled performance comparison.
 - Ultralytics does not publish the exact 300-photo list. This sample has
   30,349 ASCII ground-truth words versus the 29,543 reported by Ultralytics,
   so 74.3830 is not directly comparable with the official 77.4. The
   acceptance check is the agreement between the two implementations on the
-  same images: word F1 differs by 0.0036 points and aggregate TP is equal.
-- The 40 differing images are dominated by low-confidence recognition flips
-  (typically one reference-only and one PyTorch-only word); six images also
-  differ in TP/prediction count, but only by at most one true positive.
-  Sampled differing words have recognition confidences of about 0.4-0.77; the
-  image with the most differences (7de2f5cff1aee947, 23 words) has a mean
-  recognition confidence of 0.54.
+  same images: **exactly equal on all 300**.
+- The root cause of the earlier (pre-fix) differences and the experiments that
+  isolated it are documented in [README.md](README.md) section 7.4.
 - COCO-Text is training data in the official recipe and has no published
   Ultralytics accuracy table.
