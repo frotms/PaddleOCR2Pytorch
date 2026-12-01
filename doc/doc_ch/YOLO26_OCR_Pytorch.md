@@ -288,7 +288,10 @@ Ultralytics OCR 指南的精度基准使用 **HierText validation 的 300 张照
     差异最多的 7de2f5cff1aee947 图（23 个词不同）整体平均识别置信度仅 0.54；
     这与 8.3 中约 `5e-6` 的识别 logits 数值差异一致；
   - 两个引擎并行运行，单图耗时 27.72 s / 42.42 s 含 CPU 争用，不作为性能结论；
-- 逐图结果见 [doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/)。
+- 逐图结果见 [doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/)；
+  完整步骤、数据校验和、执行命令、环境、逐图差异和低置信度抽样见该目录的
+  [README.md](../yolo26_ocr_validation/hiertext_300/README.md)，逐词差异见
+  [mismatches.json](../yolo26_ocr_validation/hiertext_300/mismatches.json)。
 
 > 该 300 张采样与官方 300 张列表不是同一批图片（本采样 GT 30,349 vs 官方 29,543），
 > **74.3830 不能与官方 77.4 直接比较**。本次验收重点是：在同一批图片上，

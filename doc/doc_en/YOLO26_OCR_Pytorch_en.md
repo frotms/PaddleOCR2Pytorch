@@ -141,7 +141,12 @@ The sample is not the official 300-photo list (30,349 ground-truth words here
 vs 29,543 reported), so **74.3830 is not directly comparable with the official
 77.4**. The acceptance check is the agreement between the two implementations
 on the same images. Per-image results are in
-[doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/).
+[doc/yolo26_ocr_validation/hiertext_300/](../yolo26_ocr_validation/hiertext_300/);
+the detailed protocol, checksums, commands, environment, per-image difference
+analysis and confidence samples are in its
+[README.md](../yolo26_ocr_validation/hiertext_300/README.md), with word-level
+differences in
+[mismatches.json](../yolo26_ocr_validation/hiertext_300/mismatches.json).
 COCO-Text is training data in the official recipe and has no published
 Ultralytics accuracy table.
 

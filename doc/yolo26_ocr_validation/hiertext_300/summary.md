@@ -17,6 +17,10 @@
 - Images with different TP or prediction count: 6/300 (per-image TP differs by at most 1,
   prediction count by at most 2; aggregate TP is identical)
 
+Detailed evaluation log (protocol, data, commands, environment, results, difference
+analysis): [README.md](README.md). Per-image word-multiset differences:
+[mismatches.json](mismatches.json).
+
 ## Notes
 
 - Environment: Python 3.11.18, torch 2.15.0+cpu, ultralytics 8.4.220,

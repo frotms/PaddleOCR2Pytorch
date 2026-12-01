@@ -102,7 +102,10 @@ word F1 规则为：预测/GT 词小写化、只保留字母/数字、长度 ≥
     与识别 logits 约 `5e-6` 的数值差异一致；
   - 两个引擎并行运行，单图耗时 27.72 s / 42.42 s 含 CPU 争用，不作为性能结论。
 - 逐图指标见 [`hiertext_300/summary.json`](hiertext_300/summary.json) 与
-  [`hiertext_300/summary.md`](hiertext_300/summary.md)。
+  [`hiertext_300/summary.md`](hiertext_300/summary.md)；
+- 完整步骤、数据校验和、执行命令、环境、逐图差异和低置信度抽样见
+  [`hiertext_300/README.md`](hiertext_300/README.md)，逐词差异见
+  [`hiertext_300/mismatches.json`](hiertext_300/mismatches.json)。
 
 数据目录需包含 `gt/validation.jsonl.gz` 和 `source/validation/<image_id>.jpg`：
 
