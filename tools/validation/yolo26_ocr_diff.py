@@ -156,9 +156,11 @@ def model_level_check(args, images):
     """Compare raw detector outputs and PP-OCRv6 logits against the reference."""
     from yoloocr import PPOCRv6Recognizer, YOLO26TextDetector
 
-    # Use unfused/unoptimised modules so this isolates conversion numerics
-    # from Ultralytics' Conv+BN fusion and TorchScript optimisations.
-    det = YOLO26TextDetector(args.det_pth, args.det_cfg, device=args.device, fuse=False)
+    # Use unfused/unoptimised NCHW modules so this isolates conversion numerics
+    # from Ultralytics' Conv+BN fusion, channels_last layout and TorchScript.
+    det = YOLO26TextDetector(
+        args.det_pth, args.det_cfg, device=args.device, fuse=False, channels_last=False
+    )
     ckpt = torch.load(args.det_pt, map_location="cpu", weights_only=False)
     ref_model = (ckpt.get("ema") or ckpt.get("model")).float().eval()
     detector = {"images": [], "max_abs_diff": 0.0}

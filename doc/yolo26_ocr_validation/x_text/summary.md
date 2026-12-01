@@ -23,11 +23,11 @@
 | text_recall | 1.000000 |
 | text_f1 | 1.000000 |
 | char_similarity_mean | 1.000000 |
-| rec_conf_mae_mean | 0.000042 |
+| rec_conf_mae_mean | 0.000000 |
 | det_conf_mae_mean | 0.000000 |
 | line_mismatch_total | 0 |
 | images_all_text_exact | 56 |
-| polygon_iou_mean | 0.999999 |
-| polygon_iou_min | 0.999964 |
-| ours_seconds_mean | 7.407854 |
-| ref_seconds_mean | 6.685219 |
+| polygon_iou_mean | 1.000000 |
+| polygon_iou_min | 1.000000 |
+| ours_seconds_mean | 6.798153 |
+| ref_seconds_mean | 6.409377 |

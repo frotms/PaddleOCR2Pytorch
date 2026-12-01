@@ -97,7 +97,7 @@ python tools/validation/yolo26_ocr_diff.py \
 Results are written as `summary.json`, `summary.md`, and per-image reference /
 PyTorch JSON.
 
-Reported results (CPU, 24 threads, 2026-11-30):
+Reported results (CPU, 8 threads, 2026-12-01):
 
 | detector | images | words (ours/ref) | detection F1 | text F1 | line mismatches | images with exact text |
 |---|---|---|---|---|---|---|
