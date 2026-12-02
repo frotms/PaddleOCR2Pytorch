@@ -37,6 +37,14 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+`requirements.txt` was verified in a fresh Python 3.11.18 venv on 2026-12-02:
+all dependencies installed; with no PaddlePaddle, the pickle fallback converted
+PP-OCRv6 weights bit-identically to the validated model (418 keys, max diff
+0.0), and a one-image differential gave text F1 = 1.0. Transitive dependencies
+are not fully pinned, so recognition confidence MAE (~2e-6) and polygon IoU
+(~1e-11) can differ in the last bits. The pickle fallback is only for trusted
+official model files: `pickle.load` can execute arbitrary code.
+
 ## Conversion
 
 ```bash

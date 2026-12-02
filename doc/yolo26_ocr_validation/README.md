@@ -11,7 +11,8 @@
 
 验证环境：Python 3.11.18、torch 2.15.0+cpu、ultralytics 8.4.220、
 onnxruntime 1.32.0、无 GPU。56 图差分与 HierText 300 图复验均使用 8 线程，
-以对齐 `ultralytics.solutions.OCR`。
+以对齐 `ultralytics.solutions.OCR`。依赖见根目录
+[`requirements.txt`](../../requirements.txt)，已在全新 Python 3.11.18 venv 中验证安装。
 
 ## 测试集
 

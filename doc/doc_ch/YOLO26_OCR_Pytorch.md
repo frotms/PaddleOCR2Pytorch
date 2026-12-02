@@ -24,13 +24,7 @@ Ultralytics 在 2026 年发布了 YOLO OCR 方案：
 
 依赖清单见仓库根目录 [`requirements.txt`](../../requirements.txt)。纯 PyTorch 推理只需要
 `torch`、`numpy`、`opencv-python`、`PyYAML`；`ultralytics`、`onnxruntime`、`shapely`
-仅用于转换和与原方案做差分验证：
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-```
+仅用于转换和与原方案做差分验证。安装步骤见下文“三、环境”。
 
 > 说明：YOLO26-Text 的网络结构与 OCR 后处理逻辑来自 Ultralytics（**AGPL-3.0**）。
 > 本目录代码是对其推理路径的重新实现，使用/分发时请遵守 AGPL-3.0；详见文末“许可证”。
@@ -71,17 +65,22 @@ onnxruntime 1.32.0
 CPU（8 线程，无 GPU）
 ```
 
+依赖已固定在仓库根目录 [`requirements.txt`](../../requirements.txt)：
+
 ```bash
 python -m venv /path/to/venv
 source /path/to/venv/bin/activate
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install opencv-python-headless pyyaml numpy
-# 仅验证/转换需要：
-pip install ultralytics "onnxruntime>=1.26" shapely
+pip install -r requirements.txt
 ```
 
+`requirements.txt` 已在全新的 Python 3.11.18 venv 中验证（2026-12-02）：所有依赖
+安装成功；未安装 PaddlePaddle 时，pickle 回退转换出的 PP-OCRv6 权重与已验证模型
+逐位相同（418 个 key，最大差 0.0）；单图差分 text F1 = 1.0。传递依赖未全部锁定，
+识别置信度 MAE 约 `2e-6`、多边形 IoU 约 `1e-11` 的末位差异。
+
 本仓库 PP-OCRv6 的转换脚本在未安装 PaddlePaddle 时会直接读取 `.pdparams`
-（pickle 格式的 NumPy 字典），因此转换不需要安装 `paddlepaddle`。
+（pickle 格式的 NumPy 字典），因此转换不需要安装 `paddlepaddle`。**只对可信的
+官方模型文件使用该回退**：`pickle.load` 可以执行任意代码。
 
 ## 四、模型下载
 

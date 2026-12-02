@@ -1,6 +1,12 @@
 # Dependencies for the YOLO26-Text + PP-OCRv6 PyTorch port and its validation.
 # Validated with Python 3.11.18 on x86_64 CPU (no GPU).
 #
+# Verified on 2026-12-02 in a fresh venv: `pip install -r requirements.txt`
+# succeeded, the pickle fallback converted PP-OCRv6 weights bit-identically to
+# the validated model, and a one-image differential gave text F1 = 1.0.
+# Transitive dependencies are not pinned; for a fully reproducible lock, also
+# capture them (e.g. `pip freeze > requirements.lock.txt`).
+#
 # The +cpu wheels below come from the PyTorch CPU index. For CUDA, install
 # matching torch/torchvision builds from https://pytorch.org/get-started/locally/
 # and keep the remaining versions.
